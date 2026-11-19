@@ -1,0 +1,3 @@
+-r requirements-m0.txt
+-r requirements-m1a.txt
+faiss-cpu==1.16.0

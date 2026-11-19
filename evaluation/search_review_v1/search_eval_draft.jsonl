@@ -1,0 +1,30 @@
+{"query": "검정 와이드 슬랙스", "expect": {"category_l2": "슬랙스", "color_main": "black"}, "review_status": "draft", "case_id": "draft-01", "reviewer": null, "reviewed_at": null, "source": "existing_M6_draft"}
+{"query": "흰색 반팔 티셔츠", "expect": {"category_l2": "티셔츠", "color_main": "white"}, "review_status": "draft", "case_id": "draft-02", "reviewer": null, "reviewed_at": null, "source": "existing_M6_draft"}
+{"query": "검정 후드티", "expect": {"category_l2": "후드", "color_main": "black"}, "review_status": "draft", "case_id": "draft-03", "reviewer": null, "reviewed_at": null, "source": "existing_M6_draft"}
+{"query": "청바지", "expect": {"category_l2": "데님"}, "review_status": "draft", "case_id": "draft-04", "reviewer": null, "reviewed_at": null, "source": "existing_M6_draft"}
+{"query": "검정 셔츠", "expect": {"category_l2": "셔츠/블라우스", "color_main": "black"}, "review_status": "draft", "case_id": "draft-05", "reviewer": null, "reviewed_at": null, "source": "existing_M6_draft"}
+{"query": "5만원 이하 슬랙스", "expect": {"category_l2": "슬랙스", "price_max": 50000}, "review_status": "draft", "case_id": "draft-06", "reviewer": null, "reviewed_at": null, "source": "existing_M6_draft"}
+{"query": "흰색 니트", "expect": {"category_l2": "니트/스웨터", "color_main": "white"}, "review_status": "draft", "case_id": "draft-07", "reviewer": null, "reviewed_at": null, "source": "existing_M6_draft"}
+{"query": "검정 패딩", "expect": {"category_l2": "패딩", "color_main": "black"}, "review_status": "draft", "case_id": "draft-08", "reviewer": null, "reviewed_at": null, "source": "existing_M6_draft"}
+{"query": "베이지 코트", "expect": {"category_l2": "코트", "color_main": "beige"}, "review_status": "draft", "case_id": "draft-09", "reviewer": null, "reviewed_at": null, "source": "existing_M6_draft"}
+{"query": "츄리닝", "expect": {"category_l2": "스웨트/트레이닝"}, "review_status": "draft", "case_id": "draft-10", "reviewer": null, "reviewed_at": null, "source": "existing_M6_draft"}
+{"query": "회색 후드티", "expect": {"category_l2": "후드", "color_main": "gray"}, "case_id": "draft-11", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "남색 셔츠", "expect": {"category_l2": "셔츠/블라우스", "color_main": "navy"}, "case_id": "draft-12", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "흰색 슬랙스", "expect": {"category_l2": "슬랙스", "color_main": "white"}, "case_id": "draft-13", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "베이지 슬랙스", "expect": {"category_l2": "슬랙스", "color_main": "beige"}, "case_id": "draft-14", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "검정 청바지", "expect": {"category_l2": "데님", "color_main": "black"}, "case_id": "draft-15", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "회색 니트", "expect": {"category_l2": "니트/스웨터", "color_main": "gray"}, "case_id": "draft-16", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "검정 코트", "expect": {"category_l2": "코트", "color_main": "black"}, "case_id": "draft-17", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "흰색 패딩", "expect": {"category_l2": "패딩", "color_main": "white"}, "case_id": "draft-18", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "남색 반팔 티셔츠", "expect": {"category_l2": "티셔츠", "color_main": "navy"}, "case_id": "draft-19", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "회색 츄리닝", "expect": {"category_l2": "스웨트/트레이닝", "color_main": "gray"}, "case_id": "draft-20", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "3만원 이하 후드티", "expect": {"category_l2": "후드", "price_max": 30000}, "case_id": "draft-21", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "5만원 이하 청바지", "expect": {"category_l2": "데님", "price_max": 50000}, "case_id": "draft-22", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "4만원 이하 셔츠", "expect": {"category_l2": "셔츠/블라우스", "price_max": 40000}, "case_id": "draft-23", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "7만원 이하 니트", "expect": {"category_l2": "니트/스웨터", "price_max": 70000}, "case_id": "draft-24", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "10만원 이하 패딩", "expect": {"category_l2": "패딩", "price_max": 100000}, "case_id": "draft-25", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "15만원 이하 코트", "expect": {"category_l2": "코트", "price_max": 150000}, "case_id": "draft-26", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "3만원 이하 티셔츠", "expect": {"category_l2": "티셔츠", "price_max": 30000}, "case_id": "draft-27", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "6만원 이하 츄리닝", "expect": {"category_l2": "스웨트/트레이닝", "price_max": 60000}, "case_id": "draft-28", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "8만원 이하 슬랙스", "expect": {"category_l2": "슬랙스", "price_max": 80000}, "case_id": "draft-29", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}
+{"query": "20만원 이하 코트", "expect": {"category_l2": "코트", "price_max": 200000}, "case_id": "draft-30", "review_status": "draft", "reviewer": null, "reviewed_at": null, "source": "rule_contract_proposal"}

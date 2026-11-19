@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "score_smoothing": 0.1,
+  "rule_increment": 1.0,
+  "price_percentiles": {
+    "low": 0.3,
+    "high": 0.7,
+    "method": "linear"
+  },
+  "personas": [
+    {
+      "key": "trendsetter",
+      "name": "트렌드형",
+      "description": "새로 나온 옷, 유행하는 실루엣",
+      "interest": {
+        "outer": 8,
+        "카고/워크": 6,
+        "윈드브레이커": 6
+      },
+      "profile": {
+        "personalization": 1.0,
+        "price": 1.0,
+        "diversity": 1.4,
+        "freshness": 2.0,
+        "exploration": 1.6
+      },
+      "rules": [
+        {
+          "id": "new_item",
+          "op": "truthy",
+          "field": "is_new_item"
+        },
+        {
+          "id": "over_fit",
+          "op": "in",
+          "field": "fit",
+          "values": [
+            "over"
+          ]
+        },
+        {
+          "id": "trend_category",
+          "op": "in",
+          "field": "category_l2",
+          "values": [
+            "카고/워크",
+            "윈드브레이커",
+            "레더 재킷"
+          ]
+        }
+      ],
+      "color": "#526D82"
+    },
+    {
+      "key": "practical",
+      "name": "실용형",
+      "description": "어디에나 입기 쉬운 무난한 옷",
+      "interest": {
+        "top": 8,
+        "pants": 8,
+        "슬랙스": 5
+      },
+      "profile": {
+        "personalization": 1.3,
+        "price": 1.5,
+        "diversity": 0.8,
+        "freshness": 1.0,
+        "exploration": 0.5
+      },
+      "rules": [
+        {
+          "id": "neutral_color",
+          "op": "in",
+          "field": "color",
+          "values": [
+            "black",
+            "gray",
+            "navy",
+            "white",
+            "beige",
+            "ivory"
+          ]
+        },
+        {
+          "id": "multi_season",
+          "op": "length_at_least",
+          "field": "season",
+          "value": 3
+        },
+        {
+          "id": "regular_fit",
+          "op": "in",
+          "field": "fit",
+          "values": [
+            "regular"
+          ]
+        }
+      ],
+      "color": "#887354"
+    },
+    {
+      "key": "value",
+      "name": "가성비형",
+      "description": "같은 종류 안에서 싼 옷, 할인 폭이 큰 옷",
+      "interest": {
+        "top": 9,
+        "pants": 7
+      },
+      "profile": {
+        "personalization": 1.2,
+        "price": 2.2,
+        "diversity": 1.0,
+        "freshness": 1.0,
+        "exploration": 0.5
+      },
+      "rules": [
+        {
+          "id": "low_price",
+          "op": "price_percentile",
+          "bound": "low"
+        },
+        {
+          "id": "discount",
+          "op": "at_least",
+          "field": "discount_rate",
+          "value": 0.3
+        }
+      ],
+      "color": "#6C7D57"
+    },
+    {
+      "key": "basic",
+      "name": "기본템 선호형",
+      "description": "티셔츠·데님 같은 기본 아이템",
+      "interest": {
+        "top": 9,
+        "pants": 9
+      },
+      "profile": {
+        "personalization": 1.7,
+        "price": 1.0,
+        "diversity": 0.4,
+        "freshness": 1.0,
+        "exploration": 0.2
+      },
+      "rules": [
+        {
+          "id": "basic_category",
+          "op": "in",
+          "field": "category_l2",
+          "values": [
+            "티셔츠",
+            "데님",
+            "슬랙스",
+            "맨투맨/스웨트셔츠",
+            "후드집업"
+          ]
+        },
+        {
+          "id": "basic_name",
+          "op": "contains_any",
+          "field": "name",
+          "values": [
+            "베이직",
+            "에센셜",
+            "무지",
+            "기본",
+            "스탠다드",
+            "플레인",
+            "솔리드",
+            "basic",
+            "essential",
+            "standard",
+            "plain",
+            "solid"
+          ]
+        }
+      ],
+      "color": "#8C6482"
+    },
+    {
+      "key": "quality",
+      "name": "품질 중시형",
+      "description": "값이 나가더라도 소재가 좋은 옷",
+      "interest": {
+        "outer": 8,
+        "코트": 5,
+        "니트/스웨터": 5
+      },
+      "profile": {
+        "personalization": 1.4,
+        "price": 1.0,
+        "diversity": 1.5,
+        "freshness": 1.0,
+        "exploration": 0.4
+      },
+      "rules": [
+        {
+          "id": "high_price",
+          "op": "price_percentile",
+          "bound": "high"
+        },
+        {
+          "id": "quality_material",
+          "op": "intersects",
+          "field": "material",
+          "values": [
+            "wool",
+            "cashmere",
+            "leather",
+            "linen",
+            "alpaca"
+          ]
+        }
+      ],
+      "color": "#497D7B"
+    },
+    {
+      "key": "color_point",
+      "name": "컬러 포인트형",
+      "description": "색이 있는 옷, 배색이 들어간 옷",
+      "interest": {
+        "top": 9,
+        "니트/스웨터": 5
+      },
+      "profile": {
+        "personalization": 1.4,
+        "price": 1.0,
+        "diversity": 0.8,
+        "freshness": 1.0,
+        "exploration": 0.8
+      },
+      "rules": [
+        {
+          "id": "accent_color",
+          "op": "in",
+          "field": "color",
+          "values": [
+            "red",
+            "pink",
+            "purple",
+            "yellow",
+            "mint",
+            "orange",
+            "green",
+            "skyblue",
+            "wine"
+          ]
+        },
+        {
+          "id": "secondary_color",
+          "op": "truthy",
+          "field": "color_sub"
+        }
+      ],
+      "color": "#8A685A"
+    }
+  ],
+  "onboarding": {
+    "default_scores": {
+      "practical": 35,
+      "basic": 25,
+      "value": 20,
+      "trendsetter": 20
+    },
+    "questions": {
+      "fit_pref": {
+        "regular": {
+          "practical": 15
+        },
+        "over": {
+          "trendsetter": 15
+        }
+      },
+      "color_pref": {
+        "neutral": {
+          "practical": 20,
+          "basic": 10
+        },
+        "colorful": {
+          "color_point": 30
+        }
+      },
+      "price_pref": {
+        "low": {
+          "value": 30
+        },
+        "medium": {
+          "practical": 15,
+          "basic": 10
+        },
+        "high": {
+          "quality": 30
+        }
+      },
+      "newness_pref": {
+        "new": {
+          "trendsetter": 30
+        },
+        "basic": {
+          "basic": 30
+        }
+      }
+    },
+    "keywords": {
+      "trendsetter": [
+        "트렌드",
+        "유행",
+        "새로운",
+        "신상",
+        "힙",
+        "스트릿"
+      ],
+      "practical": [
+        "실용",
+        "출근",
+        "편한",
+        "활용",
+        "미니멀",
+        "데일리",
+        "무난"
+      ],
+      "value": [
+        "가성비",
+        "할인",
+        "세일",
+        "저렴",
+        "가격"
+      ],
+      "basic": [
+        "기본",
+        "베이직",
+        "무지",
+        "심플",
+        "꾸준"
+      ],
+      "quality": [
+        "소재",
+        "품질",
+        "고급",
+        "오래",
+        "울",
+        "캐시미어"
+      ],
+      "color_point": [
+        "색",
+        "컬러",
+        "포인트",
+        "화사",
+        "파랑",
+        "빨강",
+        "핑크"
+      ]
+    }
+  }
+}

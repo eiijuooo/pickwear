@@ -1,0 +1,2 @@
+-r requirements-m2.txt
+httpx==0.28.1

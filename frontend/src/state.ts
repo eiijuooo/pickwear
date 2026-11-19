@@ -1,0 +1,232 @@
+import type {
+  Controls,
+  Item,
+  Meta,
+  OutfitResponse,
+  Persona,
+  SearchResponse,
+  Slot,
+  SwapResponse,
+} from "./types";
+import { RANK_MS } from "./config";
+export const initialControls: Controls = {
+  query: "",
+  target_audience: "all",
+  fit_pref: "any",
+  color_pref: "any",
+  price_pref: "any",
+  newness_pref: "any",
+  description: "",
+  top: 12,
+  personalization: 0.7,
+  weights: {},
+  budget: 200000,
+  set_count: 3,
+  season: "",
+  include_outer: "auto",
+};
+export interface State {
+  user: string;
+  screen: "find" | "board";
+  drawer: boolean;
+  controls: Controls;
+  personas: Persona[];
+  ratios: Record<string, number>;
+  personaSource: string;
+  saved: boolean;
+  saveStatus: string;
+  results?: SearchResponse;
+  previous: string[];
+  rankUntil: number;
+  order: "personal" | "similarity";
+  board?: OutfitResponse;
+  anchor?: string;
+  activeSet: number;
+  seen: Record<string, string[]>;
+  swap?: SwapResponse;
+  swapKey?: string;
+  trace?: Meta;
+  busy: boolean;
+  error: string;
+  notice: string;
+  refresh: number;
+}
+export function initialState(user: string): State {
+  return {
+    user,
+    screen: "find",
+    drawer: false,
+    controls: { ...initialControls },
+    personas: [],
+    ratios: {},
+    personaSource: "default",
+    saved: false,
+    saveStatus: "취향 미설정",
+    previous: [],
+    rankUntil: 0,
+    order: "personal",
+    activeSet: 0,
+    seen: {},
+    busy: false,
+    error: "",
+    notice: "",
+    refresh: 0,
+  };
+}
+export type Action =
+  | { type: "patch"; value: Partial<State> }
+  | { type: "controls"; value: Partial<Controls> }
+  | { type: "results"; value: SearchResponse }
+  | { type: "board"; value: OutfitResponse }
+  | { type: "swap"; value: SwapResponse; key: string }
+  | { type: "replace"; item: Item; slot: Slot };
+export function reducer(state: State, action: Action): State {
+  if (action.type === "patch") return { ...state, ...action.value };
+  if (action.type === "controls")
+    return { ...state, controls: { ...state.controls, ...action.value } };
+  if (action.type === "results")
+    return {
+      ...state,
+      results: action.value,
+      previous: visibleItems(state).map((i) => i.item_id),
+      rankUntil: Date.now() + RANK_MS,
+      trace: action.value,
+      busy: false,
+    };
+  if (action.type === "board")
+    return {
+      ...state,
+      board: action.value,
+      activeSet: 0,
+      seen: {},
+      swap: undefined,
+      swapKey: undefined,
+      trace: action.value,
+      busy: false,
+    };
+  if (action.type === "swap")
+    return {
+      ...state,
+      swap: action.value,
+      swapKey: action.key,
+      seen: {
+        ...state.seen,
+        [action.key]: [
+          ...new Set([
+            ...(state.seen[action.key] || []),
+            ...action.value.alternatives.map((i) => i.item_id),
+          ]),
+        ],
+      },
+      trace: action.value,
+      busy: false,
+    };
+  if (!state.board) return state;
+  const current = state.board.sets[state.activeSet];
+  if (current.find((i) => i.slot === action.slot)?.item_id === state.anchor)
+    return state;
+  const fields = [
+    "set_score",
+    "item_mean_score",
+    "compatibility_score",
+    "query_match_score",
+    "budget_fit_score",
+    "set_total_price",
+  ] as const;
+  const parts = Object.fromEntries(fields.map((k) => [k, action.item[k]]));
+  const rows = current.map((i) => ({
+    ...i,
+    ...parts,
+    ...(i.slot === action.slot ? action.item : {}),
+  }));
+  return {
+    ...state,
+    board: {
+      ...state.board,
+      request_id: state.swap?.request_id || state.board.request_id,
+      sets: state.board.sets.map((s, n) => (n === state.activeSet ? rows : s)),
+    },
+    swap: undefined,
+  };
+}
+export function visibleItems(s: State): Item[] {
+  return (
+    s.results?.recommendations ||
+    (s.order === "similarity"
+      ? s.results?.similarity_results
+      : s.results?.personalized_results) ||
+    []
+  );
+}
+export function adjustRatios(
+  values: Record<string, number>,
+  key: string,
+  value: number,
+) {
+  const keys = Object.keys(values),
+    others = keys.filter((k) => k !== key),
+    total = others.reduce((a, k) => a + values[k], 0);
+  if (!others.length) return { [key]: 100 };
+  const next: Record<string, number> = {
+    [key]: Math.min(100, Math.max(0, value)),
+  };
+  others.forEach(
+    (k) =>
+      (next[k] =
+        (100 - next[key]) * (total ? values[k] / total : 1 / others.length)),
+  );
+  return next;
+}
+export class Latest {
+  private revision = 0;
+  private controller?: AbortController;
+  start() {
+    this.controller?.abort();
+    const revision = ++this.revision;
+    this.controller = new AbortController();
+    return {
+      signal: this.controller.signal,
+      current: () => revision === this.revision,
+    };
+  }
+  cancel() {
+    this.revision++;
+    this.controller?.abort();
+  }
+}
+export function queryPayload(s: State) {
+  const c = s.controls;
+  return {
+    user_id: s.user,
+    query: c.query,
+    ...(c.image ? { image_base64: c.image } : {}),
+    top_k: c.top,
+    target_audience: c.target_audience,
+    personalization_weight: c.personalization,
+  };
+}
+export function recommendPayload(s: State) {
+  const c = s.controls;
+  return {
+    user_id: s.user,
+    top_n: c.top,
+    target_audience: c.target_audience,
+    ...(c.fit_pref !== "any" ? { preferred_fit: c.fit_pref } : {}),
+    ...Object.fromEntries(
+      Object.entries(c.weights).map(([k, v]) => [k + "_weight", v]),
+    ),
+  };
+}
+export function outfitPayload(s: State) {
+  const c = s.controls;
+  return {
+    user_id: s.user,
+    budget: c.budget,
+    set_count: c.set_count,
+    query: c.query,
+    target_audience: c.target_audience,
+    season: c.season || null,
+    include_outer: c.include_outer,
+    ...(s.anchor ? { anchor_item_id: s.anchor } : {}),
+  };
+}

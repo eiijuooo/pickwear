@@ -1,0 +1,247 @@
+# Nine long-running roles. The pipeline is opt-in and never starts with normal up.
+name: pickwear
+services:
+  minio:
+    build:
+      context: ./infra
+      dockerfile: minio.Dockerfile
+    image: pickwear-minio:2025-10-15
+    command: server /data --console-address :9001 --quiet
+    environment:
+      MINIO_ROOT_USER: ${OBJECT_STORE_ACCESS_KEY:?Set .env}
+      MINIO_ROOT_PASSWORD: ${OBJECT_STORE_SECRET_KEY:?Set .env}
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  search-engine:
+    depends_on:
+      redis:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: search_engine/Dockerfile
+    environment:
+      DATA_DIR: /data
+      APP_NAME: ${APP_NAME:-Pickwear}
+      AI_DISABLED: ${AI_DISABLED:-1}
+      REDIS_URL: redis://redis:6379/0
+      ATTR_MODE_CATEGORY: ${ATTR_MODE_CATEGORY:-filter}
+      ATTR_MODE_SUB_CATEGORY: ${ATTR_MODE_SUB_CATEGORY:-filter}
+      ATTR_MODE_GENDER: ${ATTR_MODE_GENDER:-filter}
+      ATTR_MODE_COLOR_MAIN: ${ATTR_MODE_COLOR_MAIN:-soft}
+      ATTR_MODE_FIT: ${ATTR_MODE_FIT:-soft}
+      ATTR_MODE_SEASON: ${ATTR_MODE_SEASON:-soft}
+    ports:
+      - "127.0.0.1:8002:8002"
+    volumes:
+      - ./data/index:/data/index:ro
+      - ./data/processed:/data/processed:ro
+      - ./.env:/app/.env:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  api-gateway:
+    depends_on:
+      search-engine:
+        condition: service_healthy
+      rec-models:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: api_gateway/Dockerfile
+    environment:
+      DATA_DIR: /data
+      APP_NAME: ${APP_NAME:-Pickwear}
+      AI_DISABLED: ${AI_DISABLED:-1}
+      REDIS_URL: redis://redis:6379/0
+      SEARCH_ENGINE_URL: http://search-engine:8002
+      REC_MODELS_URL: http://rec-models:8003
+      OBJECT_STORE_ENDPOINT: http://minio:9000
+      EVAL_REPORTS_DIR: /app/evaluation/reports
+      ATTR_MODE_CATEGORY: ${ATTR_MODE_CATEGORY:-filter}
+      ATTR_MODE_SUB_CATEGORY: ${ATTR_MODE_SUB_CATEGORY:-filter}
+      ATTR_MODE_GENDER: ${ATTR_MODE_GENDER:-filter}
+      ATTR_MODE_COLOR_MAIN: ${ATTR_MODE_COLOR_MAIN:-soft}
+      ATTR_MODE_FIT: ${ATTR_MODE_FIT:-soft}
+      ATTR_MODE_SEASON: ${ATTR_MODE_SEASON:-soft}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data/index:/data/index:ro
+      - ./data/processed:/data/processed:ro
+      - ./.env:/app/.env:ro
+      - ./evaluation/reports:/app/evaluation/reports:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+  rec-models:
+    build:
+      context: .
+      dockerfile: rec_models/Dockerfile
+    environment:
+      DATA_DIR: /data
+      APP_NAME: ${APP_NAME:-Pickwear}
+      AI_DISABLED: "1"
+      REDIS_URL: redis://redis:6379/0
+      EXPLORATION_RATIO: ${EXPLORATION_RATIO:-0.6}
+      ATTR_MODE_GENDER: ${ATTR_MODE_GENDER:-filter}
+      ATTR_MODE_COLOR_MAIN: ${ATTR_MODE_COLOR_MAIN:-soft}
+      ATTR_MODE_FIT: ${ATTR_MODE_FIT:-soft}
+    ports:
+      - "127.0.0.1:8003:8003"
+    volumes:
+      - ./data/index:/data/index:ro
+      - ./data/processed:/data/processed:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  dashboard:
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    environment:
+      APP_NAME: ${APP_NAME:-Pickwear}
+      API_GATEWAY_URL: http://api-gateway:8000
+      SETTINGS_FILE: /tmp/operator.env
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN in root .env}
+    ports:
+      - "127.0.0.1:8501:8501"
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  ct-pipeline:
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: ct_pipeline/Dockerfile
+    environment:
+      API_GATEWAY_URL: http://api-gateway:8000
+      SETTINGS_FILE: /tmp/operator.env
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN in root .env}
+      REDIS_URL: redis://redis:6379/0
+      CT_INTERVAL_SEC: ${CT_INTERVAL_SEC:-60}
+      CT_RUN_EVAL: ${CT_RUN_EVAL:-0}
+      AI_DISABLED: "1"
+      DATA_DIR: /app/data
+    volumes:
+      - ./data/index:/app/data/index:ro
+      - ./data/processed:/app/data/processed:ro
+      - ./evaluation/reports:/app/evaluation/reports
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; from pathlib import Path; assert time.time()-Path('/tmp/ct-heartbeat').stat().st_mtime < 2*float(os.environ.get('CT_INTERVAL_SEC',60))+30"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+  simulator:
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    environment:
+      API_GATEWAY_URL: http://api-gateway:8000
+      SIM_USER_POOL: ${SIM_USER_POOL:-1000}
+      SIM_RPS: ${SIM_RPS:-5}
+      SIM_DURATION_SEC: ${SIM_DURATION_SEC:-300}
+      SIM_STATE_DIR: /state
+    volumes:
+      - ./data/runtime/simulator:/state
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import time; from pathlib import Path; assert time.time()-Path('/tmp/sim-heartbeat').stat().st_mtime < 30"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+  frontend:
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    build:
+      context: ./frontend
+    ports:
+      - "127.0.0.1:3000:3000"
+    read_only: true
+    tmpfs: [/var/cache/nginx, /var/run, /tmp]
+    restart: unless-stopped
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+  data-pipeline:
+    profiles: ["pipeline"]
+    build:
+      context: .
+      dockerfile: data_pipeline/Dockerfile
+    environment:
+      DATA_DIR: /data
+      OBJECT_STORE_ENDPOINT: http://minio:9000
+    volumes:
+      - ./data:/data
+      - ./data/raw:/data/raw:ro
+      - ./.env:/app/.env:ro
+    depends_on:
+      minio:
+        condition: service_healthy
+    restart: "no"
+volumes:
+  minio_data:
+  redis_data:

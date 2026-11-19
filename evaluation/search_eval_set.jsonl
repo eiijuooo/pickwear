@@ -1,0 +1,11 @@
+{"query":"검정 와이드 슬랙스","expect":{"category_l2":"슬랙스","color_main":"black"},"review_status":"draft"}
+{"query":"흰색 반팔 티셔츠","expect":{"category_l2":"티셔츠","color_main":"white"},"review_status":"draft"}
+{"query":"검정 후드티","expect":{"category_l2":"후드","color_main":"black"},"review_status":"draft"}
+{"query":"청바지","expect":{"category_l2":"데님"},"review_status":"draft"}
+{"query":"검정 셔츠","expect":{"category_l2":"셔츠/블라우스","color_main":"black"},"review_status":"draft"}
+{"query":"5만원 이하 슬랙스","expect":{"category_l2":"슬랙스","price_max":50000},"review_status":"draft"}
+{"query":"흰색 니트","expect":{"category_l2":"니트/스웨터","color_main":"white"},"review_status":"draft"}
+{"query":"검정 패딩","expect":{"category_l2":"패딩","color_main":"black"},"review_status":"draft"}
+{"query":"베이지 코트","expect":{"category_l2":"코트","color_main":"beige"},"review_status":"draft"}
+{"query":"츄리닝","expect":{"category_l2":"스웨트/트레이닝"},"review_status":"draft"}
+

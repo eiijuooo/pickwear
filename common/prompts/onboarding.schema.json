@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"$defs":{"score":{"type":"integer","minimum":0,"maximum":100}},"description":"properties and required are populated from persona_registry.json; total must be 100."}
