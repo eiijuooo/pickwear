@@ -1,0 +1,11 @@
+{
+  "all_static_bytes_identical": true,
+  "old_image": "sha256:5e58233bc38a63235ea335774895f443039c6636bb6d702e1a08567273d13c4c",
+  "tested_new_image": "sha256:645661493f3d48bfa1f1a777d8d6d6e1ead8ed25da2e5b2cd1db038694cefe8c",
+  "files": [
+    "0fa1d48056ded810da641238e065a32f86c1a0ebb198cee7ffd550e4ce6a2be9  /usr/share/nginx/html/assets/index-DuHTBryx.js",
+    "3214e753dfcd726f3570bc93a3a7c9d04cfcead89d12380ed339f861368ba567  /usr/share/nginx/html/index.html",
+    "843d887bed62f84a94a066a5d26bbac489a8624235292add2e077be4b2369897  /usr/share/nginx/html/assets/index-DVhntZut.css",
+    "876766b4e80133fd490603e073d3567425b88794828a9292104244c9e40875ed  /usr/share/nginx/html/50x.html"
+  ]
+}

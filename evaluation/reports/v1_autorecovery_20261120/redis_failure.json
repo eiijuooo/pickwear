@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/api/recommend?user_id=autorecovery-redis-down&top_n=3",
+    "status": 200,
+    "request_id": "6bc7f188-d772-4435-9ad5-bfbc3cc8309d",
+    "degraded": [
+      "explanation_evidence",
+      "redis"
+    ],
+    "catalog_version": "v20261119-2200"
+  },
+  {
+    "path": "/api/search",
+    "status": 200,
+    "request_id": "530d9136-6f14-44f9-8e75-992a490fcae1",
+    "degraded": [
+      "ai_embedding",
+      "redis"
+    ],
+    "catalog_version": "v20261119-2200"
+  }
+]

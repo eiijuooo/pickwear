@@ -232,3 +232,11 @@ api_gateway/app.py·rec_models/app.py의 요청 ID 연결 계측도 기존 배�
 시험 포트는localhost19300/19501/19000/19002/19090이며 사용 중이면 기동 전에 명시적으로 다른 포트를 선택한다. 기존 폴더를 덮어쓰지 않는다.
 동시restart502 관측이 있어 종료는 `docker compose --env-file TEST/.env -f TEST/rehearsal.compose.json -p pw-v1-parallel-rehearsal-20261120 stop`, 시작은 같은 접두명령의 `up -d --wait`를 사용한다. 볼륨 삭제 옵션은 금지한다.
 시험 이미지 복원은2객체와runs12개 범위다. 전체 이미지 복원/외부 서버 설치/HTTPS 검수는 별도다. 자세한 검증과 원장·한계는 docs/V1_PARALLEL_RESTORE_20261120.md 참조.
+
+## 2026-11-20 자동 회복 프록시
+
+최신로컬묶음은 `data/runtime/m10/bundle-v13-v1-autorecovery-20261120.tar`와동명SHA sidecar다. frontend이미지추가는 `data/recovery/v1-autorecovery-20261120/` 참조. 이전묶음/이미지/DPAPI는보존한다.
+local 및production프록시는DockerDNS를재조회한다. 시험에서backend정상화와실제IP변경뒤수동reload없이API가회복됐다. 현재버전에서는수동nginxreload를일상재시작의필수단계로두지않는다.
+운영안전재시작: `docker compose stop` → `docker compose up -d --wait` → customer `/health`/API 확인. 기동중일시502는가능하다. 지속실패는backendhealth·실제IP/DNS·nginx로그를대조한다.
+분리시험은생성된rehearsal.compose.json/시험.env/고유project를끝까지명시한다. `prepare_bundle_rehearsal.py`의rehearsal-info lifecycle안내를참고한다. 운영frozenCompose/볼륨으로대체하지않는다.
+상세검증과복귀: docs/V1_AUTORECOVERY_20261120.md. 전체객체복원·다른호스트이미지load·실제HTTPS/외부배포는이번에실행하지않았다.

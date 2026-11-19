@@ -1,0 +1,56 @@
+{
+  "start_sha": "a88fc6fa9f8bb087ed82b6780004f37456ee7312",
+  "catalog_version": "v20261119-2200",
+  "policy_version": "v1-no-newness-20261119",
+  "same_container_restart": "automatic recovery passed before and after",
+  "changed_address_before": "failed after healthy; stale nginx upstream",
+  "changed_address_after": "automatic recovery passed without frontend restart/reload",
+  "production_change": "frontend only",
+  "static_assets_equal": true,
+  "operating_ai_on": true,
+  "provider_delta": 0,
+  "tests": {
+    "proxy_contract_unittest": 5,
+    "rehearsal_safety_unittest": 3,
+    "production_auth_http": 18,
+    "frontend_type_and_build": "passed",
+    "browser": "not run"
+  },
+  "bundle": {
+    "path": "data\\runtime\\m10\\bundle-v13-v1-autorecovery-20261120.tar",
+    "sha256": "aca16cc05701e3d35e04acab3b46043bcc7fe6f10e28e0c3fc9fc71a119dba18",
+    "files": 353,
+    "objects": 20504,
+    "objects_manifest_unchanged": true,
+    "changed_files": [
+      "docs/V1_AI_EXECUTION_OPTIONS_20261120.md",
+      "docs/V1_AUTORECOVERY_20261120.md",
+      "docs/V1_LOCAL_DEMO_20261119.md",
+      "frontend/nginx.conf",
+      "frontend/production/routes.conf",
+      "tests/test_proxy_recovery.py",
+      "tools/README_DEPLOY.md",
+      "tools/prepare_bundle_rehearsal.py",
+      "tools/verify_proxy_recovery.py"
+    ],
+    "final_source_matches": true,
+    "whole_nine_service_boot_repeated": false,
+    "runtime_evidence": "prior v11/v12 base plus new frontend image actual recovery tests"
+  },
+  "policy_recommendation": "A: retain current deadlines and fallbacks; B design only, requires separate product approval",
+  "preservation": {
+    "protected35": true,
+    "other8containers_unchanged": true,
+    "test_environment_stopped": true,
+    "old_tags_and_bundles_preserved": true
+  },
+  "limitations": [
+    "temporary startup502 remains possible",
+    "polling resolution not zero downtime guarantee",
+    "no new A4/A5 supplier calls",
+    "no whole object restore",
+    "no different host image load",
+    "no physical mobile",
+    "no external deployment"
+  ]
+}

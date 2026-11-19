@@ -1,0 +1,88 @@
+[
+  {
+    "path": "/",
+    "auth": "none",
+    "status": 401
+  },
+  {
+    "path": "/",
+    "auth": "wrong",
+    "status": 401
+  },
+  {
+    "path": "/",
+    "auth": "correct",
+    "status": 200
+  },
+  {
+    "path": "/health",
+    "auth": "none",
+    "status": 401
+  },
+  {
+    "path": "/health",
+    "auth": "wrong",
+    "status": 401
+  },
+  {
+    "path": "/health",
+    "auth": "correct",
+    "status": 200
+  },
+  {
+    "path": "/api/personas",
+    "auth": "none",
+    "status": 401
+  },
+  {
+    "path": "/api/personas",
+    "auth": "wrong",
+    "status": 401
+  },
+  {
+    "path": "/api/personas",
+    "auth": "correct",
+    "status": 200
+  },
+  {
+    "path": "/api/images/5244137?size=thumb",
+    "auth": "none",
+    "status": 401
+  },
+  {
+    "path": "/api/images/5244137?size=thumb",
+    "auth": "wrong",
+    "status": 401
+  },
+  {
+    "path": "/api/images/5244137?size=thumb",
+    "auth": "correct",
+    "status": 200
+  },
+  {
+    "path": "/api/admin/stats",
+    "admin_token": "absent/wrong",
+    "status": 401
+  },
+  {
+    "path": "/api/admin/stats",
+    "admin_token": "absent/wrong",
+    "status": 401
+  },
+  {
+    "path": "/api/admin/stats",
+    "admin_token": "correct",
+    "status": 200
+  },
+  {
+    "post_status": 200,
+    "metadata_present": true,
+    "results": 3
+  },
+  {
+    "json_404": true
+  },
+  {
+    "upload_over_8m": 413
+  }
+]

@@ -71,7 +71,11 @@ def prepare(bundle,target):
     info={'project':PROJECT,'bundle':str(bundle),'sha256':side['sha256'],'files_verified':len(records),
           'objects_total_manifest':len(manifest['objects']),'object_bytes_rechecked':False,
           'production_before':observed,'images':{k:v['image'] for k,v in config['services'].items()},
-          'minio_entrypoint':config['services']['minio']['entrypoint'],'minio_command':config['services']['minio']['command']}
+          'minio_entrypoint':config['services']['minio']['entrypoint'],'minio_command':config['services']['minio']['command'],
+          'lifecycle':{'start':['up','-d','--wait','--wait-timeout','150'],'stop':['stop'],
+                       'safe_restart':'stop then up --wait with the same explicit compose/env/project; never down -v',
+                       'readiness_probe':'http://127.0.0.1:19300/health',
+                       'static_html_is_not_backend_readiness':True}}
     (target/'rehearsal-info.json').write_text(json.dumps(info,indent=2),encoding='utf-8')
     print(json.dumps({'project':PROJECT,'files':len(records),'target':str(target)}))
 
