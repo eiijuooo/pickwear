@@ -1,0 +1,20 @@
+{
+  "tested_bundle": "data\\runtime\\m10\\bundle-v11-v1-parallel-20261120.tar",
+  "final_bundle": "data\\runtime\\m10\\bundle-v12-v1-parallel-20261120.tar",
+  "sha256": "9ccdff980fd8579ea5a010c33eaea72260da65cd57ad1ec1b31cfbdf7e1a2214",
+  "bytes": 2143221760,
+  "files": 349,
+  "objects": 20504,
+  "changed_files": [
+    "docs/V1_LOCAL_DEMO_20261119.md",
+    "docs/V1_PARALLEL_RESTORE_20261120.md",
+    "tests/test_bundle_rehearsal.py",
+    "tools/README_DEPLOY.md",
+    "tools/prepare_bundle_rehearsal.py",
+    "tools/smoke_bundle_rehearsal.py"
+  ],
+  "application_data_and_objects_identical": true,
+  "current_source_matches_all_bundle_files": true,
+  "final_bundle_fresh_boot": false,
+  "boot_evidence": "v11 same application/data/images"
+}

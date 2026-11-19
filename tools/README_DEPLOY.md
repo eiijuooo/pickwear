@@ -222,3 +222,13 @@ api_gateway/app.py·rec_models/app.py의 요청 ID 연결 계측도 기존 배�
 2026-11-18 박스 모델 정정: 위1344px 고객CSS 설명은 정정한다. 원본content-box1344+padding96과
 같은 전체 폭을 위해 앱border-box 컨테이너는1440px로 보정했다. 최신 보고서 상단 참조.
 기존 묶음에는 이번 정정과 최신 요청 로그 변경이 미포함이며 외부 배포는 하지 않았다.
+
+
+## 2026-11-20 최신 로컬 묶음
+
+현재 V1-no-newness/병렬검색 묶음은 `data/runtime/m10/bundle-v12-v1-parallel-20261120.tar`와 SHA sidecar다. v10/v11은 보존한다.
+실행이미지는 `data/recovery/v1-parallel-20261120/recovery-manifest.json`의 이전9이미지+변경3이미지 아카이브를 함께 참조한다.
+분리 기동은 `tools/prepare_bundle_rehearsal.py BUNDLE NEW_DIRECTORY` 후 생성한 rehearsal.compose.json과 시험.env만 사용한다. 운영 frozen Compose를 프로젝트명만 바꿔 사용하지 않는다.
+시험 포트는localhost19300/19501/19000/19002/19090이며 사용 중이면 기동 전에 명시적으로 다른 포트를 선택한다. 기존 폴더를 덮어쓰지 않는다.
+동시restart502 관측이 있어 종료는 `docker compose --env-file TEST/.env -f TEST/rehearsal.compose.json -p pw-v1-parallel-rehearsal-20261120 stop`, 시작은 같은 접두명령의 `up -d --wait`를 사용한다. 볼륨 삭제 옵션은 금지한다.
+시험 이미지 복원은2객체와runs12개 범위다. 전체 이미지 복원/외부 서버 설치/HTTPS 검수는 별도다. 자세한 검증과 원장·한계는 docs/V1_PARALLEL_RESTORE_20261120.md 참조.

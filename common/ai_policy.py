@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass,field
+from threading import Event
 import time
 
 SEARCH_SECONDS=3.0
@@ -18,7 +19,8 @@ class AIPolicy:
     max_calls:int=0
     reserve_seconds:float=0.0
     records:list=field(default_factory=list)
-    def remaining(self):return max(0.0,self.deadline-time.time()-self.reserve_seconds)
+    cancelled:Event=field(default_factory=Event)
+    def remaining(self):return 0.0 if self.cancelled.is_set() else max(0.0,self.deadline-time.time()-self.reserve_seconds)
 
 
 CURRENT=ContextVar("ai_policy",default=None)

@@ -18,6 +18,7 @@ from common.ai_policy import CURRENT
 from common.redis_state import RedisState, StateUnavailable
 from common.ai_errors import provider_error
 from common.ai_audit import emit
+from common.ai_state import SerializedState
 
 DIMENSION = 768
 EMBEDDING_MODEL = "gemini-embedding-2"
@@ -134,7 +135,7 @@ def close_clients():
 
 class Gateway:
     def __init__(self, state=None, config=None, provider=None):
-        self.state = state or RedisState()
+        self.state = SerializedState(state or RedisState())
         self.config = config if config is not None else configuration()
         self.provider = provider
         self._clients={}
@@ -191,18 +192,21 @@ class Gateway:
                 'provider_ms':(perf_counter()-started)*1000,'sdk_preparation_ms':preparation_ms,'usage':{k:getattr(usage,k,None) for k in usage_fields} if usage else None})
 
     def invoke(self, point, kind, payload, schema, validator):
-        started=perf_counter();policy=CURRENT.get();offset=len(policy.records) if policy else 0
-        try:return self._invoke(point,kind,payload,schema,validator)
+        started=perf_counter();policy=CURRENT.get()
+        if policy is None or point not in policy.allowed:raise AIUnavailable('ai_not_allowed')
+        record={"point":point,"kind":kind,"provider_calls":0,"status":"skipped",
+                'started_at':datetime.now(timezone.utc).isoformat()}
+        policy.records.append(record)
+        try:return self._invoke(point,kind,payload,schema,validator,record)
         finally:
-            if policy and len(policy.records)>offset:
-                policy.records[offset]['elapsed_ms']=(perf_counter()-started)*1000
-                emit(policy,self.config,policy.records[offset])
+            record['elapsed_ms']=(perf_counter()-started)*1000
+            record['finished_at']=datetime.now(timezone.utc).isoformat()
+            emit(policy,self.config,record)
 
-    def _invoke(self, point, kind, payload, schema, validator):
+    def _invoke(self, point, kind, payload, schema, validator, record):
         policy = CURRENT.get()
         if policy is None or point not in policy.allowed: raise AIUnavailable("ai_not_allowed")
-        record = {"point":point, "kind":kind, "provider_calls":0, "status":"skipped"}
-        policy.records.append(record)
+        if policy.remaining()<=0:raise AIUnavailable('deadline_exhausted')
         if self.config.get("AI_DISABLED", "1") == "1":
             record["reason"] = "ai_disabled"; raise AIUnavailable("ai_disabled")
         if self.config.get("LLM_PROVIDER") != "gemini" or key_status(self.config.get("LLM_API_KEY"))!='present':
@@ -242,31 +246,33 @@ class Gateway:
                 kind_limit='EMBEDDING' if point=='A3' else 'GENERATION'
                 ledger_keys.append(f"ai:run:{self.config['AI_RUN_ID']}:{kind_limit.lower()}")
                 ledger_args.append(int(self.config.get(f'AI_RUN_{kind_limit}_LIMIT',0)))
-            permitted = self.state.eval(RESERVE_LUA,
-                ledger_keys,
-                ledger_args)
-            if not permitted: raise AIUnavailable("ai_call_limit")
-            timeout=min(timeout,policy.remaining())
-            if timeout<=0:
-                self.state.eval(RELEASE_LUA,ledger_keys,[])
-                raise AIUnavailable("deadline_exhausted")
-            record.update(provider_calls=1,status="provider")
-            emit(policy,self.config,record,'attempt_started')
             timing={}
             def execute():
                 PROVIDER_TIMING.value=timing
-                try: return self.provider_call(kind,model,payload,schema,timeout)
+                try:
+                    remaining=min(timeout,policy.remaining())
+                    if remaining<=0:raise AIUnavailable('deadline_exhausted')
+                    permitted=self.state.eval(RESERVE_LUA,ledger_keys,ledger_args)
+                    if not permitted:raise AIUnavailable('ai_call_limit')
+                    remaining=min(remaining,policy.remaining())
+                    if remaining<=0:
+                        self.state.eval(RELEASE_LUA,ledger_keys,[])
+                        raise AIUnavailable('deadline_exhausted')
+                    record.update(provider_calls=1,status='provider',timeout_seconds=remaining,
+                                  remaining_before_provider_seconds=policy.remaining())
+                    emit(policy,self.config,record,'attempt_started')
+                    return self.provider_call(kind,model,payload,schema,remaining)
                 finally:
                     PROVIDER_TIMING.value=None
                     SLOTS.release()
             future = EXECUTOR.submit(execute); submitted = True
-            record['timeout_seconds']=timeout;record['remaining_before_provider_seconds']=policy.remaining()
             started=perf_counter()
             try:response=future.result(timeout=timeout)
             finally:
                 record['wait_ms']=(perf_counter()-started)*1000
                 record['provider_timing']=dict(timing)
             if isinstance(response,ProviderResult):record.update(response.metadata);response=response.value
+            if policy.remaining()<=0:raise AIUnavailable('deadline_exhausted')
             validation_started=perf_counter()
             value = validator(response)
             record['validation_ms']=(perf_counter()-validation_started)*1000

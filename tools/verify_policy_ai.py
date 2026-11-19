@@ -74,7 +74,8 @@ def install_guard(role):
 
     state.eval = guarded_eval
     instance = ai.instance()
-    instance.state = state
+    from common.ai_state import SerializedState
+    instance.state = SerializedState(state)
     assert instance.config.get('AI_RUN_ID') == 'local-use-20261117'
     assert instance.config.get('AI_DISABLED') == '0'
 

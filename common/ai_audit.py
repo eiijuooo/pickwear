@@ -4,6 +4,7 @@ import logging
 from datetime import datetime,timezone
 
 FIELDS=('point','kind','status','provider_calls','requested_model','response_model',
+        'started_at','finished_at',
         'reason','failure_category','timeout_seconds','remaining_before_provider_seconds',
         'wait_ms','provider_ms','provider_timing','validation_ms','usage','elapsed_ms')
 

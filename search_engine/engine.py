@@ -1,5 +1,6 @@
 """Q1-Q7 orchestration, without personalization or gateway routes."""
 import json
+import time
 from pathlib import Path
 import numpy as np
 from pydantic import ValidationError
@@ -13,6 +14,7 @@ from search_engine.validation import validate_request
 from search_engine.retrieval import (keyword_candidates, vector_candidates, merge_candidates,
                                       normalize_query, KEYWORD_MERGE_LIMIT)
 from search_engine.filters import rank_candidates
+from search_engine import parallel_ai
 
 MIN_RESIDUAL_WORDS = 2
 PROMPT_DIR = Path(__file__).resolve().parents[1] / "common/prompts"
@@ -67,6 +69,30 @@ class SearchEngine:
         else:
             parsed, spans = parse_details("")
             pipeline.skip("Q2", "규칙 파서", 0, "image_only")
+        policy = CURRENT.get()
+        eligible_intent = len(parsed['residual'].split()) >= MIN_RESIDUAL_WORDS and not self.ai_disabled
+        def intent():
+            local_pipe = Pipeline();started_at=time.time()
+            def interpret():
+                try:
+                    prompt = (PROMPT_DIR / 'search_parse.txt').read_text(encoding='utf-8')
+                    prompt += '\n' + json.dumps({'residual': parsed['residual']}, ensure_ascii=False)
+                    schema = json.loads((PROMPT_DIR / 'search_parse.schema.json').read_text(encoding='utf-8'))
+                    return merge_ai(parsed, self.ai.complete_json(prompt, schema)), None
+                except AI_FAILURES:return parsed, 'ai_interpretation_unavailable'
+            value, failure = local_pipe.step('Q3', '보조 해석', 1, 'rule', interpret)
+            row=local_pipe.trace[-1]
+            row.update(source='llm' if not failure and 'llm' in value['sources'].values() else 'rule',
+                       status='fallback' if failure else 'executed',note=failure,
+                       started_at=started_at,finished_at=time.time())
+            records=[r for r in policy.records if r['point']=='A4'] if policy else []
+            if records and records[-1]['status']=='cache':row['source']='cache'
+            return value,row
+        future = None
+        if (policy and image is None and request.query.strip() and eligible_intent
+                and 'A4' in policy.allowed and policy.max_calls >= 2):
+            future=parallel_ai.start(policy,intent)
+        vector_started=time.time()
         def embed():
             if self.ai_disabled:
                 return None, "ai_disabled"
@@ -89,28 +115,23 @@ class SearchEngine:
         else:
             pipeline.trace[-1]["source"] = getattr(self.ai, "embedding_source", "llm")
             active=CURRENT.get()
-            if active and active.records and all(r["status"]=="cache" for r in active.records):
+            if active and any(r["point"]=="A3" for r in active.records) and all(r["status"]=="cache" for r in active.records if r["point"]=="A3"):
                 pipeline.trace[-1]["source"]="cache"
             mode = "vector"
-        policy = CURRENT.get()
-        exhausted = bool(policy and ("A4" not in policy.allowed or sum(r["provider_calls"] for r in policy.records) >= policy.max_calls or policy.remaining() <= 0))
-        if len(parsed["residual"].split()) < MIN_RESIDUAL_WORDS or self.ai_disabled or exhausted:
-            pipeline.skip("Q3", "보조 해석", 1, "ai_disabled" if self.ai_disabled else "ai_budget_exhausted" if exhausted else "insufficient_residual")
+        if future is not None:
+            pipeline.trace[-1].update(parallel_group='search_ai',started_at=vector_started,finished_at=time.time())
+            outcome=parallel_ai.finish(future,policy)
+            if outcome is None:
+                pipeline.skip('Q3','보조 해석',1,'deadline_exhausted')
+                pipeline.trace[-1].update(source='fallback',status='fallback')
+            else:
+                parsed,row=outcome;row['parallel_group']='search_ai';pipeline.trace.append(row)
         else:
-            def interpret():
-                try:
-                    prompt = (PROMPT_DIR / "search_parse.txt").read_text(encoding="utf-8")
-                    prompt += "\n" + json.dumps({"residual": parsed["residual"]}, ensure_ascii=False)
-                    schema = json.loads((PROMPT_DIR / "search_parse.schema.json").read_text(encoding="utf-8"))
-                    value = self.ai.complete_json(prompt, schema)
-                    return merge_ai(parsed, value), None
-                except AI_FAILURES:
-                    return parsed, "ai_interpretation_unavailable"
-            parsed, reason = pipeline.step("Q3", "보조 해석", 1, "rule", interpret)
-            pipeline.trace[-1].update(source="llm" if not reason and "llm" in parsed["sources"].values() else "rule",
-                                      status="fallback" if reason else "executed", note=reason)
-            if policy and policy.records and policy.records[-1]["point"]=="A4" and policy.records[-1]["status"]=="cache":
-                pipeline.trace[-1]["source"]="cache"
+            exhausted = bool(policy and ('A4' not in policy.allowed or sum(r['provider_calls'] for r in policy.records) >= policy.max_calls or policy.remaining() <= 0))
+            if not eligible_intent or exhausted:
+                pipeline.skip('Q3', '보조 해석', 1, 'ai_disabled' if self.ai_disabled else 'ai_budget_exhausted' if exhausted else 'insufficient_residual')
+            else:
+                parsed,row=intent();pipeline.trace.append(row)
         if mode == "keyword" and not request.query.strip():
             for stage, name in (("Q5", "검색"), ("Q6", "조건 필터"), ("Q7", "결합")):
                 pipeline.skip(stage, name, 0, "image_embedding_unavailable")
@@ -139,4 +160,4 @@ class SearchEngine:
         return {"catalog_version": self.catalog.version, "parsed_query": parsed, "results": results,
                 "search_mode": "hybrid" if merge else mode, "trace": pipeline.trace,
                 "degraded": (["ai_embedding"] if mode == "keyword" else [])+(["ai_interpretation"] if any(t['stage']=='Q3' and t.get('status')=='fallback' for t in pipeline.trace) else [])+(["redis"] if any(t.get("note")=="redis_unavailable" for t in pipeline.trace) else []),
-                "ai": {"records": list(policy.records) if policy else [], "provider_calls": sum(r["provider_calls"] for r in policy.records) if policy else 0}}
+                "ai": {"records": parallel_ai.response_records(policy), "provider_calls": sum(r["provider_calls"] for r in policy.records) if policy else 0}}

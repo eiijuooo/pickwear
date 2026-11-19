@@ -1,0 +1,1 @@
+{"status": "passed", "fake_provider_calls": 1, "real_provider_calls": 0, "lua_request_count": 1}
