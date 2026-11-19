@@ -1,0 +1,350 @@
+{
+  "observed_at": "2026-11-19T16:41:40.602121+00:00",
+  "code_sha": "3b3c822e752e33f72901dcbbe58591528378b95d",
+  "services": {
+    "api-gateway": {
+      "id": "2bd23fd09e3054df0533d5902278cfa960a9a361b37c1f56a150dd741ce127fc",
+      "image": "sha256:5a681b8b53094d18f12ff9ce915f761ba7afa747fa6434e65c74d55038854cb9",
+      "started": "2026-11-19T15:36:51.364618758Z",
+      "health": "healthy",
+      "status": "running"
+    },
+    "search-engine": {
+      "id": "58fa2eec86159effa0a35537422805e555261e753e3c0f83d85ed4e642546482",
+      "image": "sha256:2fd52d469257aef6dd5db52d21681328ae895cd645ae034aba0ddfd5cd8dab3a",
+      "started": "2026-11-19T15:36:40.472167934Z",
+      "health": "healthy",
+      "status": "running"
+    },
+    "rec-models": {
+      "id": "43a2ef63b54c24fa60d7432cb9f0b6da38a2c55d645de788be23977f17445ad6",
+      "image": "sha256:664c3d23fe948fdfff2fbce44bbef5229b54112ad8b67c00cf1af5b63398c13e",
+      "started": "2026-11-19T13:12:55.97722334Z",
+      "health": "healthy",
+      "status": "running"
+    },
+    "frontend": {
+      "id": "1b79479774cbbbff7a5a53d2b19d9c20f45c474de56b23376eb1ee95d5ba75d5",
+      "image": "sha256:645661493f3d48bfa1f1a777d8d6d6e1ead8ed25da2e5b2cd1db038694cefe8c",
+      "started": "2026-11-19T16:03:41.439388176Z",
+      "health": "healthy",
+      "status": "running"
+    },
+    "dashboard": {
+      "id": "b56ed558ec7f4732126e03417ff81e7c229b8f86a029d089d987caafc0eca4f1",
+      "image": "sha256:f1131d4c4f7a79ed4f038ae439efc25f8021786e724128aec50abe7d01c4d4a3",
+      "started": "2026-11-19T13:51:08.40905173Z",
+      "health": "healthy",
+      "status": "running"
+    },
+    "ct-pipeline": {
+      "id": "1d2886591cdf40a876472bb74a1f63930833fd97721ce41c11af763bfc7229a0",
+      "image": "sha256:6bdf049f49b1082dce4fc85d0c2efa48c6715c1d4d07883b1165d43757e5e184",
+      "started": "2026-11-19T15:37:02.196077478Z",
+      "health": "healthy",
+      "status": "running"
+    },
+    "simulator": {
+      "id": "c8822e744ed32860fb8f9b53c6ad6bff9ec3cb2646a33c141af8b79cb1621e58",
+      "image": "sha256:75719cce968d3af9cfa7bb5b30e63de5ebf242dbb1227c534394c87228a08c77",
+      "started": "2026-11-17T11:13:19.500129747Z",
+      "health": "healthy",
+      "status": "running"
+    },
+    "redis": {
+      "id": "bb3a17bcf18b610dd09f3b90e58b6a3d72a65564d1eccdebeaf54d2d958f2e5f",
+      "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "started": "2026-11-16T16:27:22.177385543Z",
+      "health": "healthy",
+      "status": "running"
+    },
+    "minio": {
+      "id": "66f5cd4d1c08ba946f220490e770b15e0e7f74dd4b7528cca993b3656ebb82b1",
+      "image": "sha256:b706300e9994b92f0f28e25211150ee4f1f1e81ca68bcaca3d4ffa77775e2924",
+      "started": "2026-11-16T16:27:21.935982535Z",
+      "health": "healthy",
+      "status": "running"
+    }
+  },
+  "unchanged_since_autorecovery": true,
+  "health": {
+    "customer": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "dependencies": {
+          "search": true,
+          "rec": true,
+          "redis": true,
+          "minio": true
+        },
+        "counts": {
+          "all_items": 10410,
+          "service_items": 10246,
+          "index_items": 10229,
+          "service_without_embedding": 17
+        },
+        "ai_configuration": {
+          "ai_disabled": false,
+          "generation_model": "gemini-3.1-flash-lite",
+          "thinking_level": "MINIMAL",
+          "embedding_model": "gemini-embedding-2",
+          "key_status": "present",
+          "usage_policy": {
+            "run_id": "local-use-20261117",
+            "generation_limit": "100",
+            "embedding_limit": "200",
+            "daily_limit": "300",
+            "daily_basis": "UTC"
+          }
+        },
+        "request_id": "a830a379-5169-4212-8413-a61b08475506",
+        "catalog_version": "v20261119-2200",
+        "trace": [
+          {
+            "stage": "rec",
+            "source": "store",
+            "status": "executed",
+            "in": 1,
+            "out": 1,
+            "ms": 4.40140999853611
+          },
+          {
+            "stage": "search",
+            "source": "store",
+            "status": "executed",
+            "in": 1,
+            "out": 1,
+            "ms": 5.471739015774801
+          },
+          {
+            "stage": "redis",
+            "name": "redis 상태",
+            "in": 1,
+            "out": 1,
+            "source": "store",
+            "status": "executed",
+            "ms": 0.8241239993367344
+          },
+          {
+            "stage": "minio",
+            "name": "minio 상태",
+            "in": 1,
+            "out": 1,
+            "source": "store",
+            "status": "executed",
+            "ms": 4.123777995118871
+          },
+          {
+            "stage": "response",
+            "name": "응답 조립",
+            "in": 1,
+            "out": 1,
+            "source": "rule",
+            "status": "executed",
+            "ms": 0.008180009899660945
+          }
+        ],
+        "degraded": []
+      }
+    },
+    "search": {
+      "status": 200,
+      "body": {
+        "request_id": "7329fd8b-ae2c-4569-957c-5335231dd7be",
+        "catalog_version": "v20261119-2200",
+        "trace": [
+          {
+            "stage": "health",
+            "name": "카탈로그 상태",
+            "in": 1,
+            "out": 1,
+            "source": "store",
+            "status": "executed",
+            "ms": 0.004030996933579445
+          }
+        ],
+        "status": "ok",
+        "counts": {
+          "all_items": 10410,
+          "service_items": 10246,
+          "index_items": 10229,
+          "service_without_embedding": 17
+        },
+        "ai_disabled": false,
+        "ai_integration": "gateway_contract_M4",
+        "external_ai_calls": null,
+        "model_and_version_verified": false,
+        "ai_configuration": {
+          "ai_disabled": false,
+          "generation_model": "gemini-3.1-flash-lite",
+          "thinking_level": "MINIMAL",
+          "embedding_model": "gemini-embedding-2",
+          "key_status": "present",
+          "usage_policy": {
+            "run_id": "local-use-20261117",
+            "generation_limit": "100",
+            "embedding_limit": "200",
+            "daily_limit": "300",
+            "daily_basis": "UTC"
+          }
+        }
+      }
+    },
+    "rec": {
+      "status": 200,
+      "body": {
+        "request_id": "8bf024d7-2aaa-4384-8959-9d1c38d38f96",
+        "catalog_version": "v20261119-2200",
+        "trace": [
+          {
+            "stage": "health",
+            "name": "카탈로그 상태",
+            "in": 1,
+            "out": 1,
+            "source": "store",
+            "status": "executed",
+            "ms": 0.0037119898479431868
+          }
+        ],
+        "status": "ok",
+        "counts": {
+          "all_items": 10410,
+          "service_items": 10246,
+          "index_items": 10229,
+          "service_without_embedding": 17
+        },
+        "model_and_version_verified": false,
+        "ai_calls": 0
+      }
+    },
+    "dashboard": {
+      "status": 200,
+      "body": "ok"
+    }
+  },
+  "ai_before": {
+    "metrics:ai_calls:A3": "5",
+    "metrics:ai_calls:A4": "6",
+    "metrics:ai_calls:A5": "11",
+    "ai:run:local-use-20261117:generation": "13",
+    "ai:run:local-use-20261117:embedding": "2",
+    "ai:daily:20261119": "13",
+    "ai:daily:20261120": null
+  },
+  "ai_after": {
+    "metrics:ai_calls:A3": "5",
+    "metrics:ai_calls:A4": "6",
+    "metrics:ai_calls:A5": "11",
+    "ai:run:local-use-20261117:generation": "13",
+    "ai:run:local-use-20261117:embedding": "2",
+    "ai:daily:20261119": "13",
+    "ai:daily:20261120": null
+  },
+  "ai_delta_zero": true,
+  "file_hashes": {
+    ".env": "ac0e53a292b8db9585914e238e81381180cc92a153cc7d6d26781d492b58781a",
+    "persona/persona_registry.json": "8640cb27d751178bca7cf9d07a11e9d768a00aa7cca5a4dc5da39e680b8d33fd",
+    "data/index/current": "accf5131dfaca678e5effa6f26189222ab9d336b37c2d29b15a93b6e60eb6a41",
+    "frontend/nginx.conf": "14bcb54b38f10a79ae39e2a15d068481b36b5970718e19352ba8cd759863910f",
+    "frontend/production/routes.conf": "8a879bad27d3b4ddc2451c397087761528f870db7ce193c832ee0d52fe90bd19"
+  },
+  "bundle": {
+    "sha256": "aca16cc05701e3d35e04acab3b46043bcc7fe6f10e28e0c3fc9fc71a119dba18",
+    "bytes": 2143252480,
+    "files": 353,
+    "objects": 20504,
+    "catalog_version": "v20261119-2200"
+  },
+  "bundle_manifest_sha256": "f2532bc05ae6f818b84212509132b2cd84c6b72fbbd8c74b5bda264f647cf497",
+  "archives": [
+    {
+      "path": "data/recovery/v1-no-newness-ai-20261119/v1-images.tar",
+      "exists": true,
+      "bytes": 576193024
+    },
+    {
+      "path": "data/recovery/v1-parallel-20261120/changed-images.tar",
+      "exists": true,
+      "bytes": 190763008
+    },
+    {
+      "path": "data/recovery/v1-autorecovery-20261120/frontend-image.tar",
+      "exists": true,
+      "bytes": 29073920
+    }
+  ],
+  "data_records": [
+    {
+      "path": "data/index/current",
+      "size": 15,
+      "sha256": "accf5131dfaca678e5effa6f26189222ab9d336b37c2d29b15a93b6e60eb6a41"
+    },
+    {
+      "path": "data/index/v20261119-2200/assets.snapshot.parquet",
+      "size": 1410845,
+      "sha256": "73386ccef502ed90358562fb1d0c7a977186dd99c0e79a8f9d9a30b91b8b377c"
+    },
+    {
+      "path": "data/index/v20261119-2200/collection_source.json",
+      "size": 21298,
+      "sha256": "62cf2c9783b5b5463c7326f56bd390d7efc01a4fcc5149bcf888614b33f5d639"
+    },
+    {
+      "path": "data/index/v20261119-2200/faiss.index",
+      "size": 31423533,
+      "sha256": "ab879638471ee4b7eb60227d7f257affbaf4dd9c07e5daf44958bd1eee61fefd"
+    },
+    {
+      "path": "data/index/v20261119-2200/item_embeddings.npy",
+      "size": 31423616,
+      "sha256": "d6331696b23f2adec84c3102b1f33b46d1bc9cd0fddcbda6d6bd065f95435f10"
+    },
+    {
+      "path": "data/index/v20261119-2200/item_ids.json",
+      "size": 112493,
+      "sha256": "48b70a65a5d8dd4c61d9a4f8f34f1892e6954e281a53d7faf947056080faa522"
+    },
+    {
+      "path": "data/index/v20261119-2200/item_neighbors.parquet",
+      "size": 2962452,
+      "sha256": "966a52f42d8fe2f0ca6a1f55d5faf3e468c99bd595d67c466a568d5b40c94b12"
+    },
+    {
+      "path": "data/index/v20261119-2200/item_persona_scores.parquet",
+      "size": 117684,
+      "sha256": "c7da394c48073157ce937489afa19a1a3fb478c3aeaa5cc64204501ed1c55abb"
+    },
+    {
+      "path": "data/index/v20261119-2200/items.parquet",
+      "size": 1602109,
+      "sha256": "163a189f18b5d07cbc08c2cb77d7855ffc6e8b9d2bb39248b01741fc96e5631c"
+    },
+    {
+      "path": "data/index/v20261119-2200/manifest.json",
+      "size": 25385,
+      "sha256": "b8178ad91fb08a14d6c87d114df609814f4eaf59b8943e324a319e288791e447"
+    },
+    {
+      "path": "data/index/v20261119-2200/persona_centroids.npy",
+      "size": 18560,
+      "sha256": "9ebe7a4e1530e80651100ee4ba40e2a871865ed2ab88ffd7fbf15a0510ab8f9b"
+    },
+    {
+      "path": "data/index/v20261119-2200/persona_registry.json",
+      "size": 6887,
+      "sha256": "8640cb27d751178bca7cf9d07a11e9d768a00aa7cca5a4dc5da39e680b8d33fd"
+    },
+    {
+      "path": "data/index/v20261119-2200/persona_representatives.json",
+      "size": 20670,
+      "sha256": "5c78fd1748e123b80981d45d79af972cb53f6d0a154a197b2216d0553f364b69"
+    },
+    {
+      "path": "persona/persona_registry.json",
+      "size": 6887,
+      "sha256": "8640cb27d751178bca7cf9d07a11e9d768a00aa7cca5a4dc5da39e680b8d33fd"
+    }
+  ],
+  "mutations": "documentation only; no service or data mutation"
+}

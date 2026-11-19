@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-19T16:40:38.113548+00:00",
+  "region": "ap-northeast-2",
+  "approved": {
+    "ramSizeInGb": 8,
+    "cpuCount": 2,
+    "diskSizeInGb": 160,
+    "price": 44
+  },
+  "mutation_calls": 0,
+  "status": "blocked",
+  "error": "aws: [ERROR]: The config profile (pickwear-m10) could not be found"
+}
