@@ -70,3 +70,5 @@ Get-Content -Raw tools/ai_status.py | docker compose exec -T api-gateway python 
 배포 묶음은 현재 프런트 변경을 포함한다고 간주하지 않는다. 배포 전 새 묶음·해시·포함 목록과 실서버 SSH/HTTPS/복원 검증이 별도로 필요하다.
 
 신상품 제거 정책: `v1-no-newness-20261119`. 기존 freshness_weight/newness_pref는 구형 입력 호환만 유지하며 ignored_fields로 표시하고 계산하지 않는다. 새 입력 UI는 핏·색·가격 문항과 네 가중치를 사용한다. 상품 원문의 신상 표현과 수집 날짜 출처는 신상품 판정 기능이 아니다.
+
+로컬 시연 기준: [2026-11-19 시연 순서](docs/V1_LOCAL_DEMO_20261119.md), [새 정책 실제 평가](docs/V1_LOCAL_FINAL_EVALUATION_20261119.md). 정식 검색 평가·새 정책 AI 실출력·실물 모바일은 별도 미확인이다.

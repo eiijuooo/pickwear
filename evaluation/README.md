@@ -1,8 +1,7 @@
 # M6 평가 실행·M7 파일 계약
 
 운영 알고리즘을 변경하지 않는 AI OFF 평가다. 구매/클릭 정답이나 시각적 품질 평가가 아니다.
-M4 생성 요청의 HTTP 400은 수정됐지만 A4/A5 출력·캐시 검수는 타임아웃으로 미완료다.
-운영 `AI_DISABLED=1`, 모델, 키, 시간 예산을 그대로 둔다.
+운영 AI ON 설정은 유지하고 평가 서비스만 AI OFF·키 없음으로 격리한다. 기존 A4/A5 성공 근거와 신상품 제거 후 새 실출력 미검수, cold A3+A4 공유3초 한계는 구분한다.
 
 ## 실행
 
@@ -134,7 +133,9 @@ CT의 `ct_pipeline.eval_runner`가 같은 M6 진입점을 별도 loopback 서비
 M7 실행/권한/미확인 사항은 `dashboard/README.md`와 `M7_REPORT.txt`를 참고한다.
 
 ## 대시보드 개편 A/B 계약
-기존 `python -m evaluation.run_ab ab-<고유회차>`를 유지한다. 기본 A는5가중치1, B는exploration_weight0이고 나머지1. `--a`/`--b`에 전체5필드 JSON을 전달해 변경한다. `python -m evaluation.run_eval --ab ab-<고유회차>`도 같은 실행기로 연결한다.
+기존 `python -m evaluation.run_ab ab-<고유회차>`를 유지한다. 기본 A는4가중치1, B는exploration_weight0이고 나머지1. `--a`/`--b`에 전체4필드 JSON을 전달해 변경한다. `python -m evaluation.run_eval --ab ab-<고유회차>`도 같은 실행기로 연결한다.
 실제 AI OFF gateway/search 및 별도 Redis namespace가 먼저 준비되어야 한다. CT의 기존 eval_runner --kind ab는 고유 worker/namespace를 준비하며 CT_RUN_EVAL을 변경하지 않는다. 운영 원장을 초기화하지 않는다.
 완료 M6의 200개 scenarios를 그대로 복사하고 양쪽 조건을 같은 입력·밴딧 상태에서 비교한다. R2 coverage 후보는 유지, R5 슬롯만 weight0으로 비활성화한다. 각 조건의 Coverage@50·다양성@10과 동적 페르소나별 상위20·1-Jaccard 쌍평균을 계산한다. UI 상위10 비교는 별도다.
 고유 회차의 scenarios.json/http.jsonl/ab.json, 마지막 완료 metadata.json을 저장한다. 과거 diversity0/2 결과와 파일은 보존한다. 새 A/B를 실제 사용자 온라인실험/취향정확도로 해석하지 않는다. 값·분모·목표·판정·계산시각·버전·설정과 원시순위를 함께 유지한다.
+
+새 회차 metadata에는 policy_version, active_weights와 적용 방식도 기록한다. 과거 메타데이터에 없는 정책은 미확인으로 표시하며 현재 정책을 소급 기입하지 않는다.

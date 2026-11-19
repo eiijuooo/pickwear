@@ -23,13 +23,14 @@ def digest(path):
 
 
 class Collector:
-    def __init__(self, folder, version, gateway, search, rec, redis_url, namespace):
+    def __init__(self, folder, version, gateway, search, rec, redis_url, namespace, admin_token=None):
         self.folder, self.version = Path(folder), version
         self.urls = dict(gateway=gateway, search=search, rec=rec)
         self.client = httpx.Client(timeout=HTTP_TIMEOUT, trust_env=False)
         self.redis = redis.Redis.from_url(redis_url, decode_responses=True,
                                          socket_timeout=2, socket_connect_timeout=2)
         self.namespace, self.requests = namespace, 0
+        self.admin_headers={"X-Admin-Token":admin_token} if admin_token else {}
         self.log = (self.folder/'http.jsonl').open('x', encoding='utf-8')
         self.attempt_log = (self.folder/'attempts.jsonl').open('x', encoding='utf-8')
 
@@ -43,6 +44,7 @@ class Collector:
         started=perf_counter()
         record['dispatch_at']=datetime.now(timezone.utc).isoformat()
         kwargs = {'params': payload} if method == 'GET' else {'json': payload}
+        if path.startswith('/api/admin/'):kwargs['headers']=self.admin_headers
         record.update(status=None,status_code=None,body={},response_request_id=None,error_kind=None,error_type=None)
         caught=None
         try:

@@ -37,7 +37,7 @@ def main():
     folder.mkdir(exist_ok=False)
     c = None; before = None; start_count = 0
     meta = dict(schema_version=1, run_id=args.run_id, started_kst=datetime.now(KST).isoformat(),
-                settings=vars(args), scope='M6 AI OFF evaluation; no synthetic clicks/labels; no M7-M9',
+                settings=vars(args), scope='V1 AI OFF isolated evaluation; synthetic inputs are not ground truth',
                 namespace=args.namespace, state_control='fresh isolated Redis; quality before exposure-writing latency',
                 completed=False)
     baseline = json.loads((ROOT/'evaluation/reports/m4_followup/baseline.json').read_text(encoding='utf-8'))
@@ -46,14 +46,20 @@ def main():
     # Capture all historical evidence and .env without ever printing the key.
     historical = list((ROOT/'evaluation/reports').rglob('*'))
     worker_folder=folder.with_name('worker-'+args.run_id)
-    historical = [p for p in historical if p.is_file() and folder not in p.parents and worker_folder not in p.parents]
+    active_logs=ROOT/'evaluation/reports'/os.environ.get('EVAL_ACTIVE_LOG_FOLDER','__none__')
+    if active_logs.parent!=ROOT/'evaluation/reports':raise ValueError('invalid active log folder')
+    historical = [p for p in historical if p.is_file() and folder not in p.parents and worker_folder not in p.parents and active_logs not in p.parents]
+    meta['excluded_active_logs']=str(active_logs.relative_to(ROOT))
     meta['excluded_current_worker_logs']=str(worker_folder.relative_to(ROOT))
     env_files = [ROOT/'.env'] if (ROOT/'.env').is_file() else []
     fingerprints = {str(p.relative_to(ROOT)):digest(p) for p in protected+historical+env_files}
     try:
         catalog = Catalog(ROOT/'data')
         meta.update(catalog_version=catalog.version, counts=catalog.counts,
-                    registry_sha256=digest(ROOT/'persona/persona_registry.json'))
+                    registry_sha256=digest(ROOT/'persona/persona_registry.json'),
+                    policy_version=catalog.manifest.get('policy_version'),
+                    active_weights=['personalization','price','diversity','exploration'],
+                    weight_mode='registry PROFILE mixture; no explicit override')
         c = Collector(folder, catalog.version, os.environ.get('EVAL_GATEWAY','http://127.0.0.1:8010'),
                       os.environ.get('EVAL_SEARCH','http://127.0.0.1:8012'),
                       os.environ.get('EVAL_REC','http://127.0.0.1:8013'),

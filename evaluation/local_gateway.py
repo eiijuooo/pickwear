@@ -6,6 +6,7 @@ from common.object_store import StoreUnavailable
 from rec_models.catalog import RecCatalog
 from api_gateway.service import GatewayService
 from api_gateway.app import create_app
+from api_gateway.admin_catalog import catalog_summary
 from search_engine.config import data_path
 
 
@@ -21,4 +22,5 @@ root=Path(__file__).resolve().parents[1]
 registry_path=root/'persona/persona_registry.json'
 catalog=RecCatalog(data_path(),registry_path)
 service=GatewayService(catalog,json.loads(registry_path.read_text(encoding='utf-8')),RedisState(),UnavailableImages())
+service.admin_catalog=catalog_summary(catalog,data_path())
 app=create_app(service)

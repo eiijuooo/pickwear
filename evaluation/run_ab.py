@@ -13,7 +13,7 @@ DEFAULT_B={**DEFAULT_A,'exploration_weight':0.0}
 def settings(value):
     result=json.loads(value)
     if set(result)!=set(WEIGHTS) or any(not isinstance(v,(int,float)) or not 0<=v<=5 for v in result.values()):
-        raise argparse.ArgumentTypeError('provide all five weights in 0..5')
+        raise argparse.ArgumentTypeError('provide all four weights in 0..5')
     return result
 
 
@@ -37,6 +37,7 @@ def main():
     c=Collector(folder,cat.version,os.environ['EVAL_GATEWAY'],os.environ['EVAL_SEARCH'],os.environ['EVAL_REC'],
                 os.environ['EVAL_REDIS'],os.environ['EVAL_NAMESPACE'])
     meta=dict(schema_version=1,run_id=run_id,catalog_version=cat.version,completed=False,
+              policy_version=cat.manifest.get('policy_version'),active_weights=list(WEIGHTS),
               started_kst=datetime.now(timezone.utc).isoformat(),source_scenarios=source.name,seed=scenario_data.get('seed'),settings={'A':args.a,'B':args.b})
     try:
         c.check_off();before=c.counters();snapshot=c.bandit_snapshot();conditions={}
@@ -45,6 +46,7 @@ def main():
             for payload in inputs:
                 record=c.call('rec','/recommend',{**payload,**value,'record_impressions':False})
                 if record['status']!=200:raise RuntimeError('ab_request_failed')
+                if record['body'].get('applied_weights')!={k.removesuffix('_weight'):v for k,v in value.items()}:raise RuntimeError('weights_not_applied')
                 groups.append(record['body']['recommendations'])
             persona_groups={};persona_records={}
             for key in [p['key'] for p in json.loads((root/'persona/persona_registry.json').read_text(encoding='utf-8'))['personas']]:
@@ -57,7 +59,7 @@ def main():
         if snapshot!=snapshot_after:raise RuntimeError('ab_snapshot_changed')
         calls=ai_delta(before['values'],after['values'],c.requests)
         if calls['provider_attempts']!=0:raise RuntimeError('unexpected_ai_attempt')
-        write_json(folder/'ab.json',dict(parameter='five_weights_exploration_slots',values={'A':args.a,'B':args.b},unit='dimensionless score multiplier; R2 coverage candidates retained',
+        write_json(folder/'ab.json',dict(parameter='four_weights_exploration_slots',values={'A':args.a,'B':args.b},unit='dimensionless score multiplier; R2 coverage candidates retained',
                    run_id=run_id,catalog_version=cat.version,persona_scope='each setting: same persona input except one-hot ratio, top20, unique pair mean',
                    scenarios=len(inputs),conditions=conditions,bandit_before=snapshot,bandit_after=snapshot_after,
                    ai_calls=calls,production_default_changed=False,source_scenarios=source.name))

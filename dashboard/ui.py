@@ -91,5 +91,6 @@ def report(name):
     body=fetch('/api/admin/reports/'+name)
     if not body:return None
     st.caption(f"회차 {body['run_id']} · 평가 버전 {body['report_catalog_version']} · 현재 {body['catalog_version']} · 완료 {body['metadata'].get('finished_kst','미확인')}")
+    st.caption(f"평가 정책 {body['metadata'].get('policy_version','미기록')} · 가중치 {body['metadata'].get('active_weights','미기록')}")
     if not body['same_catalog']:st.warning('평가와 현재 카탈로그가 다릅니다.')
     return body
