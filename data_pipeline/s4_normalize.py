@@ -10,7 +10,6 @@ import sqlite3
 from common.category_l2 import category_l2
 from common.query_terms import CATEGORY_LABELS, COLOR_LABELS, FIT_LABELS, SEASON_LABELS
 
-NEW_ITEM_WINDOW_DAYS = 30
 DATE_PATTERN = re.compile(r"/(20\d{6})/")
 BUNDLE_PATTERN = re.compile(r"세트|셋업|SET|PACK|1\+1", re.IGNORECASE)
 SLOTS = {"top": "top", "pants": "bottom", "outer": "outer"}
@@ -47,7 +46,6 @@ def registered_date(url):
 
 def normalize(products, list_prices, assets):
     dates = {row["id"]: registered_date(row["image_url"]) for row in products}
-    latest = max((day for day in dates.values() if day), default=None)
     items = []
     for row in products:
         item_id = row["id"]
@@ -55,7 +53,6 @@ def normalize(products, list_prices, assets):
             raise ValueError("product_id_not_string")
         category = row["category"]
         date = dates[item_id]
-        age = (latest - date).days if latest and date else None
         list_price = list_prices.get(item_id)
         item = {key: row.get(key) for key in ("name", "brand", "gender", "price", "color_sub",
                                              "fit", "thickness", "length", "sleeve", "price_checked_at")}
@@ -66,7 +63,6 @@ def normalize(products, list_prices, assets):
                     discount_rate=(1-row["price"]/list_price) if list_price and list_price > 0 else None,
                     season=split_values(row["season"]), material=split_values(row["material"]),
                     product_url=row["url"], source_image_url=row["image_url"], registered_at=date,
-                    item_age_days=age, is_new_item=age is not None and age <= NEW_ITEM_WINDOW_DAYS,
                     is_bundle=bool(BUNDLE_PATTERN.search(row["name"] or "")),
                     has_image=assets[item_id]["status"] == "ok", has_embedding=False)
         parts = [item["brand"], item["name"], CATEGORY_LABELS.get(category), item["category_l2"],

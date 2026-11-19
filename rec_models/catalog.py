@@ -1,6 +1,7 @@
 """Published recommendation inputs; no raw files or pipeline imports."""
 from collections import defaultdict
 import json
+import hashlib
 from pathlib import Path
 import numpy as np
 import pyarrow.parquet as pq
@@ -14,6 +15,10 @@ INDEX_FIELDS = ("category_l2", "category_l1", "color", "brand")
 class RecCatalog(Catalog):
     def __init__(self, data, registry):
         super().__init__(data)
+        if self.manifest.get('policy_version'):
+            from common.catalog_policy import POLICY_VERSION
+            if self.manifest['policy_version']!=POLICY_VERSION or hashlib.sha256(Path(registry).read_bytes()).hexdigest()!=self.manifest['persona_registry_sha256']:
+                raise ValueError('catalog_registry_policy_mismatch')
         self.registry = {p["key"]: p for p in json.loads(Path(registry).read_text(encoding="utf-8"))["personas"]}
         folder = Path(data) / "index" / self.version
         scores = pq.read_table(folder / "item_persona_scores.parquet").to_pylist()
@@ -39,3 +44,7 @@ class RecCatalog(Catalog):
             ids = sorted(self.ids, key=lambda k: (-self.persona_scores[k][persona], k))[:CENTROID_LIMIT]
             if ids:
                 self.centroids[persona] = self.matrix[[self.positions[k] for k in ids]].mean(axis=0)
+        if self.manifest.get('policy_version'):
+            stored=np.load(folder/'persona_centroids.npy',allow_pickle=False)
+            if not np.array_equal(stored,np.stack(list(self.centroids.values()))):
+                raise ValueError('persona_centroid_mismatch')

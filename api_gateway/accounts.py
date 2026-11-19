@@ -9,15 +9,18 @@ from api_gateway.features import ONBOARDING_TTL,ONBOARDING_CACHE_TTL
 from api_gateway.onboarding import analyze,normalize,interests
 from api_gateway.service import GatewayError
 from api_gateway import explanation_evidence
+from common.catalog_policy import POLICY_VERSION
 
 MAX_EXPLANATION_LENGTH=120
 PROMPTS=Path(__file__).resolve().parents[1]/"common/prompts"
 
 
 async def onboarding(service,payload,work):
+    ignored=['newness_pref'] if payload.get('newness_pref') is not None else []
+    payload={k:v for k,v in payload.items() if k!='newness_pref'}
     identity={k:v for k,v in payload.items() if k!="user_id"}
     config=ai_gateway.configuration()
-    contract=[config.get("GENERATION_MODEL"),config.get("AI_DISABLED"),config.get('GENERATION_THINKING_LEVEL',ai_gateway.THINKING_LEVEL),
+    contract=[POLICY_VERSION,service.catalog.version,config.get("GENERATION_MODEL"),config.get("AI_DISABLED"),config.get('GENERATION_THINKING_LEVEL',ai_gateway.THINKING_LEVEL),
               hashlib.sha256((PROMPTS/"onboarding.txt").read_bytes()).hexdigest(),
               hashlib.sha256((PROMPTS/"onboarding.schema.json").read_bytes()).hexdigest(),service.registry['personas']]
     digest=hashlib.sha256(json.dumps([identity,service.registry["onboarding"],contract],sort_keys=True).encode()).hexdigest()
@@ -43,7 +46,8 @@ async def onboarding(service,payload,work):
     stored=True
     try:await work.step("onboarding_pending","임시 점수 저장","store",lambda:service.state.set("onboarding_scores:"+payload["user_id"],result,ONBOARDING_TTL))
     except StateUnavailable:stored=False;work.degraded.add("redis")
-    return {**result,"stored":stored,"confirmed":False}
+    if ignored:work.pipe.trace.append({'stage':'compatibility','source':'rule','status':'skipped','in':len(ignored),'out':0,'ms':0,'ignored_fields':ignored,'policy_version':POLICY_VERSION})
+    return {**result,"stored":stored,"confirmed":False,'ignored_fields':ignored,'policy_version':POLICY_VERSION}
 
 
 async def select(service,payload,work):

@@ -10,7 +10,6 @@ POOL_FACTOR = 3
 NEAR_THRESHOLD = 0.01
 DIVERSITY_PENALTY = 0.003
 PRICE_PENALTY = 0.002
-FRESH_BONUS = 0.002
 DEFAULT_EXPLORATION_RATIO = 0.6
 MAX_SLOTS = 30
 MIN_EXPLORE_TOP_N = 3
@@ -19,7 +18,6 @@ CATEGORY_WEIGHT = 0.20
 PRICE_WEIGHT = 0.20
 COVERAGE_WEIGHT = 2.00
 UCB_WEIGHT = 0.60
-FRESH_WEIGHT = 0.30
 RANDOM_WEIGHT = 0.20
 MAX_CATEGORY_RUN = 2
 SINGLE_SLOT_DIVISOR = 3
@@ -55,9 +53,8 @@ def rerank(rows, catalog, top_n, weights, slots):
         rank = counts[item["category_l2"]]
         counts[item["category_l2"]] += 1
         parts = {"base":row["raw_score"], "diversity":-rank*DIVERSITY_PENALTY*weights["diversity"],
-                 "price":-price*PRICE_PENALTY*max(weights["price"]-1,0),
-                 "freshness":FRESH_BONUS*weights["freshness"]*bool(item["is_new_item"])}
-        reason = "new_item_boost" if item["is_new_item"] and row["reason"] == "ranking_score" else row["reason"]
+                 "price":-price*PRICE_PENALTY*max(weights["price"]-1,0)}
+        reason = row["reason"]
         result.append({**row,"soft_score":sum(parts.values()),"rerank_components":parts,"reason":reason})
     if result:
         boundary = result[0]["raw_score"]-NEAR_THRESHOLD
@@ -92,11 +89,9 @@ def explore(rows, main, enriched, catalog, request, profile, snapshot, slots):
         coverage = row["candidate_reason"] == "coverage_exploration"
         parts = {"score":SCORE_WEIGHT*score,"diversity":-CATEGORY_WEIGHT*weights["diversity"]*counts[item["category_l2"]],
                  "price":-PRICE_WEIGHT*max(weights["price"]-1,0)*price,"coverage":COVERAGE_WEIGHT*weights["exploration"]*coverage,
-                 "ucb":UCB_WEIGHT*weights["exploration"]*norm,"freshness":FRESH_WEIGHT*weights["freshness"]*bool(item["is_new_item"]),
+                 "ucb":UCB_WEIGHT*weights["exploration"]*norm,
                  "random":RANDOM_WEIGHT*weights["exploration"]*rng.random()}
         reason = "bandit_reward_exploration" if ucb[row["item_id"]] > 0 else "mab_exploration"
-        if item["is_new_item"] and not coverage:
-            reason = "new_item_boost"
         candidates.append({**row,"is_exploration":True,"reason":reason,"exploration_score":sum(parts.values()),
                            "exploration_components":parts,"ucb":ucb[row["item_id"]]})
     selected = sorted(candidates,key=lambda r:(-r["exploration_score"],r["item_id"]))[:slots]

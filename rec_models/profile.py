@@ -1,5 +1,5 @@
 """R1 pure normalization and explicitly supplied weight precedence."""
-WEIGHT_NAMES = ("personalization", "price", "diversity", "freshness", "exploration")
+WEIGHT_NAMES = ("personalization", "price", "diversity", "exploration")
 DEFAULT_WEIGHT = 1.0
 
 

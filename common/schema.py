@@ -76,7 +76,8 @@ class OnboardingRequest(BaseModel):
     fit_pref: Literal["regular","over","slim","any"] = "any"
     color_pref: Literal["neutral","colorful","any"] = "any"
     price_pref: Literal["low","medium","high","any"] = "any"
-    newness_pref: Literal["new","basic","any"] = "any"
+    # Accepted only for old clients; never used as a preference signal.
+    newness_pref: Literal["new","basic","any"] | None = None
     description: str = Field(default="",max_length=1000)
 
 

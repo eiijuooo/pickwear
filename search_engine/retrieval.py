@@ -42,8 +42,8 @@ def keyword_score(item, parsed, spans, modes, tokens=None):
 
 
 def recent_key(item):
-    day = item.get("registered_at")
-    return day.toordinal() if hasattr(day, "toordinal") else 0
+    # Compatibility helper: collection dates have no ordering meaning.
+    return 0
 
 
 def keyword_candidates(catalog, parsed, spans, modes, limit=CANDIDATE_LIMIT):

@@ -107,7 +107,7 @@ class NormalizeTests(unittest.TestCase):
                              "fit": "regular", "season": "spring;summer", "material": None})
         items = normalize(products, {row["id"]: 100 for row in products}, {row["id"]: {"status": "ok"} for row in products})
         self.assertEqual([item["item_id"] for item in items], ["001", "002", "003"])
-        self.assertEqual([item["is_new_item"] for item in items], [True, True, False])
+        self.assertTrue(all("is_new_item" not in item and "item_age_days" not in item for item in items))
         self.assertEqual(items[0]["registered_at"], date(2026, 10, 8))
         self.assertEqual(items[0]["season"], ["spring", "summer"])
         self.assertEqual(items[0]["material"], [])

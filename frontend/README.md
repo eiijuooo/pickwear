@@ -27,16 +27,15 @@ API 오류는 nginx SPA fallback으로 바뀌지 않는다. AI/관리/사이트 
 페르소나와 기본 비율은 /api/personas, 기존 확정 비율은 /api/features에서 읽는다.
 상품/벡터 유무로 프런트에서 제외하지 않는다. 실제 기본 추천은 /api/recommend다.
 
-| 19개 항목 | 전달 / 적용 |
+| 17개 항목 | 전달 / 적용 |
 |---|---|
 | 쇼핑 대상 | all/men/women; onboarding·search·recommend·outfit·swap |
 | 핏 | onboarding fit_pref; 추천 preferred_fit, any는 생략 |
 | 색 | onboarding color_pref |
 | 가격 성향 | onboarding price_pref |
-| 고르는 기준 | onboarding newness_pref |
 | 자유 입력 | onboarding description, 규칙 우선·지정 조건에서 A4 보조 해석; AI OFF는 규칙 대체 |
 | 페르소나 비율 | 동적 키; onboarding/select persona_scores; 표시용 합100 조절 |
-| 가중치5종 | 추천 *_weight 0..5; 생략 시 서버 혼합값, 0도 전달 |
+| 가중치4종 | 추천 *_weight 0..5; 생략 시 서버 혼합값, 0도 전달 |
 | 검색어 | personalized-search query; 코디 query |
 | 사진 | personalized-search image_base64; JPG/PNG decode·5MB 검사 |
 | 검색 개인화 강도 | personalized-search personalization_weight 0..1 |
@@ -102,3 +101,5 @@ M8 보완/M9 로컬 통합은 evaluation/reports/M9_REPORT.txt와 새 m9 회차�
 비율100% 항목을 낮추면 다른 항목이 모두0인 경우 균등 분배하는 기존 함수가 적용된다.
 과거 드래그 관측은 규칙 근거가 아니며, 별도 사용 제한이나 새 재분배 정책은 추가하지 않았다.
 빠른 저장·2초 표시·포커스의 격리 테스트와 실제 브라우저 확인은 최종 후속 보고서에서 구분한다.
+
+신상품 제거 정책: `v1-no-newness-20261119`. 기존 freshness_weight/newness_pref는 구형 입력 호환만 유지하며 ignored_fields로 표시하고 계산하지 않는다. 새 입력 UI는 핏·색·가격 문항과 네 가중치를 사용한다. 상품 원문의 신상 표현과 수집 날짜 출처는 신상품 판정 기능이 아니다.

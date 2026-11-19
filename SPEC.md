@@ -1,5 +1,27 @@
 # Pickwear 코디 추천 서비스 — 설계 명세서 v2
 
+## V1 후속 정책 개정: 신상품·최신성 제거 (2026-11-19)
+
+정책 식별자 `v1-no-newness-20261119`. 랜덤 수집 카탈로그의 날짜는 출시일/신상품 근거가 아니다.
+아래 계약은 4장의 날짜 파생, 5장 검색 동점, 6장 R1~R5, 7장 보충, 8장 취향,
+10장 입력, 11장 평가, 12장 화면의 기존 신상품 조항을 대체한다. V2 흐름/API는 도입하지 않는다.
+- 가중치는 personalization/price/diversity/exploration 네 가지, 범위0~5. 각 기존 기본값·PROFILE 값 유지.
+  R3의 (0.6*candidate_norm+0.4*w_persona*persona_norm)/(0.6+0.4*w_persona)는 그대로다.
+  가중치 합으로 재정규화하지 않는다. R2 fresh_boost, R4 0.002*w_fresh, R5 0.30*w_fresh*is_new 항은 제거한다.
+- 날짜 기반 동점/조회/보충 순서는 item_id 문자열 오름차순으로 대체한다. 사용자 최근 클릭 순서는 유지한다.
+- 페르소나 내부 ID·개수·색·비율과 나머지 규칙은 유지한다. new_item 규칙만 삭제하고,
+  기존 rule_increment/score_smoothing과 전체 페르소나 합 정규화를 유지하여 모든 상품 점수를 재계산한다.
+  기존 유효 벡터로 페르소나별 상위200개 평균 centroid를 재계산한다. 임베딩/FAISS/이웃/이미지는 재생성하지 않는다.
+- 신규 발행 items에서는 추정 item_age_days/is_new_item을 제거한다. registered_at은 출처 기록으로만 보존하며 계산에 사용하지 않는다.
+- 온보딩은 핏·색·가격 문항과 선택 자유 입력, 직접 비율 조절을 유지한다. newness 문항/최신성 키워드 가산은 제거한다.
+  구형 freshness_weight/newness_pref는 유효한 과거 입력을 수용하되 계산에서 무시하고 ignored_fields/trace로 알린다.
+  기존 저장 비율·대상·핏·클릭·밴딧은 삭제/재분석하지 않는다. '신상'이 포함된 상품명 원문은 보존한다.
+- 신상품 UI/점수분해/이유코드/정렬을 제거한다. 나머지 V1 디자인·400ms 자동저장·코디 두 벌 허용 정책 유지.
+- 정책/카탈로그/registry·프롬프트 버전으로 영향받는 결과/분석/설명 캐시를 분리한다. 임베딩 캐시·AI 원장 보존.
+- 파생 전용 새 버전을 생성하고 기존 S8 실제 검증·정상 publish 절차로 발행한다. raw/원천/이전 버전은 변경하지 않는다.
+  새 manifest의 registry SHA·정책을 로더에서 확인한다. 신상품 불변성, ID집합, 점수·centroid 정합성을 검증한다.
+
+
 Nov 15, 2026 · @가은
 
 ## 0. 한눈에 보기
@@ -184,8 +206,6 @@ AI를 부르는 곳은 다섯 군데뿐이고, 전부 `common/ai_gateway.py` 한
 | `product_url` | str | `url` |
 | `source_image_url` | str | `image_url` (수집 때만 사용) |
 | `registered_at` | date | `image_url`에서 정규식 `/(20\d{6})/` |
-| `item_age_days` | int | 카탈로그 최신 `registered_at` − `registered_at` |
-| `is_new_item` | bool | `item_age_days ≤ 30` (1,713건) |
 | `is_bundle` | bool | 상품명에 세트·셋업·SET·PACK·1+1 (266건) |
 | `price_checked_at` | date | 그대로 |
 | `search_text` | str | `brand + name + 대분류 한글 + category_l2 + 색상 한글 + fit 한글 + season 한글`을 이은 소문자 문자열 |
@@ -385,7 +405,7 @@ AI를 부르지 않는다. 검색어를 소문자로 바꾸고 아래 순서로 
 **5.4 벡터 검색과 키워드 검색 (Q5)**
 
 - 벡터 검색: 검색어 벡터(이미지도 있으면 두 벡터의 평균을 정규화)와 상품 이미지 벡터의 내적 상위 150개. 상품 벡터는 이미지에서만 만들어졌으므로 글과 사진을 비교하는 검색이다.
-- 키워드 검색(대체 경로): `search_text`에 대해 `점수 = 2 × (종류 일치) + 1.5 × (색상 일치) + 1 × (검색어 토큰이 포함된 수)`. 상위 150개, 동점은 `registered_at` 최신순.
+- 키워드 검색(대체 경로): `search_text`에 대해 `점수 = 2 × (종류 일치) + 1.5 × (색상 일치) + 1 × (검색어 토큰이 포함된 수)`. 상위 150개, 동점은 `item_id` 오름차순.
 - 벡터가 없는 상품은 벡터 검색에 나오지 않는다. 파서가 종류나 색상을 읽었으면 키워드 검색 상위 50개를 후보에 합친다(`vector_score = 0`).
 
 **5.5 조건 필터와 정렬 (Q6)**
@@ -434,15 +454,15 @@ combined = (1 - personal_blend) * (search_score / max_search)
 
 | 단계 | 이름 | 하는 일 | 파일 |
 | --- | --- | --- | --- |
-| R1 | 페르소나 반영 | 페르소나 비율로 관심 카테고리 하한과 가중치 5종을 정한다 | `recommend_service.py` |
+| R1 | 페르소나 반영 | 페르소나 비율로 관심 카테고리 하한과 가중치 4종을 정한다 | `recommend_service.py` |
 | R2 | 후보 생성 | 신호별 점수를 누적해 후보 P개를 만든다 | `candidate_service.py` |
 | R3 | 규칙 랭킹 | 후보 점수와 페르소나 적합도를 합쳐 순위를 매긴다 | `ranking_service.py` |
-| R4 | 리랭크 | 가격·다양성·신상품으로 미세 조정하고 다양성 가드를 적용한다 | `rerank_bridge.py` |
+| R4 | 리랭크 | 가격·다양성으로 미세 조정하고 다양성 가드를 적용한다 | `rerank_bridge.py` |
 | R5 | 탐색 슬롯 | 낯선 상품을 정해진 자리에 끼워 넣고 노출을 기록한다 | `rerank_bridge.py`, `bandit_store.py` |
 
 **6.1 입력**
 
-`user_id`, `top_n`(1\~100, 기본 10), `recent_clicks`(최신순), `session_interest`{카테고리: 점수}, `preferred_terms`, `avoid_terms`, `persona_hint`, `persona_scores`{페르소나: 점수}, `target_audience`(all·men·women), `preferred_fit`(선택), 가중치 5종(각 0.0\~5.0, 선택).
+`user_id`, `top_n`(1\~100, 기본 10), `recent_clicks`(최신순), `session_interest`{카테고리: 점수}, `preferred_terms`, `avoid_terms`, `persona_hint`, `persona_scores`{페르소나: 점수}, `target_audience`(all·men·women), `preferred_fit`(선택), 가중치 4종(각 0.0\~5.0, 선택).
 
 - 대상 카탈로그는 `curation_status`가 `approved` 또는 `flagged`인 상품이다.
 - `target_audience = men`이면 `gender ∈ {men, unisex}`, `women`이면 `{women, unisex}`만 본다(`ATTR_MODE_GENDER=filter`). `soft`면 필터 대신 일치 상품에 후보 점수 +3.0, `off`면 무시한다.
@@ -454,22 +474,22 @@ combined = (1 - personal_blend) * (search_score / max_search)
 3. 가중치: 각 가중치 k에 대해 `w_k = Σ_p r_p × PROFILE[p].get(k, 1.0)`. 요청으로 들어온 가중치가 있으면 그 값으로 덮어쓴다. 최종값은 응답 `applied_weights`에 싣는다.
 4. 페르소나 적합도: `persona_fit(item) = Σ_p r_p × item_persona_score[item][p]`.
 
-| 페르소나 `PROFILE` | personalization | price | diversity | freshness | exploration |
-| --- | --- | --- | --- | --- | --- |
-| trendsetter | 1.0 | 1.0 | 1.4 | 2.0 | 1.6 |
-| practical | 1.3 | 1.5 | 0.8 | 1.0 | 0.5 |
-| value | 1.2 | 2.2 | 1.0 | 1.0 | 0.5 |
-| basic | 1.7 | 1.0 | 0.4 | 1.0 | 0.2 |
-| quality | 1.4 | 1.0 | 1.5 | 1.0 | 0.4 |
-| color\_point | 1.4 | 1.0 | 0.8 | 1.0 | 0.8 |
+| 페르소나 `PROFILE` | personalization | price | diversity | exploration |
+| --- | --- | --- | --- | --- |
+| trendsetter | 1.0 | 1.0 | 1.4 | 1.6 |
+| practical | 1.3 | 1.5 | 0.8 | 0.5 |
+| value | 1.2 | 2.2 | 1.0 | 0.5 |
+| basic | 1.7 | 1.0 | 0.4 | 0.2 |
+| quality | 1.4 | 1.0 | 1.5 | 0.4 |
+| color\_point | 1.4 | 1.0 | 0.8 | 0.8 |
 
-표에 없는 키는 1.0으로 본다. 유효한 페르소나 비율이 없고 가중치도 생략됐다면 가중치 5종은 모두 기본값 1.0이다. 명시적으로 전달한 0도 덮어쓰기 값으로 유지한다.
+표에 없는 키는 1.0으로 본다. 유효한 페르소나 비율이 없고 가중치도 생략됐다면 가중치 4종은 모두 기본값 1.0이다. 명시적으로 전달한 0도 덮어쓰기 값으로 유지한다.
 
 **6.3 R2 후보 생성**
 
-후보 풀 크기 `P = max(75, int(top_n × 1.5))`, 신호별 조회 한도 `L = 2P`. 인덱스(`category_l2_to_ids`, `category_l1_to_ids`, `color_to_ids`, `brand_to_ids`)는 시작 시 `registered_at` 최신순(동일하면 `item_id` 오름차순)으로 만들어 둔다. `fresh_boost`는 신상품이면 0.5, 아니면 0이다.
+후보 풀 크기 `P = max(75, int(top_n × 1.5))`, 신호별 조회 한도 `L = 2P`. 인덱스(`category_l2_to_ids`, `category_l1_to_ids`, `color_to_ids`, `brand_to_ids`)는 시작 시 `item_id` 오름차순으로 만들어 둔다.
 
-콜드 스타트는 R1의 관심사 하한 주입 전 원래 입력의 클릭·관심사·검색어 용어가 모두 없는지로 판정한다. 콜드 스타트면 `persona_fit` 상위 P개를 `candidate_score = persona_fit + fresh_boost`로 반환하고 이유는 `cold_start_persona`다. 페르소나도 없으면 `registered_at` 최신순 P개다.
+콜드 스타트는 R1의 관심사 하한 주입 전 원래 입력의 클릭·관심사·검색어 용어가 모두 없는지로 판정한다. 콜드 스타트면 `persona_fit` 상위 P개를 `candidate_score = persona_fit`로 반환하고 이유는 `cold_start_persona`다. 페르소나도 없으면 `item_id` 오름차순 P개다.
 
 그 외에는 상품별 점수를 아래 순서로 누적한다.
 
@@ -485,8 +505,8 @@ combined = (1 - personal_blend) * (search_score / max_search)
 | 8 | 관심사 키 = `category_l2` | + 4.0 × 관심 점수 | — |
 | 9 | 관심사 키 = `category_l1` | + 2.0 × 관심 점수 | — |
 | 10 | 선호 핏과 `fit` 일치 | + 2.0 (`ATTR_MODE_FIT=soft`면 + 1.0, `off`면 0) | — |
-| 11 | 클릭한 상품은 제거, 남은 전부에 | + fresh\_boost | — |
-| 12 | P개 미만이면 `persona_fit` 내림차순으로 채움 | persona\_fit + fresh\_boost | `cold_start_persona` (5) |
+| 11 | 클릭한 상품 제외 | 가산 없음 | — |
+| 12 | P개 미만이면 `persona_fit` 내림차순으로 채움 | persona\_fit | `cold_start_persona` (5) |
 | 13 | 사용자 벡터와 가까운 상품 상위 `int(P × 0.5)`개 | + 2.0 / (순위+1) + 0.01 × max(유사도, 0) | `embedding_candidate` (20) |
 | 14 | 커버리지 탐색 상품 최대 `min(500, P)`개 | + max(0.01, 0.2 / 순위) | `coverage_exploration` (10) |
 
@@ -511,7 +531,7 @@ score = p + 0.08 * hits_preferred - 0.12 * hits_avoid
 
 **6.5 R4 리랭크**
 
-가중치는 diversity, price, freshness, exploration이고 기본값은 모두 1, 범위는 0\~5다. 카테고리 기준은 `category_l2`다(대분류가 3종뿐이라 대분류로는 다양성을 잴 수 없다).
+가중치는 diversity, price, exploration이고 기본값은 모두 1, 범위는 0\~5다. 카테고리 기준은 `category_l2`다(대분류가 3종뿐이라 대분류로는 다양성을 잴 수 없다).
 
 1. `score` 내림차순, `item_id` 오름차순으로 정렬한다.
 2. 상위 `min(N, 3 × top_n)`개를 풀로 잡고, 풀 안에서 정규화한 `price_norm`과 `category_l2` 내 순번 `cat_rank`(0부터)를 구해 `soft`를 계산한다.
@@ -522,7 +542,6 @@ score = p + 0.08 * hits_preferred - 0.12 * hits_avoid
 soft = base
      - cat_rank * 0.003 * w_div
      - price_norm * 0.002 * (w_price - 1)      # w_price > 1 일 때만
-     + 0.002 * w_fresh                         # 신상품일 때만, 이유 ranking_score → new_item_boost
 ```
 
 **6.6 R5 탐색 슬롯과 밴딧**
@@ -537,11 +556,10 @@ exploration_score =
   - 0.20 * max(w_price - 1, 0) * price_norm
   + 2.00 * w_expl  * (candidate_reason == "coverage_exploration")
   + 0.60 * w_expl  * ucb_norm
-  + 0.30 * w_fresh * is_new
   + 0.20 * w_expl  * random()
 ```
 
-- 이유 코드: 기본 `mab_exploration`, UCB 점수가 0보다 크면 `bandit_reward_exploration`, 신상품이면서 커버리지 후보가 아니면 `new_item_boost`. 세 경우 모두 `is_exploration = True`.
+- 이유 코드: 기본 `mab_exploration`, UCB 점수가 0보다 크면 `bandit_reward_exploration`, 그 외는 기본 이유를 유지한다. 두 경우 모두 `is_exploration = True`.
 - 난수 시드는 `sha256(user_id | recent_clicks[:5] | session_interest | terms)`로 고정한다. 같은 입력이면 같은 결과가 나온다.
 - 삽입 위치(0부터 세는 인덱스): 슬롯 1개면 `max(top_n // 3, 1)`. 여러 개면 `round(top_n / (슬롯 수 + 1) × i)`, i = 1..슬롯 수. 0번 자리에는 넣지 않고 겹치면 옆으로 민다.
 - 삽입 후 다양성 가드를 한 번 더 적용하고, 표시용 점수를 `score / max(score)`로 만든다. 분모가 0이면 표시값은 0이며 정렬에 사용한 원점수는 별도 보존한다.
@@ -566,7 +584,7 @@ ucb_i = \frac{reward_i}{\max(impressions_i, 1)} + 0.35 \sqrt{\frac{\ln(total\_im
     "color": "black", "gender": "unisex", "fit": "regular", "season": ["fall", "winter"], "price": 39000,
     "image_url": "/api/images/3912345?size=thumb", "product_url": "https://www.musinsa.com/products/3912345"
   }],
-  "applied_weights": {"personalization": 1.26, "price": 1.78, "diversity": 0.88, "freshness": 1.0, "exploration": 0.5},
+  "applied_weights": {"personalization": 1.26, "price": 1.78, "diversity": 0.88, "exploration": 0.5},
   "persona": "practical", "persona_scores": {"practical": 60, "value": 40},
   "model_type": "rule",
   "trace": [{"stage": "R2", "name": "후보 생성", "ms": 12, "in": 10318, "out": 75, "source": "rule"}]
@@ -618,7 +636,7 @@ OUTFIT_TEMPLATES = {
 **7.3 O3\~O4 슬롯 풀과 상품 점수**
 
 1. 후보를 점수 내림차순으로 돌며 `slot`별 풀에 넣는다.
-2. 풀이 3개 미만인 슬롯은 카탈로그에서 15개가 될 때까지 보충한다. 보충 상품은 7.2의 6번 조건을 만족해야 하고 원점수는 0.12다. 보충 순서는 사용자의 `persona_fit` 내림차순, 페르소나가 없으면 `registered_at` 최신순이다.
+2. 풀이 3개 미만인 슬롯은 카탈로그에서 15개가 될 때까지 보충한다. 보충 상품은 7.2의 6번 조건을 만족해야 하고 원점수는 0.12다. 보충 순서는 사용자의 `persona_fit` 내림차순, 페르소나가 없으면 `item_id` 오름차순이다.
 3. 모든 풀 상품에 상품 점수를 매기고 풀을 점수 내림차순으로 정렬한다.
 
 ```text
@@ -751,10 +769,9 @@ anchor_fit = 0.5 * color_harmony     # 보색 규칙(7.6)에 맞으면 1, 아니
 | 취향 서랍 | 핏 | 슬림 · 레귤러 · 오버 · 상관없음 | 상관없음 | `fit_pref`, 추천의 `preferred_fit` | 페르소나 점수, 후보 점수 가산 |
 | 취향 서랍 | 색 | 무채색 위주 · 색 있는 옷도 좋음 · 상관없음 | 상관없음 | `color_pref` | 페르소나 점수 |
 | 취향 서랍 | 가격 성향 | 저렴하게 · 적당히 · 좋으면 비싸도 · 상관없음 | 상관없음 | `price_pref` | 페르소나 점수 |
-| 취향 서랍 | 고르는 기준 | 새로 나온 옷 · 오래 입을 기본템 · 상관없음 | 상관없음 | `newness_pref` | 페르소나 점수 |
 | 취향 서랍 | 취향 자유 입력(선택) | 텍스트 | — | `/api/onboarding` `description` | 페르소나 점수 |
 | 취향 서랍 | 페르소나별 비율 슬라이더 6개 | 0\~100, 합 100 | 분석 결과 | `/api/onboarding/select` `persona_scores` | 관심사 하한, 페르소나 적합도, 가중치 혼합 |
-| 취향 서랍(고급) | 추천 가중치 5종 | 각 0.0\~5.0 | 페르소나 혼합값 | `/api/recommend` `*_weight` | 6.4\~6.6 |
+| 취향 서랍(고급) | 추천 가중치 4종 | 각 0.0\~5.0 | 페르소나 혼합값 | `/api/recommend` `*_weight` | 6.4\~6.6 |
 | 찾기 | 검색어 | 텍스트 | — | `query` | 검색, 추천의 선호 용어 |
 | 찾기 | 사진 올리기 | jpg · png | — | `image_base64` | 이미지 검색 |
 | 찾기 | 개인화 강도 | 0\~100% | 70% | `personalization_weight`(0\~1) | 검색 점수와 개인화 점수의 혼합(5.6) |
@@ -772,7 +789,7 @@ anchor_fit = 0.5 * color_harmony     # 보색 규칙(7.6)에 맞으면 1, 아니
 | 참고 프로젝트 | 이 프로젝트 | 이유 |
 | --- | --- | --- |
 | 대상에 키즈 포함 | 전체 · 여성 · 남성 | DB에 키즈 상품이 없다(여성 4,161 · 남성 3,606 · 공용 2,643) |
-| 스타일 6종(casual, minimal, street, sporty, feminine, classic) | 핏 · 색 · 가격 · 고르는 기준 4문항 | DB에 스타일 태그가 없어 선택이 상품과 직접 연결되지 않는다. 네 문항은 컬럼에 바로 대응한다 |
+| 스타일 6종(casual, minimal, street, sporty, feminine, classic) | 핏 · 색 · 가격 3문항 | DB에 스타일 태그가 없어 선택이 상품과 직접 연결되지 않는다. 세 문항은 컬럼에 바로 대응한다 |
 | 사용자 ID 입력칸 | 없음(자동 생성) | 사용자가 알 필요가 없는 값 |
 | 취향 설정이 필수 단계 | 건너뛸 수 있는 서랍 | 바로 찾기부터 시작할 수 있게 |
 | 자유 입력을 AI가 해석해 점수 산출 | 문항은 규칙으로 계산, 자유 입력은 선택 | AI 없이 취향이 정해진다 |
@@ -782,7 +799,6 @@ anchor_fit = 0.5 * color_harmony     # 보색 규칙(7.6)에 맞으면 1, 아니
 | `personalization_weight` | 페르소나 적합도가 높은 상품이 위로 온다 |
 | `price_weight` | 1 초과분만큼 비싼 상품이 내려간다 |
 | `diversity_weight` | 같은 종류가 연속해서 나오지 않는다 |
-| `freshness_weight` | 신상품이 위로 온다 |
 | `exploration_weight` | 탐색 슬롯이 늘고 낯선 상품이 더 들어온다 |
 
 **8.2 페르소나 6종 (`persona/persona_registry.json`)**
@@ -791,7 +807,7 @@ anchor_fit = 0.5 * color_harmony     # 보색 규칙(7.6)에 맞으면 1, 아니
 
 | 키 | 이름 | 뜻 | 관심 카테고리 `INTEREST` | 상품 적합도 규칙 (만족할 때마다 +1) |
 | --- | --- | --- | --- | --- |
-| trendsetter | 트렌드형 | 새로 나온 옷, 유행하는 실루엣 | outer 8, 카고/워크 6, 윈드브레이커 6 | `is_new_item` · `fit = over` · `category_l2`가 카고/워크, 윈드브레이커, 레더 재킷 |
+| trendsetter | 트렌드형 | 유행하는 실루엣 | outer 8, 카고/워크 6, 윈드브레이커 6 | `fit = over` · `category_l2`가 카고/워크, 윈드브레이커, 레더 재킷 |
 | practical | 실용형 | 어디에나 입기 쉬운 무난한 옷 | top 8, pants 8, 슬랙스 5 | 색상이 black·gray·navy·white·beige·ivory · `season` 3개 이상 · `fit = regular` |
 | value | 가성비형 | 같은 종류 안에서 싼 옷, 할인 폭이 큰 옷 | top 9, pants 7 | `category_l2` 내 가격 하위 30% · `discount_rate ≥ 0.30` |
 | basic | 기본템 선호형 | 티셔츠·데님 같은 기본 아이템 | top 9, pants 9 | `category_l2`가 티셔츠, 데님, 슬랙스, 맨투맨/스웨트셔츠, 후드집업 · 상품명에 베이직, 에센셜, 무지, 기본, 스탠다드, 플레인, 솔리드(영문 표기 포함) 중 하나(574건) |
@@ -818,7 +834,7 @@ anchor_fit = 0.5 * color_harmony     # 보색 규칙(7.6)에 맞으면 1, 아니
 
 **8.4 취향 점수 계산**
 
-취향 서랍의 네 문항은 규칙으로 계산한다. AI를 부르지 않는다.
+취향 서랍의 세 문항은 규칙으로 계산한다. AI를 부르지 않는다.
 
 | 문항 | 선택 | 페르소나 가산 |
 | --- | --- | --- |
@@ -830,8 +846,6 @@ anchor_fit = 0.5 * color_harmony     # 보색 규칙(7.6)에 맞으면 1, 아니
 | 가격 성향 | 저렴하게 | value +30 |
 | 가격 성향 | 적당히 | practical +15, basic +10 |
 | 가격 성향 | 좋으면 비싸도 | quality +30 |
-| 고르는 기준 | 새로 나온 옷 | trendsetter +30 |
-| 고르는 기준 | 오래 입을 기본템 | basic +30 |
 
 가격 성향은 절대 금액이 아니라 같은 종류 안에서의 상대 위치다. 화면에는 참고용으로 "상의 기준 약 3.8만 원 이하 / 6.6만 원 이상"을 적는다(상의 가격의 하위 30% 37,700원, 상위 30% 65,550원. 바지는 44,500원과 88,400원, 아우터는 69,900원과 155,440원).
 
@@ -839,7 +853,7 @@ anchor_fit = 0.5 * color_harmony     # 보색 규칙(7.6)에 맞으면 1, 아니
 
 | 페르소나 | 키워드 |
 | --- | --- |
-| trendsetter | 트렌드, 유행, 새로운, 신상, 힙, 스트릿 |
+| trendsetter | 트렌드, 유행, 힙, 스트릿 |
 | practical | 실용, 출근, 편한, 활용, 미니멀, 데일리, 무난 |
 | value | 가성비, 할인, 세일, 저렴, 가격 |
 | basic | 기본, 베이직, 무지, 심플, 꾸준 |
@@ -912,7 +926,6 @@ REDIS_URL=redis://redis:6379/0
 RANKER=rule
 EXPLORATION_RATIO=0.6
 BANDIT_UCB_ALPHA=0.35
-NEW_ITEM_WINDOW_DAYS=30
 
 # dashboard
 API_GATEWAY_URL=http://api-gateway:8000
@@ -989,11 +1002,11 @@ pickwear/
 
 | 메서드와 경로 | 주요 입력 | 하는 일 |
 | --- | --- | --- |
-| POST `/api/onboarding` | user\_id, target\_audience, fit\_pref, color\_pref, price\_pref, newness\_pref, description(선택) | 페르소나 6종 점수 분석(8.4). 결과를 10분간 임시 보관 |
+| POST `/api/onboarding` | user\_id, target\_audience, fit\_pref, color\_pref, price\_pref, description(선택) | 페르소나 6종 점수 분석(8.4). 결과를 10분간 임시 보관 |
 | POST `/api/onboarding/select` | user\_id, persona, persona\_scores | 페르소나 확정, 관심사 저장, 추천 캐시 삭제 |
 | POST `/api/search` | query 또는 image\_base64, top\_k, target\_audience | 검색 파이프라인 Q1\~Q9 (개인화 없음) |
 | POST `/api/personalized-search` | 위 항목 + user\_id, personalization\_weight | 유사도순과 개인화순 두 목록을 함께 반환 |
-| GET `/api/recommend` | user\_id, top\_n, target\_audience, preferred\_fit, 가중치 5종 | 추천 파이프라인 R1\~R5 |
+| GET `/api/recommend` | user\_id, top\_n, target\_audience, preferred\_fit, 가중치 4종 | 추천 파이프라인 R1\~R5 |
 | POST `/api/budget-set` | user\_id, budget, set\_count, query, target\_audience, season, include\_outer, anchor\_item\_id | 코디 조합 O1\~O6 |
 | POST `/api/explain-results` | user\_id, item\_ids, context | 추천 이유 문장(A5). 실패하면 고정 문구 |
 | POST `/api/events` | user\_id, event\_type, item\_id, query, request\_id | 행동 기록. click·view·cart·purchase·search·outfit\_pick·image\_error |
@@ -1018,7 +1031,7 @@ pickwear/
 
 관리 API 추가 계약(2026-11-17):
 - GET `/api/admin/catalog/flagged?page=`: flagged 전체를 문자열 item_id 오름차순으로 page_size=20 조회. total/page/page_size와 상품명·사유·gateway 썸네일·상품 링크, 잘못된 page는422.
-- POST `/api/admin/recommend-preview`: preview_id, persona_scores, optional 5종 가중치, recent_clicks, target_audience, top_n, snapshot_id/refresh_snapshot. 내부 실제 추천 계산 재사용, 사용자 피처/pending/추천 캐시 접근과 노출·클릭·보상 기록 금지. 같은 비교 세션은 같은 읽기 전용 밴딧 스냅샷을 유지하며 명시 갱신만 허용한다. 식별자·시각·카탈로그·가용 상태를 반환하고 만료/재시작 후 없는 ID는 오류로 반환한다. 운영 시드 공식은 유지한다.
+- POST `/api/admin/recommend-preview`: preview_id, persona_scores, optional 4종 가중치, recent_clicks, target_audience, top_n, snapshot_id/refresh_snapshot. 내부 실제 추천 계산 재사용, 사용자 피처/pending/추천 캐시 접근과 노출·클릭·보상 기록 금지. 같은 비교 세션은 같은 읽기 전용 밴딧 스냅샷을 유지하며 명시 갱신만 허용한다. 식별자·시각·카탈로그·가용 상태를 반환하고 만료/재시작 후 없는 ID는 오류로 반환한다. 운영 시드 공식은 유지한다.
 - POST `/api/admin/onboarding-compare`: 기존 온보딩 입력과 선택적 allow_ai(기본 true). rule_scores/final_scores/keyword_hits/AI records 반환, 사용자 피처/pending 저장 금지. 명시 버튼만 실행, 자유 입력+규칙 키워드 없음 조건에서만 A4. allow_ai=false는 규칙 전용 비교이며 운영 모드를 변경하지 않는다.
 - catalog는 기존 counts를 보존하고 vector_coverage 원천/서비스 집합, 사람 검증 상태·속성별 표본/오류율·출처를 추가한다. 검증 자료가 실제 제공된 경우에만 개별 CSV ro 전달; data/raw/SQLite 접근 금지. CSV는 catalog_version,item_id,attribute,correct,reviewer,reviewed_at,verification_version을 포함하며 없음/형식 오류/표본 없음/완료를 구분한다.
 - personas는 규칙과 무관한 표현용 color 추가. bandit/top은 기존 item_count(밴딧 키 수) 의미 보존 및 상품/이미지/카탈로그 가용 상태 추가.
@@ -1179,7 +1192,7 @@ CT 버전은 catalog_version과 별개 논리 버전이다. 마지막 완료 평
 **12.4 상품 카드**
 
 - 이미지(`/api/images/{id}?size=thumb`), 브랜드, 상품명, 가격과 가격 확인 시점("가격 확인 2026-10").
-- 점수 분해 막대(후보·페르소나·신상품·탐색)와 이유 코드를 한글로 바꾼 꼬리표("관심 종류와 일치", "최근 본 옷과 비슷" 등). AI가 쓴 문장은 기본으로 보여 주지 않는다.
+- 점수 분해 막대(후보·페르소나·탐색)와 이유 코드를 한글로 바꾼 꼬리표("관심 종류와 일치", "최근 본 옷과 비슷" 등). AI가 쓴 문장은 기본으로 보여 주지 않는다.
 - "이유 문장 보기"를 누른 카드에만 `/api/explain-results`(A5)를 호출해 한 줄을 보여 준다. 실패하면 고정 문구를 쓴다.
 - 버튼 두 개: "이 옷으로 코디"(코디 보드로 이동), "상품 보기"(click 이벤트를 보내고 무신사 페이지를 새 탭으로).
 - 이미지 로딩에 실패하면 회색 자리표시를 그리고 image\_error 이벤트를 한 번 보낸다.
@@ -1205,7 +1218,7 @@ CT 버전은 catalog_version과 별개 논리 버전이다. 마지막 완료 평
 - 페르소나 슬라이더 6개: 이름과 뜻 한 줄은 `/api/personas`에서 받는다. 하나를 올리면 나머지가 비례해서 줄어 합 100을 유지한다.
 - 손을 떼고 400ms 뒤 `/api/onboarding/select`로 저장하고, 보고 있던 결과를 다시 부른다. 코디 보드에서는 고정한 옷을 유지한 채 다시 조합한다.
 - 순위가 올라간 카드에 "↑ 3" 표시를 2초간 보여 준다. 화면이 이전 결과와 새 결과의 순서를 비교해서 계산한다.
-- 고급(접힘): 추천 가중치 5종.
+- 고급(접힘): 추천 가중치 4종.
 - 점수가 규칙으로 계산됐는지 AI가 섞였는지(`source`)를 서랍 아래에 표시한다.
 
 **12.7 상태와 호출**
@@ -1280,7 +1293,7 @@ CT 버전은 catalog_version과 별개 논리 버전이다. 마지막 완료 평
 ```text
 [M0] SPEC.md 3장을 읽고 tools/inspect_db.py를 만들어 줘. data/raw/catalog_candidate.sqlite를
 읽기 전용으로 열어 테이블·컬럼·행 수, category·gender·color_main·fit 분포, 가격 중앙값,
-묶음 상품 수, 신상품 수를 출력해.
+묶음 상품 수를 출력해. 신상품 수는 산출하지 않는다.
 SPEC 3장의 숫자와 다른 것이 있으면 목록으로 알려 주고 멈춰.
 ```
 
@@ -1399,7 +1412,7 @@ simulator/main.py를 구현해 줘. 대시보드는 gateway API만 호출한다(
 | --- | --- | --- | --- |
 | 데이터 | 구매 이력이 있는 공개 데이터셋 | 무신사 상품 10,410건, 행동 기록 없음 | 직접 수집한 DB |
 | 랭킹 | 구매 이력으로 학습한 모델 | 규칙 랭킹(후보 점수와 페르소나 적합도) | 학습할 정답이 없다 |
-| 인기도 | 판매량·인기 점수 사용 | 사용하지 않음. 가중치 7종에서 5종으로 | 판매량·좋아요·리뷰가 없다 |
+| 인기도 | 판매량·인기 점수 사용 | 사용하지 않음. 가중치 7종에서 4종으로 | 판매량·좋아요·리뷰가 없다 |
 | 콜드 스타트 | 인기 상품 | 페르소나 적합도 순 | 위와 같다 |
 | 페르소나 | 구매 통계에서 뽑은 관심사 | 상품 속성으로 정의할 수 있는 6종으로 재설계(8.2) | 구매 통계가 없다 |
 | 코디 템플릿 | 신발·가방 등 포함 여러 슬롯 | 상의·바지·아우터, 템플릿 2개 | 카테고리가 3개뿐 |
@@ -1423,7 +1436,7 @@ simulator/main.py를 구현해 줘. 대시보드는 gateway API만 호출한다(
 | 저장소 | 객체 저장소, 표 파일, 벡터 색인 3종 | 3 |
 | 수집·큐레이션 | 8단계와 manifest | 4 |
 | 검색 | 9단계, 규칙 파서 우선, trace | 5 |
-| 추천 | 5단계, 규칙 랭킹, 가중치 5종, 인기도 미사용 | 6 |
+| 추천 | 5단계, 규칙 랭킹, 가중치 4종, 인기도 미사용 | 6 |
 | 코디 | 템플릿 2개, 예산 예약, 세트 점수 네 요소 | 7 |
 | 페르소나 | 6종(트렌드형, 실용형, 가성비형, 기본템 선호형, 품질 중시형, 컬러 포인트형) | 8 |
 | 구성 | 컨테이너 9개, 장애 시 대체 동작 | 9 |

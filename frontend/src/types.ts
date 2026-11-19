@@ -82,7 +82,6 @@ export interface OnboardingRequest {
   fit_pref: string;
   color_pref: string;
   price_pref: string;
-  newness_pref: string;
   description: string;
 }
 export interface OnboardingResponse extends Meta {
@@ -102,7 +101,6 @@ export interface Controls {
   fit_pref: string;
   color_pref: string;
   price_pref: string;
-  newness_pref: string;
   description: string;
   top: number;
   personalization: number;

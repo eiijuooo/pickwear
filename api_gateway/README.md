@@ -28,12 +28,12 @@ JSON은 UTF-8이다. 알 수 없는 입력 필드, 잘못된 타입/범위는 42
 
 | 메서드·경로 | 입력·출력 |
 |---|---|
-| POST /api/onboarding | user_id, target_audience(all/men/women), fit_pref(regular/over/slim/any), color_pref(neutral/colorful/any), price_pref(low/medium/high/any), newness_pref(new/basic/any), description(선택, 1000자). persona_scores, source, confirmed=false, stored |
+| POST /api/onboarding | user_id, target_audience(all/men/women), fit_pref(regular/over/slim/any), color_pref(neutral/colorful/any), price_pref(low/medium/high/any), description(선택, 1000자). persona_scores, source, confirmed=false, stored |
 | POST /api/onboarding/select | user_id, persona 또는 persona_scores. 유효한 양수 점수를 정규화해 확정. stored, persona_scores, session_interest |
 | GET /api/personas | 레지스트리의 personas와 default_scores |
 | POST /api/search | PublicSearchRequest: query(200자), image_base64, top_k(1..200), target_audience(all/men/women, 기본 all). results, parsed_query, search_mode, upload_id, ai |
 | POST /api/personalized-search | 위 입력 + user_id, personalization_weight(0..1, 기본 .7). similarity_results, personalized_results, personal_blend, 각 결과의 combined_components/personal_components |
-| GET /api/recommend | user_id 필수, top_n(1..100), target_audience(all/men/women), preferred_fit(slim/regular/over), 가중치 5종(0..5). recommendations, applied_weights, cache_hit, feature_version, persona_source |
+| GET /api/recommend | user_id 필수, top_n(1..100), target_audience(all/men/women), preferred_fit(slim/regular/over), 가중치 4종(0..5). recommendations, applied_weights, cache_hit, feature_version, persona_source |
 | POST /api/explain-results | user_id, item_ids(1..20), context(1000자), result_request_id(선택). 순서가 같은 reasons, reason_source(ai/template), reason_basis, evidence. A5는 이 API에서만 허용 |
 | POST /api/events | user_id, event_type(view/click/cart/purchase/search/outfit_pick/image_error), item_id(search 외 필수), query, request_id(결과 참조), event_id(선택). stored, duplicate, referenced_request_id |
 | GET /api/features/{user_id} | features 및 persona_source. 기본 비율은 조회·추천에만 쓰고 확정 저장하지 않음 |
@@ -250,3 +250,5 @@ REQUEST_BOUNDARY JSON 로그에 같은 request_id, catalog_version, UTC 시작/�
 입력·사용자 ID·헤더·비밀값은 기록하지 않는다. 이 시간은 미들웨어 응답 헤더 준비 범위이며
 브라우저 전체 HTTP 시간이나 CPU 계산 시간은 아니다. 부모/자식 시간을 합산하지 않는다.
 시작 로그만 남으면 종료 미관측으로 다룬다. 과거 로그의 누락된 요청 ID는 소급 복원하지 않는다.
+
+신상품 제거 정책: `v1-no-newness-20261119`. 기존 freshness_weight/newness_pref는 구형 입력 호환만 유지하며 ignored_fields로 표시하고 계산하지 않는다. 새 입력 UI는 핏·색·가격 문항과 네 가중치를 사용한다. 상품 원문의 신상 표현과 수집 날짜 출처는 신상품 판정 기능이 아니다.

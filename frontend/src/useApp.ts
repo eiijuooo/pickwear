@@ -199,7 +199,6 @@ export function useApp() {
             fit_pref: c.fit_pref,
             color_pref: c.color_pref,
             price_pref: c.price_pref,
-            newness_pref: c.newness_pref,
             description: c.description,
           },
           job.signal,

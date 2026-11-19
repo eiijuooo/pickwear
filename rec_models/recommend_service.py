@@ -44,6 +44,8 @@ class RecommendService:
         profile,fits = pipe.step("R1","페르소나 반영",len(request.persona_scores),"rule",apply,
                                   lambda p:len(p[0]["ratios"]))
         pipe.trace[-1].update(cold_start=profile["cold"], applied_weights=profile["weights"])
+        if request.freshness_weight is not None:
+            pipe.trace[-1]['ignored_fields']=['freshness_weight']
         pipe.trace[-1].update(fit_info)
         if rerank_only:
             allowed,seen,rows = eligible(self.catalog,request,self.modes),set(),[]

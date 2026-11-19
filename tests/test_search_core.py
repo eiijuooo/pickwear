@@ -16,12 +16,12 @@ def item(key="001", **changes):
 
 
 class SearchCoreTests(unittest.TestCase):
-    def test_keyword_formula_and_date_tiebreak(self):
+    def test_keyword_formula_and_id_tiebreak(self):
         parsed, spans = parse_details("검정 슬랙스")
         self.assertEqual(keyword_score(item(), parsed, spans, DEFAULT_MODES), 5.5)
         catalog = SimpleNamespace(items={"001": item(), "002": item("002", registered_at=date(2026, 2, 1), has_embedding=False)})
         found = keyword_candidates(catalog, parsed, spans, DEFAULT_MODES)
-        self.assertEqual([r["item_id"] for r in found], ["002", "001"])
+        self.assertEqual([r["item_id"] for r in found], ["001", "002"])
 
     def test_modes_and_color_curation_block_attribute_signals(self):
         parsed, spans = parse_details("검정 슬랙스")

@@ -29,10 +29,17 @@ let browser;
   const req=route.request(),u=new URL(req.url());
   if(u.origin!==origin){evidence.blocked.push(u.origin+u.pathname);return route.abort();}
   if(!u.pathname.startsWith('/api/'))return route.continue();
+  if(u.pathname.startsWith('/api/images/')&&process.env.V1_TEST_REAL_IMAGES==='1'){
+   // Read-only unchanged image objects; preference/recommendation traffic stays isolated.
+   const image=await context.request.get('http://127.0.0.1:3000'+u.pathname+u.search);
+   return route.fulfill({response:image});
+  }
   if(!['/api/personas','/api/recommend','/api/onboarding/select','/api/events'].includes(u.pathname)&&!u.pathname.startsWith('/api/features/')){
    evidence.blocked.push(u.pathname);return route.abort();}
   const row={path:u.pathname,at:Date.now(),method:req.method(),body:req.postDataJSON()};evidence.requests.push(row);
-  const response=await context.request.fetch(gateway+u.pathname+u.search,{method:req.method(),data:req.postData()||undefined,headers:{'Content-Type':'application/json'}});
+  let response;
+  try {response=await context.request.fetch(gateway+u.pathname+u.search,{method:req.method(),data:req.postData()||undefined,headers:{'Content-Type':'application/json'}});}
+  catch(error){row.transport_error=String(error);await route.abort().catch(()=>{});return;}
   row.status=response.status();row.response=await response.json();row.end=Date.now();
   if(u.pathname==='/api/recommend'&&delayNext){delayNext=false;delayed=true;row.injected_delay_ms=1500;await new Promise(r=>setTimeout(r,1500));}
   await route.fulfill({response});

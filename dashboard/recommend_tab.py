@@ -29,7 +29,7 @@ def render(personas,defaults,questions):
         st.caption('비율은 서버에서 정규화합니다. PROFILE 기본 혼합과 직접 가중치 덮어쓰기를 구분합니다.')
         direct=st.checkbox('가중치 직접 조절 (미선택 시 페르소나 기본 혼합)')
         weights={};columns=st.columns(WEIGHT_COLUMNS)
-        for i,k in enumerate(('personalization_weight','price_weight','diversity_weight','freshness_weight','exploration_weight')):
+        for i,k in enumerate(('personalization_weight','price_weight','diversity_weight','exploration_weight')):
             with columns[i%WEIGHT_COLUMNS]:weights[k]=st.slider(k,0.0,5.0,1.0,step=.1)
         recent=st.multiselect('최근 클릭 상품',list(options),format_func=lambda k:f"{options[k].get('name',k)} · {k}")
         audience=st.selectbox('대상',['all','men','women']);top_n=st.number_input('추천 수 top_n',1,100,20)

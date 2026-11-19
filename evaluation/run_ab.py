@@ -6,7 +6,7 @@ from common.catalog import Catalog
 from evaluation.collector import Collector,write_json
 from evaluation.metrics import coverage,diversity,persona_response,ai_delta
 
-WEIGHTS=('personalization_weight','price_weight','diversity_weight','freshness_weight','exploration_weight')
+WEIGHTS=('personalization_weight','price_weight','diversity_weight','exploration_weight')
 DEFAULT_A={k:1.0 for k in WEIGHTS}
 DEFAULT_B={**DEFAULT_A,'exploration_weight':0.0}
 

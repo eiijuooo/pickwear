@@ -15,7 +15,6 @@ export const initialControls: Controls = {
   fit_pref: "any",
   color_pref: "any",
   price_pref: "any",
-  newness_pref: "any",
   description: "",
   top: 12,
   personalization: 0.7,

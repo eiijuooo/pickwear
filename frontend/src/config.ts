@@ -8,7 +8,6 @@ export const WEIGHTS = {
   personalization: "취향 반영",
   price: "가격",
   diversity: "다양성",
-  freshness: "신상품",
   exploration: "탐색",
 };
 export const WEIGHT_MAX = 5;

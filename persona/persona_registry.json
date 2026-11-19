@@ -11,7 +11,7 @@
     {
       "key": "trendsetter",
       "name": "트렌드형",
-      "description": "새로 나온 옷, 유행하는 실루엣",
+      "description": "유행하는 실루엣",
       "interest": {
         "outer": 8,
         "카고/워크": 6,
@@ -21,15 +21,9 @@
         "personalization": 1.0,
         "price": 1.0,
         "diversity": 1.4,
-        "freshness": 2.0,
         "exploration": 1.6
       },
       "rules": [
-        {
-          "id": "new_item",
-          "op": "truthy",
-          "field": "is_new_item"
-        },
         {
           "id": "over_fit",
           "op": "in",
@@ -64,7 +58,6 @@
         "personalization": 1.3,
         "price": 1.5,
         "diversity": 0.8,
-        "freshness": 1.0,
         "exploration": 0.5
       },
       "rules": [
@@ -110,7 +103,6 @@
         "personalization": 1.2,
         "price": 2.2,
         "diversity": 1.0,
-        "freshness": 1.0,
         "exploration": 0.5
       },
       "rules": [
@@ -140,7 +132,6 @@
         "personalization": 1.7,
         "price": 1.0,
         "diversity": 0.4,
-        "freshness": 1.0,
         "exploration": 0.2
       },
       "rules": [
@@ -191,7 +182,6 @@
         "personalization": 1.4,
         "price": 1.0,
         "diversity": 1.5,
-        "freshness": 1.0,
         "exploration": 0.4
       },
       "rules": [
@@ -227,7 +217,6 @@
         "personalization": 1.4,
         "price": 1.0,
         "diversity": 0.8,
-        "freshness": 1.0,
         "exploration": 0.8
       },
       "rules": [
@@ -292,22 +281,12 @@
         "high": {
           "quality": 30
         }
-      },
-      "newness_pref": {
-        "new": {
-          "trendsetter": 30
-        },
-        "basic": {
-          "basic": 30
-        }
       }
     },
     "keywords": {
       "trendsetter": [
         "트렌드",
         "유행",
-        "새로운",
-        "신상",
         "힙",
         "스트릿"
       ],
@@ -352,5 +331,6 @@
         "핑크"
       ]
     }
-  }
+  },
+  "policy_version": "v1-no-newness-20261119"
 }

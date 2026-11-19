@@ -5,7 +5,7 @@ import re
 from common.ai_gateway import AIInvalidOutput
 
 EVIDENCE_TTL=3600
-UNSUPPORTED_CLAIMS=('착용감','체형','슬림해','날씬','편안','부드러','통기','신축','소재','실크','핏','잘 어울','완벽','당신에게 딱')
+UNSUPPORTED_CLAIMS=('신상품','신상','최신','새로 나온','착용감','체형','슬림해','날씬','편안','부드러','통기','신축','소재','실크','핏','잘 어울','완벽','당신에게 딱')
 REASON_TEXT={
     'recent_click_similarity':'최근 클릭한 상품과의 유사도 신호가 추천 계산에 반영됐습니다',
     'session_interest_match':'관심 상품 종류와의 일치 신호가 추천 계산에 반영됐습니다',

@@ -18,7 +18,6 @@ INTEREST_WEIGHTS = {"category_l2": 4.0, "category_l1": 2.0}
 FIT_WEIGHT = 2.0
 FIT_SOFT_WEIGHT = 1.0
 GENDER_SOFT_WEIGHT = 3.0
-FRESH_BOOST = 0.5
 CLICK_DECAY = 0.8
 VECTOR_FRACTION = 0.5
 VECTOR_RANK_WEIGHT = 2.0
@@ -76,10 +75,6 @@ def user_vector(catalog, request, ratios):
     return np.asarray(value / norm, dtype=np.float32) if norm > 0 else None
 
 
-def fresh(item):
-    return FRESH_BOOST if item["is_new_item"] else 0.0
-
-
 def eligible_vector_neighbors(catalog, vector, allowed, count):
     """Exact top eligible rows, expanding only when filtering removes enough hits."""
     fetch = min(len(catalog.ids),count)
@@ -118,7 +113,7 @@ def generate(catalog, request, profile, fits, modes):
     if profile["cold"]:
         keys = sorted(allowed, key=lambda k:(-fits[k], k)) if profile["ratios"] else [k for k in catalog.latest if k in allowed]
         for key in keys[:size]:
-            add(key,"cold_start",fits[key]+fresh(catalog.items[key]),reason="cold_start_persona")
+            add(key,"cold_start",fits[key],reason="cold_start_persona")
     else:
         for clicked in request.recent_clicks[:RECENT_LIMIT]:
             for neighbor in catalog.neighbors.get(clicked, [])[:NEIGHBOR_LIMIT]:
@@ -150,22 +145,16 @@ def generate(catalog, request, profile, fits, modes):
             for key in sorted(allowed):
                 if catalog.items[key]["fit"] == request.preferred_fit:
                     add(key,"fit",FIT_SOFT_WEIGHT if modes["FIT"] == "soft" else FIT_WEIGHT)
-        for key in list(pool):
-            add(key,"fresh",fresh(catalog.items[key]))
         if len(pool) < size:
             for key in sorted(allowed-pool.keys(), key=lambda k:(-fits[k],k))[:size-len(pool)]:
-                add(key,"fill",fits[key]+fresh(catalog.items[key]),reason="cold_start_persona")
+                add(key,"fill",fits[key],reason="cold_start_persona")
         vector = user_vector(catalog,request,profile["ratios"])
         if vector is not None:
             found = eligible_vector_neighbors(catalog,vector,allowed,int(size*VECTOR_FRACTION))
             for rank,row in enumerate(found):
                 key = row["item_id"]
-                if key not in pool:
-                    add(key,"fresh",fresh(catalog.items[key]))
                 add(key,"embedding",VECTOR_RANK_WEIGHT/(rank+1)+VECTOR_SIM_WEIGHT*max(row["vector_score"],0),reason="embedding_candidate")
         for rank,key in enumerate(coverage_ids(catalog,allowed,request.user_id,min(COVERAGE_LIMIT,size)),1):
-            if key not in pool:
-                add(key,"fresh",fresh(catalog.items[key]))
             add(key,"coverage",max(COVERAGE_FLOOR,COVERAGE_WEIGHT/rank),reason="coverage_exploration")
     if modes["GENDER"] == "soft" and request.target_audience != "all":
         for key in pool:
@@ -177,5 +166,5 @@ def generate(catalog, request, profile, fits, modes):
                  1 if "neighbors" in signals else 2 if "embedding" in signals else 3 if "coverage" in signals else 4)
         return group, -row["candidate_score"], row["item_id"]
     rows = list(pool.values())
-    # Cold-start selection already used persona-fit/date ordering; do not replace it with coverage priority.
+    # Cold-start selection already used persona-fit/ID ordering; do not replace it with coverage priority.
     return rows if profile["cold"] else sorted(rows,key=priority)[:size]

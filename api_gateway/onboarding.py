@@ -44,6 +44,7 @@ def analyze(payload,registry,details=False,allow_ai=True):
     output={"persona_scores":result,"source":source,"target_audience":payload.get("target_audience","all"),
             "ai_fallback":fallback,
             "preferred_fit":payload.get("fit_pref") if payload.get("fit_pref") in ("slim","regular","over") else None} 
+    if payload.get('newness_pref') is not None:output['ignored_fields']=['newness_pref']
     if details:output.update(rule_scores=rule_scores,final_scores=result,keyword_hits=keyword_hits,
                              raw_rule_scores=scores,ai_eligible=bool(text.strip() and not hits),
                              ai_allowed=allow_ai)

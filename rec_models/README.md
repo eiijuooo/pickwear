@@ -17,7 +17,7 @@ data-pipeline은 일회성 프로필이다. 나머지는 후속 마일스톤에�
 user_id 필수, top_n 정수 1~100(기본10), recent_clicks는 최신순 문자열 ID 목록이다.
 선택 필드는 session_interest, preferred_terms, avoid_terms, persona_hint, persona_scores,
 target_audience(all/men/women), preferred_fit(slim/regular/over)다.
-명시 가중치는 personalization_weight, price_weight, diversity_weight, freshness_weight,
+명시 가중치는 personalization_weight, price_weight, diversity_weight,
 exploration_weight로 전달하며 각각 0~5다. 생략과 0을 구분한다. 페르소나 키는
 persona/persona_registry.json에서 읽으며 알 수 없거나 양수가 아닌 비율은 사용하지 않는다.
 
@@ -105,3 +105,5 @@ snapshot_wall_ms를 사용한다. Redis 실행 wall에는 연결·전송·서버
 receive_to_worker_ms/worker_queue_ms/route_wall_ms는 요청 대기를 구분한다.
 중첩 구간은 합산하지 않는다. 스냅샷 재사용 응답에는 새 조회 시간이 없다.
 실측·남은 긴 변환 표본은 docs/V1_PREVIEW_LATENCY_20261119.md를 참고한다.
+
+신상품 제거 정책: `v1-no-newness-20261119`. 기존 freshness_weight/newness_pref는 구형 입력 호환만 유지하며 ignored_fields로 표시하고 계산하지 않는다. 새 입력 UI는 핏·색·가격 문항과 네 가중치를 사용한다. 상품 원문의 신상 표현과 수집 날짜 출처는 신상품 판정 기능이 아니다.

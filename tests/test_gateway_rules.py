@@ -40,9 +40,9 @@ class GatewayRuleTests(unittest.IsolatedAsyncioTestCase):
         cls.catalog=RecCatalog(ROOT/"data",ROOT/"persona/persona_registry.json")
     def test_onboarding_rules_defaults_and_confirmation_interest(self):
         result=analyze({"fit_pref":"regular","color_pref":"neutral","price_pref":"low","newness_pref":"basic"},self.registry)
-        self.assertEqual(result['persona_scores']['practical'],33)
-        self.assertEqual(result['persona_scores']['basic'],38)
-        self.assertEqual(result['persona_scores']['value'],29)
+        self.assertEqual(result['persona_scores']['practical'],47)
+        self.assertEqual(result['persona_scores']['basic'],13)
+        self.assertEqual(result['persona_scores']['value'],40)
         self.assertEqual(sum(result['persona_scores'].values()),100)
         defaults=normalize({},self.registry)
         self.assertEqual(defaults['practical'],35)
@@ -87,6 +87,17 @@ class GatewayRuleTests(unittest.IsolatedAsyncioTestCase):
         third=await svc.recommend({'user_id':'u','top_n':3},Work('c'))
         self.assertFalse(third['cache_hit']);self.assertEqual(svc.client.calls,2)
         self.assertEqual(third['persona_source'],'default')
+        # Existing cached responses cannot cross publication boundaries.
+        previous_version=self.catalog.version
+        try:
+            self.catalog.version=previous_version+'-next-policy'
+            fourth=await svc.recommend({'user_id':'u','top_n':3,'freshness_weight':5},Work('d'))
+            self.assertFalse(fourth['cache_hit']);self.assertEqual(svc.client.calls,3)
+            fifth=await svc.recommend({'user_id':'u','top_n':3,'freshness_weight':0},Work('e'))
+            self.assertTrue(fifth['cache_hit']);self.assertEqual(svc.client.calls,3)
+            self.assertEqual(fourth['applied_weights'],fifth['applied_weights'])
+            self.assertNotIn('freshness_weight',fifth['applied_weights'])
+        finally:self.catalog.version=previous_version
     async def test_recommend_fallback_stays_gender_and_clicked_constrained(self):
         svc=GatewayService(self.catalog,self.registry,State(),None)
         payload={'user_id':'u','top_n':20,'target_audience':'women','recent_clicks':[self.catalog.ids[0]],'persona_scores':{}}

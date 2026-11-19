@@ -34,15 +34,6 @@ const questions = [
       ["high", "좋으면 비싸도"],
     ],
   ],
-  [
-    "newness_pref",
-    "고르는 기준",
-    [
-      ["any", "상관없음"],
-      ["new", "새로 나온 옷"],
-      ["basic", "오래 입을 기본템"],
-    ],
-  ],
 ] as const;
 export function Preferences({ app }: { app: App }) {
   const { s, patch, preferences, ratios, dispatch } = app;

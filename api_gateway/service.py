@@ -97,6 +97,9 @@ class GatewayService:
             work.pipe.trace.append({"stage":which,"source":"fallback","status":"failed","in":1,"out":0,
                 "ms":(perf_counter()-start)*MILLISECONDS,"note":"catalog_version_mismatch" if isinstance(error,VersionMismatch) else "dependency_unavailable"});raise
     async def recommend(self,params,work):
+        if params.get('freshness_weight') is not None:
+            params={k:v for k,v in params.items() if k!='freshness_weight'}
+            work.pipe.trace.append({'stage':'compatibility','source':'rule','status':'skipped','in':1,'out':0,'ms':0,'ignored_fields':['freshness_weight']})
         features,source=await self.features_for(params["user_id"],work)
         payload={**params,"recent_clicks":features["recent_clicks"],"session_interest":features["session_interest"],
                  "persona_scores":features["persona_scores"],"record_impressions":False}

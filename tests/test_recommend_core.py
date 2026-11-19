@@ -70,7 +70,7 @@ class CoreTests(unittest.TestCase):
         self.assertNotIn("000",by);self.assertNotIn("005",by)
         x=by["001"];parts=x["candidate_components"]
         expected={"neighbors":6.4,"category_l2":3,"category_l1":2,"color":1,"brand":1.5,
-                  "preferred":7,"avoid":-9,"interest_category_l2":8,"interest_category_l1":2,"fit":1,"fresh":.5}
+                  "preferred":7,"avoid":-9,"interest_category_l2":8,"interest_category_l1":2,"fit":1}
         for k,v in expected.items():self.assertAlmostEqual(parts[k],v)
         self.assertEqual(x["candidate_reason"],"query_intent_match")
         self.assertEqual(rows[0]["item_id"],"001")
@@ -123,7 +123,7 @@ class CoreTests(unittest.TestCase):
         main,enriched=rerank(rows,c,4,weights,0)
         self.assertEqual([x["item_id"] for x in main],["000","001","004","002"])
         self.assertEqual(enriched["001"]["rerank_components"]["diversity"],-.003)
-        self.assertEqual(enriched["001"]["rerank_components"]["freshness"],.002)
+        self.assertNotIn("freshness",enriched["001"]["rerank_components"])
         self.assertEqual(enriched["002"]["raw_score"],.5)
 
     def test_slots_ucb_reproducibility_zero_display_and_empty(self):
@@ -209,7 +209,7 @@ class CoreTests(unittest.TestCase):
         weights["freshness"]=5
         rows=[{**base_row(k,0),"raw_score":score,"reason":"ranking_score"} for k,score in [("000",1),("001",1),("004",.5)]]
         main,_=rerank(rows,c,3,weights,0)
-        self.assertEqual(main[0]["item_id"],"001")
+        self.assertEqual(main[0]["item_id"],"000")
         self.assertEqual(main[-1]["item_id"],"004")
         for i in range(50):c.items[f"extra{i}"]={"category_l2":"one"}
         found=coverage_ids(c,[f"extra{i}" for i in range(50)],"u",75)
@@ -228,5 +228,5 @@ class CoreTests(unittest.TestCase):
         by={r["item_id"]:r for r in rows}
         a=by["002"]["exploration_components"];b=by["004"]["exploration_components"]
         self.assertEqual(a["diversity"],-.2);self.assertEqual(a["coverage"],2)
-        self.assertEqual(b["score"],.25);self.assertEqual(b["ucb"],.6);self.assertEqual(b["freshness"],.3)
+        self.assertEqual(b["score"],.25);self.assertEqual(b["ucb"],.6);self.assertNotIn("freshness",b)
         self.assertEqual(sum(r["is_exploration"] for r in rows),2)
