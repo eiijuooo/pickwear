@@ -1,6 +1,10 @@
 // Presentation only. Raw codes remain in the detailed response view.
 const LABELS:Record<string,string>={
  fallback_persona:'취향 기반 대체 추천',persona_fit:'취향 적합도',
+ session_interest_match:'관심 종류와 일치',mab_exploration:'새로운 발견',
+ bandit_reward_exploration:'반응 기록을 반영한 탐색',
+ query_intent_match:'검색 의도와 일치',recent_click_similarity:'최근 본 옷과 비슷',
+ ranking_score:'추천 점수 기준',
  executed:'실행 완료',skipped:'건너뜀',failed:'실패',fallback:'대체 처리',
  hit:'캐시 적중',miss:'캐시 없음',recorded:'기록 완료',deduplicated:'중복 기록 제외',
  candidate_norm:'후보 점수 정규화',persona_norm:'취향 점수 정규화',
