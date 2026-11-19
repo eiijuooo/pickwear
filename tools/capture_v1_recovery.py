@@ -116,8 +116,12 @@ def frozen_config(containers, project, snapshot):
     return config, public_mounts, resolved
 
 
-def capture(destination):
+def capture(destination, expected_catalog='v20261116-0441'):
     destination = destination.resolve()
+
+    version = (ROOT / 'data/index/current').read_text().strip()
+    if version != expected_catalog:
+        raise ValueError('unexpected catalog; explicit expected version required')
     if destination.exists(): raise FileExistsError("never overwrite a recovery checkpoint")
     if not destination.is_relative_to(ROOT / "data/recovery"):
         raise ValueError("capture must be inside ignored data/recovery")
@@ -140,7 +144,7 @@ def capture(destination):
                        for name, sha in frontend_hashes.items())
     current = (ROOT / "data/index/current").read_bytes()
     version = current.decode().strip()
-    if version != "v20261116-0441": raise ValueError("unexpected catalog; review before capture")
+    if version != expected_catalog: raise ValueError("catalog changed during capture")
     index = destination / "catalog/index"
     index.mkdir(parents=True)
     shutil.copytree(ROOT / "data/index" / version, index / version)
@@ -160,8 +164,8 @@ def capture(destination):
     run(["docker", "image", "save", "--output", str(destination / "v1-images.tar"), *image_ids])
     private_write(destination / "workspace-git-status.dpapi", run(["git", "status", "--porcelain=v1", "--untracked-files=all"]))
     manifest = {"schema_version": 1, "baseline": destination.name, "captured_at": datetime.now(timezone.utc).isoformat(),
-        "scope": "running V1 role images/sources; workspace archive is mixed V1/V2 evidence, not V1",
-        "project": "pickwear", "git_commit": None, "catalog_version": version,
+        "scope": "running role images/sources and current workspace evidence; differences recorded, not reproducible-build proof",
+        "project": "pickwear", "git_commit": run(['git','rev-parse','HEAD']).decode().strip(), "catalog_version": version,
         "current_sha256": hashlib.sha256(current).hexdigest(), "registry_sha256": digest(ROOT / "persona/persona_registry.json"),
         "env_sha256": hashlib.sha256(env_bytes).hexdigest(), "private_encryption": "DPAPI CurrentUser; original Windows login required",
         "services": {role: {"container_id": c["Id"], "image_id": c["Image"], "started_at": c["State"]["StartedAt"],
@@ -182,4 +186,6 @@ def capture(destination):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
-    capture(parser.parse_args().destination)
+    parser.add_argument('--expected-catalog', default='v20261116-0441')
+    args = parser.parse_args()
+    capture(args.destination, args.expected_catalog)

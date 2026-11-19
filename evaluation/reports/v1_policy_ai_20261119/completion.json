@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "completed_at_utc": "2026-11-19T14:39:41.332343+00:00",
+  "scope": "partial real-AI policy verification and local packaging; not all AI accepted or external deployment",
+  "start_head": "24f3e9a07a487b48ae8fae6fd91bbc69d5f92646",
+  "branch": "codex/v1-remove-newness",
+  "catalog_version": "v20261119-2200",
+  "policy_version": "v1-no-newness-20261119",
+  "ai": {
+    "mode": "ON",
+    "generation_model": "gemini-3.1-flash-lite",
+    "thinking": "MINIMAL",
+    "embedding_model": "gemini-embedding-2",
+    "dimension": 768,
+    "attempts": {
+      "generation": 3,
+      "embedding": 1,
+      "total": 4
+    },
+    "caps": {
+      "generation": 4,
+      "embedding": 2,
+      "total": 6
+    },
+    "results": {
+      "A3_text": "passed; normalized cached vector; hybrid response",
+      "A4_cold_search": "timeout; rules preserved; shared-deadline joint success failed",
+      "A4_onboarding": "passed; cache additional0; isolated select/recommend confirmed",
+      "A5": "timeout; validated evidence template; new-policy generated sentence unconfirmed"
+    },
+    "existing_run_usage_after": {
+      "generation": 12,
+      "embedding": 1,
+      "UTC_20261119_daily": 11
+    },
+    "limits_unchanged": {
+      "generation": 100,
+      "embedding": 200,
+      "daily_UTC": 300
+    },
+    "unused_reserved_attempts": {
+      "generation": 1,
+      "embedding": 1
+    }
+  },
+  "tests": {
+    "runner": "unittest",
+    "passed": 39,
+    "skipped": 0,
+    "failed": 0,
+    "previous_19_and_38_not_added": true,
+    "prior_execution_limitations": [
+      "pytest not installed",
+      "first combined run 5 sandbox temporary-directory errors; corrected TEMP/TMP; later39 passed"
+    ]
+  },
+  "bundle": {
+    "path": "data/runtime/m10/bundle-v10-v1-no-newness-20261119.tar",
+    "sha256": "81d3a0e0a136fd0620502d1d840a3d71f4f5513699e8eee6405860fefa340cd6",
+    "bytes": 2143170560,
+    "files": 341,
+    "objects": 20504,
+    "catalog_version": "v20261119-2200",
+    "all_341_file_hashes_match_host": true,
+    "files_only_restore": true,
+    "extracted_catalog": {
+      "catalog_version": "v20261119-2200",
+      "counts": {
+        "all_items": 10410,
+        "service_items": 10246,
+        "index_items": 10229,
+        "service_without_embedding": 17
+      },
+      "policy_version": "v1-no-newness-20261119",
+      "registry_hash": "8640cb27d751178bca7cf9d07a11e9d768a00aa7cca5a4dc5da39e680b8d33fd",
+      "catalog_initialization_passed": true,
+      "scope": "extracted files, existing source loader; no services started and no objects restored"
+    },
+    "objects_delta": {
+      "old_catalog": "v20261116-0441",
+      "new_catalog": "v20261119-2200",
+      "old_objects": 20503,
+      "new_objects": 20504,
+      "added": [
+        "runs/v1-no-newness-v20261119-2200/manifest.json"
+      ],
+      "removed": [],
+      "bytes_changed": [],
+      "metadata_changed": [],
+      "counts": {
+        "images/original/": 10246,
+        "images/thumb/": 10246,
+        "runs/": 12,
+        "uploads/": 0
+      }
+    },
+    "object_restore_executed": false,
+    "contains_plain_secrets": false,
+    "reports": {
+      "evaluation/reports/ab-20261119-134004-7e7b7449/metadata.json": {
+        "catalog_version": "v20261119-2200",
+        "policy_version": "v1-no-newness-20261119",
+        "active_weights": [
+          "personalization_weight",
+          "price_weight",
+          "diversity_weight",
+          "exploration_weight"
+        ],
+        "completed": true,
+        "run_id": "ab-20261119-134004-7e7b7449"
+      },
+      "evaluation/reports/m6-20261119-133611-ea4a8cfa/metadata.json": {
+        "catalog_version": "v20261119-2200",
+        "policy_version": "v1-no-newness-20261119",
+        "active_weights": [
+          "personalization",
+          "price",
+          "diversity",
+          "exploration"
+        ],
+        "completed": true,
+        "run_id": "m6-20261119-133611-ea4a8cfa"
+      }
+    }
+  },
+  "recovery": {
+    "path": "data/recovery/v1-no-newness-ai-20261119",
+    "image_count": 9,
+    "image_archive_sha256": "cf29c6809ac34c3c19d00c0a06de2b1ab6a355b8c19ff0dcb12549da7289ff2c",
+    "manifest_sha256": "07770383d7ad04e5a7e8e64099282891b34d76b0b3b277b1fbc7d3500d04c7dc",
+    "verification": {
+      "artifact_hashes_valid": true,
+      "DPAPI_roundtrip": true,
+      "compose_syntax": "passed",
+      "pinned_images_in_archive": 9,
+      "restore_executed": false,
+      "restore_rehearsal_completed": false
+    },
+    "minio_original_image_missing": true,
+    "minio_existing_derivative_reused": true,
+    "minio_derivative_image": "sha256:a8b02251e20a982f712f44c3289ca553d5a2c749b89e25cf1d2db1531fe2e6ce",
+    "runtime_differences": {
+      "api-gateway": [
+        "rec_models/README.md"
+      ],
+      "search-engine": [
+        "rec_models/README.md"
+      ],
+      "rec-models": [
+        "rec_models/README.md"
+      ],
+      "dashboard": [],
+      "ct-pipeline": [],
+      "simulator": [
+        "common/operator_client.py"
+      ]
+    },
+    "difference_meaning": "3 old rec_models README copies; simulator lacks unused OperatorClient.image helper. No active calculation changed. nginx stock50x absent from host dist; application3assets match HTTP/runtime/host."
+  },
+  "preservation": {
+    "runtime_semantically_unchanged": true,
+    "raw_inspect_order_difference_only": true,
+    "protected_files_unchanged": true,
+    "raw_files": 20,
+    "published_current_files": 12
+  },
+  "frontend": {
+    "assets": [
+      {
+        "path": "index.html",
+        "http_status": 200,
+        "sha256": "3214e753dfcd726f3570bc93a3a7c9d04cfcead89d12380ed339f861368ba567",
+        "matches_runtime": true,
+        "matches_host": true
+      },
+      {
+        "path": "assets/index-DuHTBryx.js",
+        "http_status": 200,
+        "sha256": "0fa1d48056ded810da641238e065a32f86c1a0ebb198cee7ffd550e4ce6a2be9",
+        "matches_runtime": true,
+        "matches_host": true
+      },
+      {
+        "path": "assets/index-DVhntZut.css",
+        "http_status": 200,
+        "sha256": "843d887bed62f84a94a066a5d26bbac489a8624235292add2e077be4b2369897",
+        "matches_runtime": true,
+        "matches_host": true
+      }
+    ],
+    "stock_nginx_50x_not_host_dist": true,
+    "rebuilt": false
+  },
+  "services_rebuilt_or_restarted": [],
+  "operational_user_state_whole_snapshot_comparison": false,
+  "operational_user_test_writes": false,
+  "production_ai_ledger_and_cache_writes": "authorized supplier accounting/cache only; health observations may increment operational request telemetry",
+  "test_environment": "dedicated stopped container; isolated application namespace and existing shared AI ledger",
+  "browser_test_this_run": false,
+  "remaining": [
+    "A4 cold shared3s",
+    "A5 new-policy generated output/cache",
+    "formal human-reviewed search evaluation",
+    "source-vector semantic compatibility",
+    "physical mobile",
+    "actual recovery rehearsal/external deployment"
+  ],
+  "evidence_folder": "evaluation/reports/v1_policy_ai_20261119",
+  "post_bundle_evidence_only": "this descriptor and git_result are outside immutable bundle; app/tool/document341file hashes checked"
+}

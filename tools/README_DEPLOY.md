@@ -2,7 +2,8 @@
 
 사용자가 서울 Ubuntu24.04 x86_64 8GB/2vCPU/160GB IPv4 서버 1대와 부착 고정IP를 승인했다.
 추가 유료 자원은 승인 범위 밖이다. 현재 실제 생성/설치 여부는 M10_DEPLOY_REPORT.txt에서 확인한다.
-기존 M9 프로젝트는 실행한 채 보존한다. AI_DISABLED=1, CT_RUN_EVAL=0을 유지한다.
+기존 로컬 프로젝트는 실행한 채 보존한다. 현재 로컬은 승인된 AI ON, CT_RUN_EVAL=0이다.
+아래 서버 준비 절차의 AI OFF는 별도 서버 초기 검증 설정이며 로컬 모드를 바꾸는 명령이 아니다.
 Ubuntu24.04 LTS amd64, Docker Compose >=2.24.4를 사용한다. 내부 포트를 공개해 스모크를 해결하지 않는다.
 
 ## 계정/서버 준비 순서
@@ -18,6 +19,13 @@ Ubuntu24.04 LTS amd64, Docker Compose >=2.24.4를 사용한다. 내부 포트를
    내보내기에는 기존 프로젝트 Python 전체 의존성이 필요하며 가져오기는 위 전송 의존성만 사용한다.
 
 ## 묶음
+
+현재 로컬 후속 묶음: `data/runtime/m10/bundle-v10-v1-no-newness-20261119.tar` 및 같은 이름의 `.sha256`/`.json`.
+카탈로그 `v20261119-2200`, 정책 `v1-no-newness-20261119`와 최신 완료 M6/A-B를 포함한다.
+아래 v8 예시는 과거 준비 기록이다. v9는 최초 논리 내보내기 중간본이며 최종 소스/복구 도구 보완은 v10에 포함한다. 새 복원에는 반드시 v10의 파일명과 sidecar를 함께 사용한다.
+실제 실행 이미지·DPAPI 비밀설정은 별도 `data/recovery/v1-no-newness-ai-20261119/`에 보존한다.
+Windows DPAPI 복구 자료는 원래 사용자/PC 전용이며 Git/공개 배포 묶음에 넣지 않는다.
+실제 검증 범위와 실행 명령은 `docs/V1_POLICY_AI_BUNDLE_20261119.md`를 따른다.
 
 원본 PC: `bash tools/export_bundle.sh data/runtime/m10/bundle-v8.tar`
 파일/객체 SHA-256·크기·catalog_version을 bundle-manifest.json과 sidecar에 기록한다.

@@ -10,7 +10,7 @@ from api_gateway.admin_reports import report
 from bundle_common import digest,safe,file_record,write_json,validate_lifecycle,WORKERS,SCHEMA
 
 ROOT=Path(__file__).resolve().parents[1]
-CODE_DIRS=('api_gateway','common','ct_pipeline','dashboard','data_pipeline','evaluation','frontend','infra','persona','rec_models','search_engine','simulator','tests','tools')
+CODE_DIRS=('api_gateway','common','ct_pipeline','dashboard','data_pipeline','evaluation','frontend','infra','persona','rec_models','search_engine','simulator','tests','tools','docs')
 SUFFIXES={'.py','.ts','.tsx','.css','.html','.json','.jsonl','.md','.txt','.sh','.ps1','.yml','.yaml','.conf'}
 EXCLUDED={'node_modules','dist','__pycache__','reports','.git','.venv'}
 

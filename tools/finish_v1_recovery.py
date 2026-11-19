@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import tarfile
-from v1_recovery_common import run, dpapi, private_write, digest, write_json
+from v1_recovery_common import run, dpapi, private_write, digest, write_json, verify_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -15,18 +15,37 @@ def tar_hashes(path):
         return {m.name: hashlib.sha256(tar.extractfile(m).read()).hexdigest() for m in tar if m.isfile()}
 
 
-def finish(destination):
+def reusable_minio(prior, container):
+    recorded = prior['services']['minio']
+    for key, actual in (('container_id', container['Id']), ('image_id', container['Image']),
+                        ('started_at', container['State']['StartedAt'])):
+        if recorded[key] != actual:
+            raise ValueError('MinIO checkpoint identity changed; cannot reuse derivative')
+    return recorded.get('recovery_image_id', recorded['image_id'])
+
+
+def finish(destination, reuse_minio_checkpoint=None):
     destination = Path(destination).resolve()
     if not destination.is_relative_to(ROOT / 'data/recovery') or (destination/'recovery_manifest.json').exists():
         raise ValueError('only an unfinished local checkpoint may be finalized')
     records = json.loads(dpapi((destination/'containers.inspect.dpapi').read_bytes(), True))
     containers = {c['Config']['Labels']['com.docker.compose.service']:c for c in records}
     frozen = json.loads(dpapi((destination/'compose.frozen.dpapi').read_bytes(), True))
+    prior = verify_snapshot(reuse_minio_checkpoint) if reuse_minio_checkpoint else None
     image_records, replacements = [], {}
     for role, container in containers.items():
         result = subprocess.run(['docker','image','inspect',container['Image']],capture_output=True)
         if result.returncode:
             if role != 'minio': raise ValueError('non-MinIO runtime image missing; manual investigation required')
+            if prior is not None:
+                replacement = reusable_minio(prior, container)
+                image_records.extend(json.loads(run(['docker','image','inspect',replacement])))
+                frozen['services'][role]['image'] = replacement
+                replacements[role] = {'original_image_id': container['Image'], 'recovery_image_id': replacement,
+                    'reason': 'original image missing; existing verified checkpoint derivative reused',
+                    'source_checkpoint': str(reuse_minio_checkpoint), 'same_original_image_id': False,
+                    'runtime_recovery_tested': False, 'new_export_or_import': False}
+                continue
             rootfs = destination/'minio-running-rootfs.tar'
             if rootfs.exists(): raise FileExistsError('rootfs checkpoint already exists; inspect before resuming')
             run(['docker','export','--output',str(rootfs),container['Id']])
@@ -63,8 +82,8 @@ def finish(destination):
     current=(destination/'catalog/index/current').read_bytes()
     env=dpapi((destination/'.env.dpapi').read_bytes(),True)
     manifest={'schema_version':1,'baseline':destination.name,'captured_at':datetime.now(timezone.utc).isoformat(),
-        'scope':'running V1 per-role images/sources; workspace archive is mixed evidence, not V1',
-        'project':'pickwear','git_commit':None,'catalog_version':current.decode().strip(),
+        'scope':'running role images/sources; workspace archive captured before final documentation, per-file hashes authoritative',
+        'project':'pickwear','git_commit':run(['git','rev-parse','HEAD']).decode().strip(),'catalog_version':current.decode().strip(),
         'current_sha256':hashlib.sha256(current).hexdigest(),'registry_sha256':digest(destination/'operating-registry.json'),
         'env_sha256':hashlib.sha256(env).hexdigest(),'private_encryption':'DPAPI CurrentUser; original Windows user/machine required',
         'services':{role:{'container_id':c['Id'],'image_id':c['Image'],
@@ -88,4 +107,6 @@ def finish(destination):
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('destination',type=Path)
-    finish(parser.parse_args().destination)
+    parser.add_argument('--reuse-minio-checkpoint', type=Path)
+    args = parser.parse_args()
+    finish(args.destination, args.reuse_minio_checkpoint)
