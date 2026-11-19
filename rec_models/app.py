@@ -54,6 +54,7 @@ def create_app(service=None):
     async def envelope(request,call_next):
         request.state.request_id = request.headers.get('X-Request-ID') or str(uuid4())
         start = perf_counter()
+        request.state.received_at = start
         current=app.state.service
         boundary=request_boundary.begin('rec',request.url.path,request.state.request_id,
             current.catalog.version if current else None)
@@ -110,7 +111,16 @@ def create_app(service=None):
         try:
             started=perf_counter()
             parsed=PreviewRequest.model_validate(await request.json())
-            result=await run_in_threadpool(app.state.previews.execute,app.state.service,parsed)
+            submitted=perf_counter()
+            def work():
+                worker_started=perf_counter()
+                value=app.state.previews.execute(app.state.service,parsed)
+                value['preview_timing']['worker_queue_ms']=(worker_started-submitted)*MILLISECONDS
+                value['preview_timing']['route_prepare_ms']=(submitted-started)*MILLISECONDS
+                value['preview_timing']['receive_to_worker_ms']=(worker_started-request.state.received_at)*MILLISECONDS
+                return value
+            result=await run_in_threadpool(work)
+            result['preview_timing']['route_wall_ms']=(perf_counter()-started)*MILLISECONDS
             # A caller may already have timed out; preserve timings without user input or credentials.
             PREVIEW_LOGGER.info('admin_preview request_id=%s route_ms=%.3f setup=%s stages_ms=%s',
                 request.state.request_id,(perf_counter()-started)*MILLISECONDS,result.get('preview_timing'),

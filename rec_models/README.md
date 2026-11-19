@@ -88,3 +88,20 @@ gateway는 false로 보내고 최종 응답에서 노출을 소유한다. 직접
 유지한다. R5 trace의 impression_owner/impressions_recorded로 실제 기록 주체를 구분한다.
 이 옵션은 외부 추천 API가 받지 않는다. 자세한 계약은 api_gateway/README.md를 참조한다.
 이 서비스는 AI를 호출하지 않으며 벡터 모델 버전 검증 상태를 변경하지 않는다.
+
+## V1 관리 미리보기 스냅샷 (2026-11-19)
+
+`/admin-preview`는 전체 서비스 상품의 밴딧 상태를 읽기 전용 Lua 1회로
+원자적으로 조회한다. JSON 전송 후 기존 int/float 값으로 변환하며, 고객 추천의
+후보별 pipeline 조회는 유지한다. 점수·시드·후보 수 변경이나 새 캐시는 없다.
+기존 비교 세션 최대64개/프로세스 수명/명시 갱신 계약은 그대로다.
+
+`preview_timing.snapshot_detail`의 item_count, client_command_count,
+server_read_count, batch_build_ms, io_lock_wait_ms, io_worker_wait_ms,
+redis_execute_wall_ms/thread_cpu_ms, json_decode_ms, conversion_ms,
+snapshot_wall_ms를 사용한다. Redis 실행 wall에는 연결·전송·서버 실행·RESP 파싱이
+함께 포함된다. 순수 서버 지연으로 해석하지 않는다. 0.25초는 실행 대기 제한이고
+배치 구성·변환을 포함한 전체 snapshot 시간 제한이 아니다.
+receive_to_worker_ms/worker_queue_ms/route_wall_ms는 요청 대기를 구분한다.
+중첩 구간은 합산하지 않는다. 스냅샷 재사용 응답에는 새 조회 시간이 없다.
+실측·남은 긴 변환 표본은 docs/V1_PREVIEW_LATENCY_20261119.md를 참고한다.

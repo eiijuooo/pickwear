@@ -42,20 +42,20 @@ class DashboardRedesignTests(unittest.TestCase):
             result=read_review(p,'v');self.assertEqual(result['value'],.5);self.assertEqual(result['denominator'],2)
             save(rows+rows[:1]);self.assertEqual(read_review(p,'v')['status'],'invalid')
     def test_preview_frozen_no_write_and_same_existing_calculation(self):
-        cat=fixture();bandit=Mock();bandit.snapshot.return_value=Snapshot({},0,True)
+        cat=fixture();bandit=Mock();bandit.snapshot_catalog.return_value=Snapshot({},0,True)
         service=RecommendService(cat,bandit);sessions=PreviewSessions()
         req=PreviewRequest(preview_id='unit',top_n=4,persona_scores={'alpha':1.0})
         a=sessions.execute(service,req);b=sessions.execute(service,req)
         def scores(result):return [(r['item_id'],r['raw_score'],r['score']) for r in result['recommendations']]
-        self.assertEqual(scores(a),scores(b));self.assertEqual(bandit.snapshot.call_count,1);bandit.record_impressions.assert_not_called()
+        self.assertEqual(scores(a),scores(b));self.assertEqual(bandit.snapshot_catalog.call_count,1);bandit.record_impressions.assert_not_called()
         plain=service.recommend(RecommendRequest(user_id='unit',top_n=4,persona_scores={'alpha':1.0},record_impressions=False),snapshot_override=Snapshot({},0,True))
         self.assertEqual(scores(a),scores(plain))
         self.assertEqual(a['trace'][-1]['impressions_owner'],'none_admin_preview')
         sessions.execute(service,req.model_copy(update={'snapshot_id':a['snapshot']['snapshot_id'],'refresh_snapshot':True}))
-        self.assertEqual(bandit.snapshot.call_count,2)
+        self.assertEqual(bandit.snapshot_catalog.call_count,2)
         with self.assertRaises(PreviewError):sessions.execute(service,req.model_copy(update={'snapshot_id':a['snapshot']['snapshot_id']}))
     def test_preview_unavailable_is_not_available_empty(self):
-        bandit=Mock();bandit.snapshot.return_value=Snapshot({},available=False)
+        bandit=Mock();bandit.snapshot_catalog.return_value=Snapshot({},available=False)
         result=PreviewSessions().execute(RecommendService(fixture(),bandit),PreviewRequest(preview_id='x'))
         self.assertFalse(result['snapshot']['available']);self.assertIn('redis',result['degraded'])
     def test_compare_hit_and_ai_disabled_no_calls(self):

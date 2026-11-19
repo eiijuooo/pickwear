@@ -23,8 +23,9 @@ class PreviewSessions:
                 if saved is None and len(self.sessions)>=MAX_SESSIONS:
                     raise PreviewError('preview_capacity_reached')
                 capture=perf_counter()
-                snapshot=service.bandit.snapshot(list(service.catalog.items))
+                snapshot=service.bandit.snapshot_catalog(list(service.catalog.items))
                 timing['snapshot_read_ms']=(perf_counter()-capture)*1000
+                timing['snapshot_detail']=dict(snapshot.timing)
                 meta={'snapshot_id':uuid4().hex,'observed_at':datetime.now(timezone.utc).isoformat(),
                       'catalog_version':service.catalog.version,'available':snapshot.available,
                       'sha256':hashlib.sha256(json.dumps({'items':snapshot.items,'total':snapshot.total},sort_keys=True).encode()).hexdigest() if snapshot.available else None,

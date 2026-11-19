@@ -3,12 +3,13 @@ import math
 import os
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from threading import Lock
-from time import monotonic
-from dataclasses import dataclass
+from time import monotonic, perf_counter, thread_time
+from dataclasses import dataclass, field
 import redis
 from redis.backoff import NoBackoff
 from redis.retry import Retry
 
+MILLISECONDS = 1000
 REDIS_TIMEOUT = 0.25
 UCB_WEIGHT = 0.35
 REWARDS = {"view":0.05, "click":1.0, "cart":2.0, "purchase":4.0}
@@ -21,6 +22,7 @@ class Snapshot:
     items: dict
     total: int = 0
     available: bool = True
+    timing: dict = field(default_factory=dict)
 
 
 def ucb_values(snapshot, keys):
@@ -39,17 +41,24 @@ class BanditStore:
         self._executor = ThreadPoolExecutor(max_workers=1,thread_name_prefix="bandit-io")
         self._lock, self._pending, self._retry_at = Lock(), None, 0.0
 
-    def _execute(self,pipe):
+    def _execute(self,pipe,timing=None):
         # socket_connect_timeout does not bound OS DNS resolution. Bound the whole
         # batch too, allowing at most one outstanding operation and no queued retries.
+        started=perf_counter()
         with self._lock:
+            if timing is not None:timing['io_lock_wait_ms']=(perf_counter()-started)*MILLISECONDS
             if monotonic() < self._retry_at or self._pending is not None and not self._pending.done():
                 pipe.reset()
                 raise redis.ConnectionError("bandit_temporarily_unavailable")
             def execute_owned():
+                begin=perf_counter();cpu=thread_time()
+                if timing is not None:timing['io_worker_wait_ms']=(begin-started)*MILLISECONDS
                 try:
                     return pipe.execute()
                 finally:
+                    if timing is not None:
+                        timing['redis_execute_wall_ms']=(perf_counter()-begin)*MILLISECONDS
+                        timing['redis_execute_thread_cpu_ms']=(thread_time()-cpu)*MILLISECONDS
                     pipe.reset()
             self._pending = self._executor.submit(execute_owned)
             pending = self._pending
@@ -84,6 +93,11 @@ class BanditStore:
             return Snapshot(items,int(values[0] or 0))
         except (redis.RedisError,ValueError,TypeError):
             return Snapshot({},available=False)
+
+    def snapshot_catalog(self, ids):
+        """Atomic read-only bulk snapshot for admin; no customer cache or writes."""
+        from rec_models.catalog_snapshot import read_catalog_snapshot
+        return read_catalog_snapshot(self, ids)
 
     def record_impressions(self, ids, user_id, snapshot):
         if not snapshot.available or self.client is None:
