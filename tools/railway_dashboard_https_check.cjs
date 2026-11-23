@@ -33,6 +33,16 @@ async function test(browser) {
   const guest = await browser.newContext({ serviceWorkers: 'block' });
   const start = await guest.request.get(origin + '/');
   check('anonymous HTTPS login challenge', start.status() === 401 && /^Basic /i.test(start.headers()['www-authenticate'] || ''), start.status());
+  const anonymousPage = await guest.newPage();
+  let anonymousNavigation;
+  try {
+    anonymousNavigation = (await anonymousPage.goto(origin + '/', { waitUntil: 'domcontentloaded', timeout: 15000 }))?.status();
+  } catch (error) {
+    if (!/ERR_INVALID_AUTH_CREDENTIALS|ERR_HTTP_RESPONSE_CODE_FAILURE/.test(error.message)) throw error;
+    anonymousNavigation = 'Chromium rejected navigation without credentials';
+  }
+  check('fresh browser cannot open dashboard without login', await anonymousPage.getByRole('tab').count() === 0 &&
+    (anonymousNavigation === 401 || typeof anonymousNavigation === 'string'), anonymousNavigation);
   const websocket = await guest.request.get(origin + '/_stcore/stream', { headers: {
     Connection: 'Upgrade', Upgrade: 'websocket', Origin: origin, 'Sec-WebSocket-Version': '13',
     'Sec-WebSocket-Key': randomBytes(16).toString('base64'),

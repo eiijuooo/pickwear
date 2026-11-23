@@ -1,6 +1,7 @@
 # V1 Railway 배포 — 2026-11-23
 
 이 문서는 이번 Railway 전용 구성을 설명한다. 실제 결과는 [외부 배포 검수 보고서](RAILWAY_RESULT_20261123.md)와 [역할별 릴리스 목록](RAILWAY_RELEASE_20261123.json)을 따른다.
+초기 배포 이후의 AI ON 및 별도 관리자 HTTPS 상태는 [후속 검수](RAILWAY_AI_ADMIN_20261123.md)를 따른다.
 로컬 Compose, 기존 복구 태그, v13 묶음은 유지한다. 새 UI·V2·점수식 변경은 없다.
 
 ## 대상과 승인
@@ -35,7 +36,7 @@
 | 추천 | backend.Dockerfile | 8003 | /state | 없음 |
 | gateway | backend.Dockerfile | 8000 | /state | 없음 |
 | frontend | frontend.Dockerfile | 3000 | 없음 | Railway HTTPS + 기존 Basic 인증 방식 |
-| dashboard | dashboard.Dockerfile | 8501 | 없음 | 비공개, 운영자 터널 |
+| dashboard | dashboard.Dockerfile | 8501 | 없음 | 별도 운영자 Basic 인증이 걸린 Railway HTTPS |
 | CT | backend.Dockerfile | 없음 | /state | 없음, CT_RUN_EVAL=0 |
 | simulator | backend.Dockerfile | 없음 | /state | 없음, serve 대기 |
 
@@ -60,8 +61,8 @@ Python 역할은 시작할 때 필요한 변수를 컨테이너 `/app/.env` 0600
 로컬 `.env`, DPAPI, 기존 사용자 피처·이벤트·AI 원장·업로드는 가져오지 않는다.
 
 초기 배포는 AI_DISABLED=1, 검수 허용량 생성0/임베딩0, 공급자 키 없음이다.
-로컬 AI ON과 기존 모델·시간 제한·원장은 변경하지 않는다. 사진 단독 검색은 AI OFF 성공으로 간주하지 않는다.
-배포용 키와 별도 승인된 실제 시도 예산이 준비될 때만 사진 한 장 검수로 확장할 수 있다.
+후속 배포에서 gateway와 검색 서비스에 키를 연결해 AI ON으로 전환했다. 승인된 사진 임베딩 1회는 공급자 권한 오류로 소진됐으며 생성 시도는 0회다.
+시연용 신규 사진 허용량과 실제 검수 결과는 [후속 검수](RAILWAY_AI_ADMIN_20261123.md)를 참고한다.
 
 ## 선별 복원
 
@@ -122,7 +123,12 @@ CT 자동 평가를 나중에 켜려면 독립 볼륨 간 리포트 발행 경�
 계정은 `viewer`. 암호는 접근 제한된 로컬 `data/runtime/railway-20261123/demo-access.env`의 DEMO_PASSWORD를 사용한다.
 이 파일·원본.env·개인키는 Git/보고서/공개 URL에 포함하지 않는다. 비밀번호를 URL의 user:password 형태로 넣지 않는다.
 
-관리 화면은 공개 도메인이 없다. 등록된 본인 SSH 키로 다음 명령을 유지한 동안에만 `http://127.0.0.1:18551`을 연다.
+관리 주소는 https://dashboard-production-c9bab703.up.railway.app 이다. 별도 계정 `operator`로 로그인한다.
+암호는 접근 제한된 로컬 `data/runtime/railway-20261123/dashboard-access.env`의 `DASHBOARD_SITE_PASSWORD`에 있다.
+같은 이름의 비밀 변수는 Railway `dashboard` 한 서비스에 설정한다. 공개 도메인은 인증 프록시 `8501`로만 연결한다.
+Streamlit `8502`는 컨테이너 루프백에서만 열린다. `/_stcore/health`는 준비 상태만 응답한다.
+
+SSH 접속이 필요하면 등록된 본인 키로 터널을 연다. `http://127.0.0.1:18551`에서도 같은 `operator` 인증을 거친다.
 서비스 instance ID는 서비스 ID와 다르다. 변경되면 `railway ssh config --service dashboard --dry-run`으로 다시 확인한다.
 
 ```powershell
@@ -143,6 +149,8 @@ ssh -N -o StrictHostKeyChecking=yes -o ExitOnForwardFailure=yes `
 gateway만 재배포해 frontend 수동 reload 없이 API·이미지·저장값이 유지되는지도 별도로 기록한다.
 
 복귀는 해당 Railway 역할의 이전 성공 Deployment를 선택한다. 코드와 데이터 버전이 같은지 확인한 뒤 적용한다.
+인증 프록시가 없는 이전 dashboard 이미지로 복귀할 때는 **먼저 Railway dashboard 공개 도메인을 연결 해제하고 도메인 목록이 비어 있는지 확인한다.**
+이전 이미지는 Streamlit을 직접 열므로 외부 도메인을 남겨 두면 로그인 경계가 사라진다. 복귀 뒤 운영자 SSH 터널로 점검한다.
 Hobby의 제거된 이미지 보존은 공식 안내상72시간이다. 기간 이후에는 확인된 Git SHA의 선별 소스로 재빌드하며 이미지 바이트 동일성을 주장하지 않는다.
 현재 실행 이미지 digest와 빌드 SHA는 릴리스 JSON에 고정했다. v13은 데이터 복원 기준이며 Railway 프록시/설정은 새 브랜치에 있다.
 볼륨·사용자 상태를 과거로 덮어쓰지 않는다. 데이터가 다르면 먼저 새 별도 볼륨에서 검증한다.
