@@ -42,6 +42,8 @@ let browser;
     evidence.requests.push(row);
   });
   const api = suffix => page.waitForResponse(r => new URL(r.url()).pathname === suffix && r.request().method() !== 'OPTIONS', { timeout: 30000 });
+  const displayedIds = () => page.locator('.product-grid .card img').evaluateAll(nodes => nodes.map(img =>
+    decodeURIComponent(new URL(img.src).pathname.split('/').pop())));
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
   await page.locator('.product-grid .card').first().waitFor();
   await page.waitForFunction(() => [...document.querySelectorAll('.product-grid img')].some(img => img.complete && img.naturalWidth > 0));
@@ -77,12 +79,14 @@ let browser;
   evidence.search = { query: '바지', request_id: search.request_id, similarity: search.similarity_results?.map(i => i.item_id), personalized: search.personalized_results?.map(i => i.item_id) };
   await page.getByRole('button', { name: '유사도순', exact: true }).click();
   check('similarity sort selected', await page.getByRole('button', { name: '유사도순', exact: true }).getAttribute('aria-pressed') === 'true');
+  check('similarity order matches API', JSON.stringify(await displayedIds()) === JSON.stringify(evidence.search.similarity));
   await page.getByRole('button', { name: '개인화순', exact: true }).click();
   check('personal sort selected', await page.getByRole('button', { name: '개인화순', exact: true }).getAttribute('aria-pressed') === 'true');
+  check('personal order matches API', JSON.stringify(await displayedIds()) === JSON.stringify(evidence.search.personalized));
   await page.screenshot({ path: path.join(out, '03-search.png'), fullPage: true });
 
   pending = api('/api/budget-set');
-  await page.getByRole('button', { name: '이 옷으로 코디', exact: true }).first().click();
+  await page.getByRole('button', { name: '이 옷으로 코디 ↗', exact: true }).first().click();
   const boardResponse = await pending; const board = await boardResponse.json();
   const boardRequest = boardResponse.request().postDataJSON();
   evidence.anchor = boardRequest.anchor_item_id; evidence.board = board;

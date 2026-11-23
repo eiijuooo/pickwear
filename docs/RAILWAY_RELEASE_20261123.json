@@ -1,0 +1,387 @@
+{
+  "at": "2026-11-23T11:33:30.826986+00:00",
+  "project": "d8d49332-064e-44eb-b0e0-92b2710a192c",
+  "environment": "cd8186ce-59e9-483b-a169-979c1b2a0072",
+  "catalog": "v20261119-2200",
+  "policy": "v1-no-newness-20261119",
+  "services": [
+    {
+      "role": "api-gateway",
+      "service_id": "65603af7-00db-40e3-980d-bffaeb626cdb",
+      "deployment_id": "14a924ff-2cd1-4701-972b-bc0d8289eb75",
+      "status": "SUCCESS",
+      "image_digest": "sha256:004fb13807f94f23d0eb792ced812912d8c9b1f86f8971b922b4fe52477cdf8c",
+      "source_message": "Activate restored V1 08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "regions": [
+        {
+          "name": "asia-southeast1-eqsg3a",
+          "location": "Southeast Asia",
+          "configured": 1
+        }
+      ],
+      "volumes": [
+        {
+          "name": "api-gateway-volume",
+          "mountPath": "/state",
+          "sizeMb": 5000,
+          "state": "READY"
+        }
+      ],
+      "dockerfile": "infra/railway/backend.Dockerfile",
+      "healthcheck": "/health",
+      "public_url": null
+    },
+    {
+      "role": "ct-pipeline",
+      "service_id": "4825c71e-e955-46b7-8a36-861d4defb8f8",
+      "deployment_id": "bbb5a5e9-44fd-4b78-b3c4-18d4ce8d3ab7",
+      "status": "SUCCESS",
+      "image_digest": "sha256:63bc61b6f504576bd132e562bf491db88cfe98ff5f78ca413295e6665587d7f4",
+      "source_message": "V1 CT idle eval OFF 08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "regions": [
+        {
+          "name": "asia-southeast1-eqsg3a",
+          "location": "Southeast Asia",
+          "configured": 1
+        }
+      ],
+      "volumes": [
+        {
+          "name": "ct-pipeline-volume",
+          "mountPath": "/state",
+          "sizeMb": 5000,
+          "state": "READY"
+        }
+      ],
+      "dockerfile": "infra/railway/backend.Dockerfile",
+      "healthcheck": null,
+      "public_url": null
+    },
+    {
+      "role": "dashboard",
+      "service_id": "fc10b095-5c90-4147-a8e6-a0c63ce62455",
+      "deployment_id": "ac405f9d-e4dd-4aa8-94dc-12419fc98175",
+      "status": "SUCCESS",
+      "image_digest": "sha256:9549f437c8e6dd07b7c4cf72e4f8124aef33249ec353646eaae61f106814b5a9",
+      "source_message": "V1 verified source 08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "regions": [
+        {
+          "name": "asia-southeast1-eqsg3a",
+          "location": "Southeast Asia",
+          "configured": 1
+        }
+      ],
+      "volumes": [],
+      "dockerfile": "infra/railway/dashboard.Dockerfile",
+      "healthcheck": "/_stcore/health",
+      "public_url": null
+    },
+    {
+      "role": "frontend",
+      "service_id": "536b82e6-fce4-491a-b8af-fec42d082ef6",
+      "deployment_id": "b7531075-e05e-4292-a1af-dc5c1c416324",
+      "status": "SUCCESS",
+      "image_digest": "sha256:d119905fe32c20f8e35fb422001de232ec68e01202a42fb57e1adb91c7638141",
+      "source_message": "V1 verified source 7f0126191a6006379bfe7bcfc31bc563cd94a762",
+      "regions": [
+        {
+          "name": "asia-southeast1-eqsg3a",
+          "location": "Southeast Asia",
+          "configured": 1
+        }
+      ],
+      "volumes": [],
+      "dockerfile": "infra/railway/frontend.Dockerfile",
+      "healthcheck": "/readyz",
+      "public_url": "https://frontend-production-4a46f225.up.railway.app"
+    },
+    {
+      "role": "minio",
+      "service_id": "e0ce088f-da7b-4d5d-865a-47985214061c",
+      "deployment_id": "91b3e913-7842-4274-a6b7-0e92c92d529c",
+      "status": "SUCCESS",
+      "image_digest": "sha256:fc14119f9f04c6825e9a944c04dbb537ed9ccabec1ee247741b9395b631f8742",
+      "source_message": "V1 verified source ba57203d366e787da77a98a953914a3e0557cb67",
+      "regions": [
+        {
+          "name": "asia-southeast1-eqsg3a",
+          "location": "Southeast Asia",
+          "configured": 1
+        }
+      ],
+      "volumes": [
+        {
+          "name": "minio-volume",
+          "mountPath": "/data",
+          "sizeMb": 5000,
+          "state": "READY"
+        }
+      ],
+      "dockerfile": "infra/railway/minio.Dockerfile",
+      "healthcheck": "/minio/health/live",
+      "public_url": null
+    },
+    {
+      "role": "rec-models",
+      "service_id": "661f1923-7c74-451e-bf40-f6aa9e6ac724",
+      "deployment_id": "936b760a-a69f-4f5e-b367-b44830d46f81",
+      "status": "SUCCESS",
+      "image_digest": "sha256:1220191bc615110e2c6e6d34e7c67e9fe80307f540fbd80cf9c1aa991c7a671e",
+      "source_message": "Activate restored V1 08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "regions": [
+        {
+          "name": "asia-southeast1-eqsg3a",
+          "location": "Southeast Asia",
+          "configured": 1
+        }
+      ],
+      "volumes": [
+        {
+          "name": "rec-models-volume",
+          "mountPath": "/state",
+          "sizeMb": 5000,
+          "state": "READY"
+        }
+      ],
+      "dockerfile": "infra/railway/backend.Dockerfile",
+      "healthcheck": "/health",
+      "public_url": null
+    },
+    {
+      "role": "redis",
+      "service_id": "1e9f0283-a35b-41e7-80a8-dd660edd5aad",
+      "deployment_id": "e8eaf66d-e26b-42d9-b09e-fd3338b7ed96",
+      "status": "SUCCESS",
+      "image_digest": "sha256:d7152888c1b25c4c3d6285abd671fc3d41a98e50cc98afa42d148418106fba72",
+      "source_message": "V1 verified source 08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "regions": [
+        {
+          "name": "asia-southeast1-eqsg3a",
+          "location": "Southeast Asia",
+          "configured": 1
+        }
+      ],
+      "volumes": [
+        {
+          "name": "redis-volume",
+          "mountPath": "/data",
+          "sizeMb": 5000,
+          "state": "READY"
+        }
+      ],
+      "dockerfile": "infra/railway/redis.Dockerfile",
+      "healthcheck": null,
+      "public_url": null
+    },
+    {
+      "role": "search-engine",
+      "service_id": "c5643236-d87e-4ac6-85f6-4d19a68129ed",
+      "deployment_id": "94f1de51-e77a-458e-995a-be7ac37ebf84",
+      "status": "SUCCESS",
+      "image_digest": "sha256:50c72552474fc33f914d1e90edaa48176da119d41716c5a8ffd92808fb33c014",
+      "source_message": "Activate restored V1 08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "regions": [
+        {
+          "name": "asia-southeast1-eqsg3a",
+          "location": "Southeast Asia",
+          "configured": 1
+        }
+      ],
+      "volumes": [
+        {
+          "name": "search-engine-volume",
+          "mountPath": "/state",
+          "sizeMb": 5000,
+          "state": "READY"
+        }
+      ],
+      "dockerfile": "infra/railway/backend.Dockerfile",
+      "healthcheck": "/health",
+      "public_url": null
+    },
+    {
+      "role": "simulator",
+      "service_id": "48f97856-7561-483f-92b9-e7ad6e19d8cd",
+      "deployment_id": "d278e715-5b5b-41c7-ac6b-5b8651385ea3",
+      "status": "SUCCESS",
+      "image_digest": "sha256:90efd6743a03ff4ee4f70f41049ebaa250783bac220e54cfd351af197a7fdfca",
+      "source_message": "V1 verified source 08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "regions": [
+        {
+          "name": "asia-southeast1-eqsg3a",
+          "location": "Southeast Asia",
+          "configured": 1
+        }
+      ],
+      "volumes": [
+        {
+          "name": "simulator-volume",
+          "mountPath": "/state",
+          "sizeMb": 5000,
+          "state": "READY"
+        }
+      ],
+      "dockerfile": "infra/railway/backend.Dockerfile",
+      "healthcheck": null,
+      "public_url": null
+    }
+  ],
+  "volume_note": "5GB capacity per attached volume; provider utilization counters can lag. Restoration membership and external byte samples are separate evidence.",
+  "runtime_source_sha": "08c268f00bfba3c33719852a98d90bce0fae6fa3",
+  "static_assets": [
+    {
+      "path": "/",
+      "bytes": 362,
+      "sha256": "3214e753dfcd726f3570bc93a3a7c9d04cfcead89d12380ed339f861368ba567"
+    },
+    {
+      "path": "/assets/index-DuHTBryx.js",
+      "bytes": 227470,
+      "sha256": "0fa1d48056ded810da641238e065a32f86c1a0ebb198cee7ffd550e4ce6a2be9"
+    },
+    {
+      "path": "/assets/index-DVhntZut.css",
+      "bytes": 16107,
+      "sha256": "843d887bed62f84a94a066a5d26bbac489a8624235292add2e077be4b2369897"
+    }
+  ],
+  "source_scope": "Platform overlay only; application source, persona rules and frontend static bytes preserved.",
+  "photo_search": "AI OFF upload succeeded, search HTTP503; real A3/similarity remains unverified.",
+  "local_evidence": [
+    {
+      "path": "tmp/railway-20261123/minio-restore-result.json",
+      "bytes": 274,
+      "sha256": "db63b9544d6db22c8ffd37dd1d7c6ec3955ed388e05bb791d2ab24f5b1d02d50"
+    },
+    {
+      "path": "tmp/railway-20261123/minio-inventory-final.json",
+      "bytes": 325,
+      "sha256": "9e4f018cc061ce39200e5da584f3c8dec301c847dd9641f466d664ed81282406"
+    },
+    {
+      "path": "tmp/railway-20261123/minio-post-redeploy.json",
+      "bytes": 273,
+      "sha256": "9beca8d2d0d594c305ec4d4534b4b8df37229f83d5e613d45c91ec5daa44ff21"
+    },
+    {
+      "path": "tmp/railway-20261123/service-versions-final.json",
+      "bytes": 1499,
+      "sha256": "d30d6818c413d9022fe8495f1b6cb599a89e04145e21aad3140579c00fa32945"
+    },
+    {
+      "path": "tmp/railway-20261123/local-preservation-normalized.json",
+      "bytes": 1970,
+      "sha256": "fec7bc30b4a11f479e01581ad5547b441fca0e2116ab603ba43e4b9a2bf19270"
+    },
+    {
+      "path": "tmp/railway-20261123/ai-final-configured.json",
+      "bytes": 2102,
+      "sha256": "a075b42125fc1237a19531aaaad9451e156b43a57074a040dac2cb913ef2a685"
+    },
+    {
+      "path": "tmp/railway-20261123/proxy-check.json",
+      "bytes": 663,
+      "sha256": "c3ae9b767d2f0e53bea57f853e14ff4884496512282e2c6fd9a1c2c4ba1d67aa"
+    },
+    {
+      "path": "tmp/railway-20261123/http-check-203246.json",
+      "bytes": 5135,
+      "sha256": "11e84f8c56f77de76faab4e00763afa5ca2184ba91f3fa2e2454467f09a66f2a"
+    },
+    {
+      "path": "tmp/railway-20261123/metrics-final.json",
+      "bytes": 4823,
+      "sha256": "fcb480d9597c37fc46d5934850d0fe36ec89f9739cc642b6c05720ce7bdc0c06"
+    },
+    {
+      "path": "tmp/railway-20261123/usage-current.json",
+      "bytes": 885,
+      "sha256": "f5b169ce32d56e4517fb864b43d8208a8b01320c0deb6fe1387bc95986db6dc5"
+    },
+    {
+      "path": "tmp/railway-20261123/reports-and-ct.json",
+      "bytes": 166754,
+      "sha256": "ff045c2da6088b9b9394135ee9c15c780345c7483f0bd0c8da732c240513c802"
+    },
+    {
+      "path": "tmp/railway-20261123/browser-1795432959569/verification.json",
+      "bytes": 76569,
+      "sha256": "1ee5f024f44f1babb1e055dabe58554ad894e7cfcc57a8f9ea29db878be76bfb"
+    },
+    {
+      "path": "tmp/railway-20261123/dashboard-1795433111549/verification.json",
+      "bytes": 14456,
+      "sha256": "5c807e7d7947de4b837fa44dcfec611a8f1a49a51f50e58adf15b3cccc4c7e5a"
+    },
+    {
+      "path": "tmp/railway-20261123/recovery-1795433195864/verification.json",
+      "bytes": 6545,
+      "sha256": "98448503482424cfb390f044bc9130527fba1b89a597038aefeaac0711611abf"
+    },
+    {
+      "path": "tmp/railway-20261123/photo-off-1795433683731/verification.json",
+      "bytes": 2130,
+      "sha256": "2918369d2ef77d31150fc9029ff7f49a730eba311be7356b28120c37aef04323"
+    },
+    {
+      "path": "tmp/railway-20261123/browser-1795432959569/01-find.png",
+      "bytes": 970513,
+      "sha256": "53e698979b8d138ea580f617c3f00220c2982666390f769bd2338899de183f5d"
+    },
+    {
+      "path": "tmp/railway-20261123/browser-1795432959569/02-preferences.png",
+      "bytes": 628530,
+      "sha256": "d20979873dda824238f04ed5ae7e9d6c2a0fe76f209aa442ded9f7ea0fcd7a33"
+    },
+    {
+      "path": "tmp/railway-20261123/browser-1795432959569/03-search.png",
+      "bytes": 900844,
+      "sha256": "0189b9747f6c0657cf09ddad91cde1f1f0cb5f2c0a747bca5dab486d70184c0c"
+    },
+    {
+      "path": "tmp/railway-20261123/browser-1795432959569/04-outfit-swap.png",
+      "bytes": 407854,
+      "sha256": "1c9b4e6f02bea317a9f024c2eaba4b36dbef8f0283fe53146ae7d0bcfb385663"
+    },
+    {
+      "path": "tmp/railway-20261123/dashboard-1795433111549/1-tab.png",
+      "bytes": 130254,
+      "sha256": "679e084a4733266a8fb87b97560c2ca748c19d615667681f1c31d2d4d60e13f4"
+    },
+    {
+      "path": "tmp/railway-20261123/dashboard-1795433111549/2-tab.png",
+      "bytes": 147714,
+      "sha256": "54fb02e9eaeec3b81c2673ea7a1107fffb4363cc8901118735f83c7396458c71"
+    },
+    {
+      "path": "tmp/railway-20261123/dashboard-1795433111549/3-tab.png",
+      "bytes": 131021,
+      "sha256": "c4272cd3078a02c7ab2c907ddc760c67e4f27454a05ecab4688c8ae06d078068"
+    },
+    {
+      "path": "tmp/railway-20261123/dashboard-1795433111549/4-tab.png",
+      "bytes": 96925,
+      "sha256": "9b54b49a597f43a169f445cacc17e11ed09bacf8a49ff60034c169184fe19347"
+    },
+    {
+      "path": "tmp/railway-20261123/dashboard-1795433111549/5-tab.png",
+      "bytes": 139177,
+      "sha256": "405ecee7b499fa70375b7b97f18bc97a3d5e85a84e743d7b1b4e7e2d882521ea"
+    },
+    {
+      "path": "tmp/railway-20261123/dashboard-1795433111549/6-tab.png",
+      "bytes": 132734,
+      "sha256": "d7931486ddff3ba8f45a5a84aa8df2738edddfa2ba3d9555d94349a161994713"
+    },
+    {
+      "path": "tmp/railway-20261123/recovery-1795433195864/after-gateway-redeploy.png",
+      "bytes": 896089,
+      "sha256": "637d163e9cdd3dbfe2121d09c3ff60225550b94cfbfc90a6e0c628c4b8c095b2"
+    },
+    {
+      "path": "tmp/railway-20261123/photo-off-1795433683731/photo-ai-off.png",
+      "bytes": 141884,
+      "sha256": "8d9e6db2b99e2c417efeef15d79ab542fafa2e55e6595408ae80ec79dec46acf"
+    }
+  ]
+}

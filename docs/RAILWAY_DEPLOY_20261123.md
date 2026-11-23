@@ -1,6 +1,6 @@
 # V1 Railway 배포 — 2026-11-23
 
-이 문서는 이번 Railway 전용 구성을 설명한다. 외부 검수 결과는 별도 완료 보고서로 판정한다.
+이 문서는 이번 Railway 전용 구성을 설명한다. 실제 결과는 [외부 배포 검수 보고서](RAILWAY_RESULT_20261123.md)와 [역할별 릴리스 목록](RAILWAY_RELEASE_20261123.json)을 따른다.
 로컬 Compose, 기존 복구 태그, v13 묶음은 유지한다. 새 UI·V2·점수식 변경은 없다.
 
 ## 대상과 승인
@@ -13,11 +13,15 @@
 - 사용자는 12월 4일 최종 데모까지 총사용료 $15 범위를 승인했다. 구독 활성화·결제 확인은 사용자가 직접 한다.
 - 최초 API는 이름 HOBBY, 실제 `isTrialing=true`, `isUsageSubscriber=false`, 서비스 5개·볼륨당 500MB로 반환했다.
   상품 이미지 약 2GB / 9개 역할에 부족하다. 실제 한도 확장 전 무리하게 복원하지 않는다.
+- 사용자의 Hobby 결제 완료 후 `isTrialing=false`, `isUsageSubscriber=true`와 50서비스/10볼륨/볼륨당5GB 한도를 확인하고 진행했다.
 - [공식 단가](https://docs.railway.com/pricing/plans): Hobby 월 최소 $5는 사용료에 포함된다.
   메모리 $10/GB·월, CPU $20/vCPU·월, 볼륨 $0.15/GB·월, 전송 $0.05/GB.
-  로컬 관측 메모리 약 2.1GiB 기준 11일 총 $10~15 예상이며 실측 Railway 청구액은 별도다.
+  최종 Railway 관측 메모리 약 2.08GB, CPU 약 0.024vCPU를 11일 유지하면 메모리 약 $7.64, CPU 약 $0.18 추정이다.
+  여기에 실제 사용 볼륨·외부 전송·기동 및 시연 부하를 고려해 12/4까지 $10~15 예상 범위를 유지한다. 확정 청구액이나 상한 보장은 아니다.
   기존 크레딧 $4.81688의 최종 결제 적용과 세금은 확정 청구액으로 가정하지 않는다.
-  $15는 승인 범위이며 이 문서 자체가 플랫폼의 자동 비용 차단 장치는 아니다.
+  $15는 승인 범위이며 플랫폼 자동 차단은 설정하지 않았다. CLI 사용 한도는 workspace 범위라 기존 fit-find까지 중지할 수 있어 임의 적용하지 않았다.
+  시연 전 `railway usage projects --workspace 33ff48e9-6cc4-44ca-ac70-d4059f86371e --json`으로 이 프로젝트 사용액을 확인한다.
+  예상 누적이 $15를 넘으면 아래 절차로 이 프로젝트만 중지하거나 추가 승인을 받아야 한다. 자동 종료/장기 모니터링은 설정하지 않았다.
 
 ## 서비스 설정
 
@@ -37,6 +41,7 @@
 
 `tools/railway_control.py`는 이 프로젝트 ID만 허용한다. 실제 계정 한도를 확인하고 빈 서비스를 만든 뒤
 변수와 새 볼륨을 구성한다. 원본 비밀 파일을 읽거나 기존 프로젝트를 변경하지 않는다.
+`provision`은 최초 준비 전용이며 배포 이력이 있는 서비스가 발견되면 중단한다. 현재 환경에서 다시 실행하지 않는다.
 초기 데이터 수신 모드는 `BOOTSTRAP_ONLY=1` / `/readyz`이며 **앱 준비 완료가 아니다**.
 복원이 끝난 검색·추천·gateway만 해당 값을 0으로 바꾸고 원래 `/health`로 기동한다.
 
@@ -82,16 +87,53 @@ SHA-256 `aca16cc05701e3d35e04acab3b46043bcc7fe6f10e28e0c3fc9fc71a119dba18`.
 $cli = '.\tmp\railway-cli\node_modules\@railway\cli\bin\railway.exe'
 .\.venv\Scripts\python.exe tools/railway_control.py capacity
 .\.venv\Scripts\python.exe tools/railway_control.py provision
-# 확인된 배포 브랜치 SHA를 push한 뒤 역할별 connect. 전체 명령은 자동 평가를 시작하지 않는다.
-.\.venv\Scripts\python.exe tools/railway_control.py connect --role redis
-.\.venv\Scripts\python.exe tools/railway_control.py connect --role minio
+# 위 provision은 이미 완료했다. 현재 환경에서는 재실행하지 않는다.
 & $cli status --json
-& $cli service status --all --json
+& $cli service list --json
 ```
+
+Railway GitHub 앱의 해당 비공개 저장소 접근이 거부되어, 이번에는 공식 CLI의 코드 업로드를 사용했다.
+`tools/railway_source.py`가 로컬/원격 SHA 일치를 확인하고 커밋에서 빌드 파일154개만 추출한다.
+GitHub 연결 권한 오류를 다른 저장소 업로드나 토큰 노출로 해결하지 않았다. 원격 브랜치 push만으로 자동 배포되지는 않는다.
+
+```powershell
+# 새로운 승인된 코드 커밋을 배포할 때만: 기존 내보내기 경로는 덮어쓰지 않는다.
+.\.venv\Scripts\python.exe tools/railway_source.py
+$source = Get-Content -Raw tmp\railway-20261123\source-selection.json | ConvertFrom-Json
+& $cli up $source.directory --path-as-root --service api-gateway `
+  --project d8d49332-064e-44eb-b0e0-92b2710a192c `
+  --environment cd8186ce-59e9-483b-a169-979c1b2a0072 --detach --json
+```
+
+초기 `/readyz`에서 실제 `/health`로 변경한 뒤에는 이전 manifest를 재사용하는 `redeploy` 대신 위 `up`으로 적용했다.
+같은 코드 업로드가 watchPatterns 때문에 SKIPPED 되는 초기 기동 문제는 해당3역할의 watchPatterns를 빈 목록으로 설정해 해결했다.
+현재는3역할 모두 BOOTSTRAP_ONLY=0, `/health`이다. 기존 앱 시간 제한과 health 응답 내용은 변경하지 않았다.
 
 검색/추천/gateway는 별도 /state 볼륨으로 같은 파일을 복원한다.
 `DATA_DIR=/state/data`, `EVAL_REPORTS_DIR=/state/evaluation/reports`를 사용한다.
 로컬 bind mount나 운영 Redis/MinIO 볼륨은 연결하지 않는다.
+CT에도 같은24파일을 복원했다. CT_RUN_EVAL=0과 simulator serve를 유지하며 새 평가·가상 트래픽은 실행하지 않았다.
+CT 자동 평가를 나중에 켜려면 독립 볼륨 간 리포트 발행 경로를 별도로 검수해야 한다. 이번에는 그 연결을 완료로 표시하지 않는다.
+
+## 관리 화면과 시연 계정
+
+고객 주소: https://frontend-production-4a46f225.up.railway.app
+
+계정은 `viewer`. 암호는 접근 제한된 로컬 `data/runtime/railway-20261123/demo-access.env`의 DEMO_PASSWORD를 사용한다.
+이 파일·원본.env·개인키는 Git/보고서/공개 URL에 포함하지 않는다. 비밀번호를 URL의 user:password 형태로 넣지 않는다.
+
+관리 화면은 공개 도메인이 없다. 등록된 본인 SSH 키로 다음 명령을 유지한 동안에만 `http://127.0.0.1:18551`을 연다.
+서비스 instance ID는 서비스 ID와 다르다. 변경되면 `railway ssh config --service dashboard --dry-run`으로 다시 확인한다.
+
+```powershell
+ssh -N -o StrictHostKeyChecking=yes -o ExitOnForwardFailure=yes `
+  -L 127.0.0.1:18551:127.0.0.1:8501 `
+  -i "$env:USERPROFILE\.ssh\id_ed25519" `
+  b92329df-ecf9-4350-9603-1aa28c0266e0@ssh.railway.com
+```
+
+로컬 기존 관리8501과 원격 터널18551을 구분한다. 이 PC는 기존에 확인한 ssh.railway.com host key를 사용한다.
+다른 PC에서는 본인 공식 Railway 로그인·SSH 공개키 등록과 호스트 확인이 필요하며 DPAPI 자료를 복사하지 않는다.
 
 ## 검수·복귀·종료
 
@@ -101,6 +143,8 @@ $cli = '.\tmp\railway-cli\node_modules\@railway\cli\bin\railway.exe'
 gateway만 재배포해 frontend 수동 reload 없이 API·이미지·저장값이 유지되는지도 별도로 기록한다.
 
 복귀는 해당 Railway 역할의 이전 성공 Deployment를 선택한다. 코드와 데이터 버전이 같은지 확인한 뒤 적용한다.
+Hobby의 제거된 이미지 보존은 공식 안내상72시간이다. 기간 이후에는 확인된 Git SHA의 선별 소스로 재빌드하며 이미지 바이트 동일성을 주장하지 않는다.
+현재 실행 이미지 digest와 빌드 SHA는 릴리스 JSON에 고정했다. v13은 데이터 복원 기준이며 Railway 프록시/설정은 새 브랜치에 있다.
 볼륨·사용자 상태를 과거로 덮어쓰지 않는다. 데이터가 다르면 먼저 새 별도 볼륨에서 검증한다.
 Railway 배포 실패가 로컬 Compose 복구 작업의 이유가 되지 않는다. 로컬 V1은 독립적으로 계속 실행된다.
 
@@ -108,5 +152,18 @@ Railway 배포 실패가 로컬 Compose 복구 작업의 이유가 되지 않는
 서비스 중지는 볼륨 삭제가 아니며 볼륨 과금은 남을 수 있다. `down -v`, 전체 프로젝트 삭제,
 기존 fit-find 변경, 자동 자원 삭제는 이 도구에 포함하지 않는다. 최종 데모 이후 유지 여부를 별도로 결정한다.
 
-관리 터널·외부 주소·실제 Deployment ID·청구 관측·미확인 항목은 완료 보고서에 연결한다.
-이 문서는 외부 공개 검수를 완료했다는 증거가 아니다.
+현재 배포만 종료하는 예시(이번 검수에서는 실행하지 않음):
+
+```powershell
+$roles = 'frontend','dashboard','simulator','ct-pipeline','api-gateway','search-engine','rec-models','minio','redis'
+foreach ($role in $roles) {
+  & $cli down --service $role --project d8d49332-064e-44eb-b0e0-92b2710a192c `
+    --environment cd8186ce-59e9-483b-a169-979c1b2a0072 --yes
+  if ($LASTEXITCODE -ne 0) { throw "Stop failed: $role" }
+}
+```
+
+`down`은 최근 배포를 제거하므로 먼저 최신 배포가 현재 제공 중인 성공 배포인지 확인한다. 서비스·볼륨·계정은 삭제하지 않는다.
+재기동은 같은 볼륨을 유지한 채 Redis/MinIO → 검색/추천 → gateway → frontend/dashboard → CT/simulator 순서로 고정 코드/이미지를 배포한다.
+각 단계에서 health 본문과 catalog_version을 확인한다. 기동 중502가 있을 수 있으며 정상화 후 지속실패와 구분한다.
+복원 충돌 시 객체나 사용자 상태를 덮어쓰지 말고 기존 manifest/현재 볼륨/새 배포 로그를 먼저 대조한다.

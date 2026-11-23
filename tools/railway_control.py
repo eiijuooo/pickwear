@@ -137,6 +137,9 @@ def check_capacity():
 
 def provision():
     check_capacity()
+    deployed = json.loads(cli(['service', 'list', '--json']))
+    if any(row.get('deploymentId') for row in deployed):
+        raise RuntimeError('initial provisioning refused: deployed services already exist; use targeted updates')
     known = configured_services()
     private = credentials()
     for role in ROLES:

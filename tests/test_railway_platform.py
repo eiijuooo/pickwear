@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,6 +54,14 @@ def test_proxy_contract_and_platform_resolver():
     assert 'client_max_body_size 8m' in config
     assert '/etc/resolv.conf' in script
     assert "envsubst '${GATEWAY_HOST} ${GATEWAY_PORT} ${PORT} ${RESOLVERS}'" in script
+
+
+def test_provision_refuses_to_reset_existing_deployment():
+    control = load('railway_control_test', 'tools/railway_control.py')
+    with patch.object(control, 'check_capacity'), patch.object(control, 'cli', return_value='[{"deploymentId":"existing"}]'), patch.object(control, 'api') as mutate:
+        with unittest.TestCase().assertRaisesRegex(RuntimeError, 'already exist'):
+            control.provision()
+        mutate.assert_not_called()
 
 
 def load_tests(loader, tests, pattern):
