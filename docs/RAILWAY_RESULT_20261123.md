@@ -1,5 +1,7 @@
 # Railway 외부 배포 검수 — 2026-11-23 KST
 
+> 아래는 초기 배포 당시 기록이다. 현재 AI ON·사진/텍스트·자유 입력·이유·관리자 HTTPS 조작의 판정은 [남은 기능 최종 검수](RAILWAY_FINAL_DEMO_20261123.md), 12/4 준비는 [시연 안내](RAILWAY_DEMO_20261204.md)를 따른다. 초기 실패·미확인 기록은 보존한다.
+
 **고객 HTTPS: https://frontend-production-4a46f225.up.railway.app — 실제 상품 이미지·키워드 검색·정렬·취향 저장/복원·고정 코디/슬롯 교체 통과. 사진 유사 검색은 AI OFF로 미확인.**
 
 시연 계정은 `viewer`. 암호는 Git 제외·사용자/SYSTEM 접근 제한된 로컬 `data/runtime/railway-20261123/demo-access.env`에서 전달한다. 본 문서에는 비밀번호나 키가 없다.
