@@ -1,0 +1,61 @@
+"""Offline deployment adapter checks, not backend acceptance re-evaluation."""
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(name, relative):
+    spec = importlib.util.spec_from_file_location(name, ROOT / relative)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_settings_project_only_allowlist_and_remove_secret_environment():
+    runtime = load('railway_runtime', 'infra/railway/runtime.py')
+    environment = {'ADMIN_TOKEN': 'test-only-token', 'APP_NAME': 'demo',
+                   'UNRELATED_TOKEN': 'not-projected', 'AI_DISABLED': '1'}
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / '.env'
+        runtime.settings_file(environment, path)
+        assert 'ADMIN_TOKEN="test-only-token"' in path.read_text()
+        assert 'UNRELATED_TOKEN' not in path.read_text()
+        assert 'ADMIN_TOKEN' not in environment
+        assert environment['SETTINGS_FILE'] == str(path)
+
+
+def test_runtime_port_and_no_automatic_simulation():
+    runtime = load('railway_runtime', 'infra/railway/runtime.py')
+    assert runtime.command('search-engine', {'PORT': '8123'})[-4:] == ['--host', '0.0.0.0', '--port', '8123']
+    assert runtime.command('simulator', {})[-1] == 'serve'
+
+
+def test_selection_excludes_code_secret_raw_and_runtime():
+    select = load('railway_data', 'tools/railway_prepare_data.py').selected_files
+    paths = ['data/index/current', 'data/index/v/manifest.json', 'data/processed/items.parquet',
+             'evaluation/reports/m6/metadata.json', 'data/raw/a.db', 'data/runtime/ledger.json',
+             '.env', 'api_gateway/app.py']
+    records = [{'path': path} for path in paths]
+    assert [r['path'] for r in select({'files': records})] == paths[:4]
+
+
+def test_proxy_contract_and_platform_resolver():
+    config = (ROOT / 'infra/railway/frontend.conf.template').read_text()
+    script = (ROOT / 'infra/railway/frontend-start.sh').read_text()
+    assert 'location ^~ /api/admin/ { return 404; }' in config
+    assert 'location = /api/admin { return 404; }' in config
+    assert 'proxy_pass http://$gateway_address;' in config
+    assert 'proxy_pass http://$gateway_address/' not in config
+    assert 'proxy_set_header X-Admin-Token "";' in config
+    assert 'client_max_body_size 8m' in config
+    assert '/etc/resolv.conf' in script
+    assert "envsubst '${GATEWAY_HOST} ${GATEWAY_PORT} ${PORT} ${RESOLVERS}'" in script
+
+
+def load_tests(loader, tests, pattern):
+    return unittest.TestSuite(unittest.FunctionTestCase(value)
+                              for name, value in globals().items()
+                              if name.startswith('test_') and callable(value))
