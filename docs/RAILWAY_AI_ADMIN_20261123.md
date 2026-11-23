@@ -1,5 +1,8 @@
 # Railway AI 전환과 관리자 HTTPS 검수 — 2026-11-23 KST
 
+> **후속 23:09 KST:** 추가 승인된 사진 임베딩 1회로 실제 벡터 검색·12개 상품·로컬 동일 순위·성공 캐시를 확인했다.
+> 최신 판정은 [사진 재검수](RAILWAY_PHOTO_RECHECK_20261123.md)를 따른다. 아래는 이전 403 실패 당시의 기록으로 보존한다.
+
 | 항목 | 최종 판정 |
 |---|---|
 | [고객 HTTPS](https://frontend-production-4a46f225.up.railway.app) | 기존 주소 정상. 인증된 고객 화면 200, `/api/admin/stats` 404 |
