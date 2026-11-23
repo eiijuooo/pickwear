@@ -37,7 +37,7 @@
 
 `tools/railway_control.py`는 이 프로젝트 ID만 허용한다. 실제 계정 한도를 확인하고 빈 서비스를 만든 뒤
 변수와 새 볼륨을 구성한다. 원본 비밀 파일을 읽거나 기존 프로젝트를 변경하지 않는다.
-초기 데이터 수신 모드는 `BOOTSTRAP_ONLY=1` / `/bootstrap-ready`이며 **앱 준비 완료가 아니다**.
+초기 데이터 수신 모드는 `BOOTSTRAP_ONLY=1` / `/readyz`이며 **앱 준비 완료가 아니다**.
 복원이 끝난 검색·추천·gateway만 해당 값을 0으로 바꾸고 원래 `/health`로 기동한다.
 
 고객 nginx는 `/etc/resolv.conf`의 플랫폼 DNS와 5초 갱신을 사용한다.

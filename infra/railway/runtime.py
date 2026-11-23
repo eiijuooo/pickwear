@@ -56,7 +56,7 @@ def bootstrap(port):
     from http.server import BaseHTTPRequestHandler, HTTPServer
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            self.send_response(200 if self.path == '/bootstrap-ready' else 503)
+            self.send_response(200 if self.path == '/readyz' else 503)
             self.send_header('Content-Type', 'application/json')
             self.end_headers()
             self.wfile.write(b'{"status":"data_staging_only","application_ready":false}')

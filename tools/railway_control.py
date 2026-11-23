@@ -6,6 +6,7 @@ from pathlib import Path
 import secrets
 import subprocess
 import time
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / 'tmp/railway-cli/node_modules/@railway/cli/bin/railway.exe'
@@ -39,9 +40,15 @@ def cli(arguments, input_text=None):
 
 def api(query, variables=None):
     payload = json.dumps(variables or {})
-    result = json.loads(cli(['api', query, '--variables', '@-', '--compact'], payload))
+    result = json.loads(cli(['api', query, '--variables', '@-', '--compact', '--allow-errors'], payload))
     if result.get('errors'):
-        raise RuntimeError('Railway API error: ' + json.dumps(result['errors']))
+        detail = json.dumps(result['errors'])
+        protected = STATE / '.env'
+        if protected.exists():
+            for line in protected.read_text().splitlines():
+                if '=' in line and len(line.split('=', 1)[1]) > 5:
+                    detail = detail.replace(line.split('=', 1)[1], '[REDACTED]')
+        raise RuntimeError('Railway API error: ' + detail)
     return result['data']
 
 
@@ -62,13 +69,16 @@ def credentials():
         fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, 'w', encoding='utf-8') as output:
             output.write(''.join(f'{key}={value}\n' for key, value in values.items()))
-        if os.name == 'nt':
-            account = subprocess.check_output(['whoami'], text=True).strip()
-            result = subprocess.run(['icacls', str(destination), '/inheritance:r',
-                                     '/grant:r', account + ':F', '*S-1-5-18:F'],
-                                    capture_output=True)
-            if result.returncode:
-                raise RuntimeError('private credential file ACL failed')
+    if os.name == 'nt':
+        identity = subprocess.check_output(['whoami', '/user', '/fo', 'csv'])
+        sid = re.search(rb'S-1-5-(?:\d+-)*\d+', identity)
+        if not sid:
+            raise RuntimeError('Windows owner SID unavailable')
+        result = subprocess.run(['icacls', str(destination), '/inheritance:r',
+                                 '/grant:r', '*' + sid.group().decode('ascii') + ':F',
+                                 '*S-1-5-18:F'], capture_output=True)
+        if result.returncode:
+            raise RuntimeError('private credential file ACL failed')
     return dict(line.split('=', 1) for line in destination.read_text().splitlines() if '=' in line)
 
 
@@ -136,17 +146,25 @@ def provision():
             known[role] = created['serviceCreate']['id']
         service = known[role]
         dockerfile = 'backend' if role not in ('redis', 'minio', 'frontend', 'dashboard') else role
-        options = {'region': REGION, 'dockerfilePath': f'infra/railway/{dockerfile}.Dockerfile',
-                   'rootDirectory': '/', 'numReplicas': 1, 'restartPolicyType': 'ON_FAILURE',
+        options = {'multiRegionConfig': {REGION: {'numReplicas': 1}},
+                   'dockerfilePath': f'infra/railway/{dockerfile}.Dockerfile',
+                   'rootDirectory': '/', 'restartPolicyType': 'ON_FAILURE',
                    'restartPolicyMaxRetries': 3, 'sleepApplication': False,
                    'healthcheckTimeout': 300}
+        options['watchPatterns'] = (['/frontend/**', '/infra/railway/frontend*', '/.dockerignore']
+                                   if role == 'frontend' else
+                                   ['/common/**', '/api_gateway/**', '/search_engine/**',
+                                    '/rec_models/**', '/dashboard/**', '/ct_pipeline/**',
+                                    '/simulator/**', '/persona/**', '/requirements-*.txt',
+                                    '/infra/railway/**', '/tools/import_bundle.py',
+                                    '/tools/bundle_common.py', '/.dockerignore'])
         if role in HEALTH:
             options['healthcheckPath'] = HEALTH[role]
         # Three data readers start privately in a clearly identified staging mode.
         values = variables(role, private)
         if role in ('api-gateway', 'search-engine', 'rec-models'):
             values['BOOTSTRAP_ONLY'] = '1'
-            options['healthcheckPath'] = '/bootstrap-ready'
+            options['healthcheckPath'] = '/readyz'
         api('mutation($serviceId:String!,$environmentId:String!,$input:ServiceInstanceUpdateInput!) { serviceInstanceUpdate(serviceId:$serviceId,environmentId:$environmentId,input:$input) }',
             {'serviceId': service, 'environmentId': ENVIRONMENT, 'input': options})
         api('mutation($input:VariableCollectionUpsertInput!) { variableCollectionUpsert(input:$input) }',
