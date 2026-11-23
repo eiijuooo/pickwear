@@ -64,7 +64,7 @@ def credentials():
     destination = STATE / '.env'
     if not destination.exists():
         values = {name: secrets.token_urlsafe(32) for name in
-                  ('SITE_PASSWORD', 'REDIS_PASSWORD', 'ADMIN_TOKEN',
+                  ('SITE_PASSWORD', 'DASHBOARD_SITE_PASSWORD', 'REDIS_PASSWORD', 'ADMIN_TOKEN',
                    'OBJECT_STORE_ACCESS_KEY', 'OBJECT_STORE_SECRET_KEY')}
         fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, 'w', encoding='utf-8') as output:
@@ -107,6 +107,8 @@ def variables(role, private):
                       OBJECT_STORE_ENDPOINT='http://minio.railway.internal:9000')
     if role in ('api-gateway', 'dashboard', 'ct-pipeline'):
         values['ADMIN_TOKEN'] = private['ADMIN_TOKEN']
+    if role == 'dashboard':
+        values['DASHBOARD_SITE_PASSWORD'] = private['DASHBOARD_SITE_PASSWORD']
     if role == 'api-gateway':
         values.update(SEARCH_ENGINE_URL='http://search-engine.railway.internal:8002',
                       REC_MODELS_URL='http://rec-models.railway.internal:8003')

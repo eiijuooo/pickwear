@@ -64,6 +64,22 @@ def test_provision_refuses_to_reset_existing_deployment():
         mutate.assert_not_called()
 
 
+def test_dashboard_starts_only_with_a_private_login():
+    dashboard = load('railway_dashboard_start', 'infra/railway/dashboard_start.py')
+    for credentials in ({}, {'DASHBOARD_SITE_PASSWORD': 'unsafe\nmultiline-password-value'}):
+        with patch.object(dashboard.subprocess, 'run') as command:
+            with unittest.TestCase().assertRaisesRegex(ValueError, 'DASHBOARD_SITE_PASSWORD'):
+                dashboard.password_hash(credentials)
+            command.assert_not_called()
+
+
+def test_dashboard_uses_a_separate_proxy_port():
+    dashboard = load('railway_dashboard_start', 'infra/railway/dashboard_start.py')
+    with unittest.TestCase().assertRaisesRegex(ValueError, 'proxy port'):
+        dashboard.proxy_port({'PORT': str(dashboard.STREAMLIT_PORT)})
+    assert dashboard.proxy_port({}) == 8501
+
+
 def load_tests(loader, tests, pattern):
     return unittest.TestSuite(unittest.FunctionTestCase(value)
                               for name, value in globals().items()

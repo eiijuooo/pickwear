@@ -1,0 +1,48 @@
+user www-data;
+worker_processes 1;
+pid /tmp/railway-dashboard-nginx.pid;
+error_log /dev/stderr warn;
+
+events {
+    worker_connections 256;
+}
+
+http {
+    access_log off;
+    server_tokens off;
+
+    map $http_upgrade $dashboard_connection {
+        default upgrade;
+        '' close;
+    }
+
+    server {
+        listen __PORT__;
+        server_name _;
+        auth_basic "Private management dashboard";
+        auth_basic_user_file __AUTH_FILE__;
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control "no-store" always;
+
+        # Railway's health check only reads Streamlit's readiness string.
+        location = /_stcore/health {
+            auth_basic off;
+            proxy_pass http://127.0.0.1:__STREAMLIT_PORT__/_stcore/health;
+            proxy_set_header Authorization "";
+            proxy_set_header X-Admin-Token "";
+        }
+
+        location / {
+            proxy_pass http://127.0.0.1:__STREAMLIT_PORT__;
+            proxy_http_version 1.1;
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection $dashboard_connection;
+            proxy_set_header Authorization "";
+            proxy_set_header X-Admin-Token "";
+            proxy_read_timeout 120s;
+            proxy_buffering off;
+        }
+    }
+}
