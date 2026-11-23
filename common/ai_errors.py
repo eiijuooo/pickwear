@@ -19,12 +19,13 @@ def provider_error(error,secrets=()):
         except Exception:data=None
     root=data.get('error',data) if isinstance(data,dict) else data
     if isinstance(root,str):root={'message':root}
-    messages=[];fields=[]
+    messages=[];fields=[];reasons=[]
     def walk(node):
         if isinstance(node,dict):
             for key,value in node.items():
                 if key in ('message','msg','description') and isinstance(value,str):messages.append(clean(value))
                 elif key in ('field','path','loc'):fields.append(clean(value))
+                elif key == 'reason' and isinstance(value,str):reasons.append(clean(value))
                 elif key in ('details','fieldViolations','violations','detail','errors'):walk(value)
         elif isinstance(node,list):
             for value in node:walk(value)
@@ -32,4 +33,5 @@ def provider_error(error,secrets=()):
     message=clean(getattr(error,'message',None)) or '; '.join(dict.fromkeys(messages))
     return {'code':getattr(error,'code',None),'status':clean(getattr(error,'status',None)) or (clean(root.get('status')) if isinstance(root,dict) else ''),
         'message':message or 'provider error message unavailable','fields':list(dict.fromkeys(fields)),
+        'reasons':list(dict.fromkeys(reasons)),
         'response_shape':list(data) if isinstance(data,dict) else type(data).__name__}

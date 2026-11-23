@@ -1,4 +1,4 @@
-"""Content-free AI attempt journal, separate from accounting counters."""
+"""AI attempt journal with redacted failure diagnostics, never request content."""
 import json
 import logging
 from datetime import datetime,timezone
@@ -6,7 +6,8 @@ from datetime import datetime,timezone
 FIELDS=('point','kind','status','provider_calls','requested_model','response_model',
         'started_at','finished_at',
         'reason','failure_category','timeout_seconds','remaining_before_provider_seconds',
-        'wait_ms','provider_ms','provider_timing','validation_ms','usage','elapsed_ms')
+        'wait_ms','provider_ms','provider_timing','validation_ms','usage','elapsed_ms',
+        'error_phase','provider_error')
 
 def emit(policy,config,record,event='completed'):
     row={k:record[k] for k in FIELDS if k in record}
