@@ -1,0 +1,354 @@
+{
+  "observed_at_kst": "2026-11-24T00:28:30.210729+09:00",
+  "starting_head": "994d33e80362ff79a60fdce53a31e05077a2ac5f",
+  "project": "pickwear-v1-demo-20261123",
+  "environment": "production",
+  "catalog": "v20261119-2200",
+  "policy": "v1-no-newness-20261119",
+  "read_only_http": {
+    "scope": "Actual HTTPS GET/auth/health only; no browser JS or application actions",
+    "rows": [
+      {
+        "name": "customer_guest",
+        "url": "https://frontend-production-4a46f225.up.railway.app/",
+        "expected": 401,
+        "method": "GET",
+        "status": 401,
+        "bytes": 179,
+        "body_sha256": "a1a46aa8f41d8ca12bfa68a91922bb5d9b4782e3b4bf678f266786ad716e79e7",
+        "pass_status": true
+      },
+      {
+        "name": "customer_authenticated",
+        "url": "https://frontend-production-4a46f225.up.railway.app/",
+        "expected": 200,
+        "method": "GET",
+        "status": 200,
+        "bytes": 362,
+        "body_sha256": "3214e753dfcd726f3570bc93a3a7c9d04cfcead89d12380ed339f861368ba567",
+        "pass_status": true
+      },
+      {
+        "name": "customer_health",
+        "url": "https://frontend-production-4a46f225.up.railway.app/health",
+        "expected": 200,
+        "method": "GET",
+        "status": 200,
+        "bytes": 1140,
+        "body_sha256": "bcb89491506183f6948a64aed7570acb03ffd69b8858845017abbe6c66b1ffad",
+        "pass_status": true,
+        "health": {
+          "status": "ok",
+          "catalog_version": "v20261119-2200",
+          "ai_configuration": {
+            "ai_disabled": false,
+            "generation_model": "gemini-3.1-flash-lite",
+            "thinking_level": "MINIMAL",
+            "embedding_model": "gemini-embedding-2",
+            "key_status": "present",
+            "usage_policy": {
+              "run_id": "railway-demo-20261123",
+              "generation_limit": "4",
+              "embedding_limit": "3",
+              "daily_limit": "300",
+              "daily_basis": "UTC"
+            }
+          }
+        },
+        "catalog_matches": true
+      },
+      {
+        "name": "customer_admin_block",
+        "url": "https://frontend-production-4a46f225.up.railway.app/api/admin/stats",
+        "expected": 404,
+        "method": "GET",
+        "status": 404,
+        "bytes": 153,
+        "body_sha256": "6e95d3011ecc51a72fec8b2a8e5b06b4e134c2b2cfe513bfce42d9029c6c8dd1",
+        "pass_status": true
+      },
+      {
+        "name": "admin_guest",
+        "url": "https://dashboard-production-c9bab703.up.railway.app/",
+        "expected": 401,
+        "method": "GET",
+        "status": 401,
+        "bytes": 172,
+        "body_sha256": "9371176869a945e2958e43b349397210a1b72b83f11c67e02e0be1f950254ef2",
+        "pass_status": true
+      },
+      {
+        "name": "admin_authenticated",
+        "url": "https://dashboard-production-c9bab703.up.railway.app/",
+        "expected": 200,
+        "method": "GET",
+        "status": 200,
+        "bytes": 1522,
+        "body_sha256": "b8db86052dc8c143d29d6ee6becf051021220cbd680bf3a972c5ab133d3d1f8a",
+        "pass_status": true
+      },
+      {
+        "name": "admin_reject_customer_identity",
+        "url": "https://dashboard-production-c9bab703.up.railway.app/",
+        "expected": 401,
+        "method": "GET",
+        "status": 401,
+        "bytes": 172,
+        "body_sha256": "9371176869a945e2958e43b349397210a1b72b83f11c67e02e0be1f950254ef2",
+        "pass_status": true
+      },
+      {
+        "name": "admin_minimal_health",
+        "url": "https://dashboard-production-c9bab703.up.railway.app/_stcore/health",
+        "expected": 200,
+        "method": "GET",
+        "status": 200,
+        "bytes": 2,
+        "body_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+        "pass_status": true
+      }
+    ],
+    "pass": true
+  },
+  "materials": {
+    "manifest_sha256": "f7232cb7782416fbfefab9fcf9953af57c643d7d7cc251f9b8c8ce8924146d1e",
+    "files": [
+      {
+        "file": "테스트 바지.png",
+        "exists": true,
+        "expected_sha256": "3fe20c17667c282b0d3f31ee67a9b1db03e8468a33725584dff2d8525a01a24c",
+        "actual_sha256": "3fe20c17667c282b0d3f31ee67a9b1db03e8468a33725584dff2d8525a01a24c",
+        "match": true
+      },
+      {
+        "file": "01-photo-results.png",
+        "exists": true,
+        "expected_sha256": "26fcb343da19f2b4891f6896131599d7b7fd9a895f0002c92730a449cf1a12db",
+        "actual_sha256": "26fcb343da19f2b4891f6896131599d7b7fd9a895f0002c92730a449cf1a12db",
+        "match": true
+      },
+      {
+        "file": "02-persona-value.png",
+        "exists": true,
+        "expected_sha256": "03bf313e266e279bcbde55851023ab535612095db7773fc613df6a4e2687f515",
+        "actual_sha256": "03bf313e266e279bcbde55851023ab535612095db7773fc613df6a4e2687f515",
+        "match": true
+      },
+      {
+        "file": "03-persona-quality.png",
+        "exists": true,
+        "expected_sha256": "d03c3c4f01744f9fcd7f8ee7381850639204d66b03acaadf012088dc2294cbdf",
+        "actual_sha256": "d03c3c4f01744f9fcd7f8ee7381850639204d66b03acaadf012088dc2294cbdf",
+        "match": true
+      },
+      {
+        "file": "04-fixed-outfit.png",
+        "exists": true,
+        "expected_sha256": "464e730b0ebe9cf849d83ed8bbdcd84405fe462b5ff5fc51f1c8b9b00ed60dee",
+        "actual_sha256": "464e730b0ebe9cf849d83ed8bbdcd84405fe462b5ff5fc51f1c8b9b00ed60dee",
+        "match": true
+      },
+      {
+        "file": "05-slot-replaced.png",
+        "exists": true,
+        "expected_sha256": "50067a4d4961109b5cc5d2024d058a3c712b3ab986e7b349208dac32184c4262",
+        "actual_sha256": "50067a4d4961109b5cc5d2024d058a3c712b3ab986e7b349208dac32184c4262",
+        "match": true
+      },
+      {
+        "file": "06-text-results.png",
+        "exists": true,
+        "expected_sha256": "7608d715bc8530181d688bd8655344409ab3c855a1cb477c900c01d79b4765ea",
+        "actual_sha256": "7608d715bc8530181d688bd8655344409ab3c855a1cb477c900c01d79b4765ea",
+        "match": true
+      },
+      {
+        "file": "07-photo-text-results.png",
+        "exists": true,
+        "expected_sha256": "c8f3acda5b4912bd9c2267f13ade4527685e7e7a2365a7ca71a88d0e815f6a8d",
+        "actual_sha256": "c8f3acda5b4912bd9c2267f13ade4527685e7e7a2365a7ca71a88d0e815f6a8d",
+        "match": true
+      },
+      {
+        "file": "08-ai-analysis.png",
+        "exists": true,
+        "expected_sha256": "e90c542b482ec1ca8a57b7aaee6fa2ba49b920cb049521fb92fb91d1d326bccd",
+        "actual_sha256": "e90c542b482ec1ca8a57b7aaee6fa2ba49b920cb049521fb92fb91d1d326bccd",
+        "match": true
+      },
+      {
+        "file": "09-restored-preferences.png",
+        "exists": true,
+        "expected_sha256": "28dd2e17177ce6d14d2c035da86abc510206549b0a50710f7cd00c2f822977c0",
+        "actual_sha256": "28dd2e17177ce6d14d2c035da86abc510206549b0a50710f7cd00c2f822977c0",
+        "match": true
+      },
+      {
+        "file": "10-ai-explanation.png",
+        "exists": true,
+        "expected_sha256": "48053dfc1073f1d2842737665c1793941b664a8cd918a7365e9287cbd3097ae4",
+        "actual_sha256": "48053dfc1073f1d2842737665c1793941b664a8cd918a7365e9287cbd3097ae4",
+        "match": true
+      },
+      {
+        "file": "11-admin-preview.png",
+        "exists": true,
+        "expected_sha256": "7217f91e4812b172de4901f81202d79005a4cbe7135837b571a5ce2f7ac073b4",
+        "actual_sha256": "7217f91e4812b172de4901f81202d79005a4cbe7135837b571a5ce2f7ac073b4",
+        "match": true
+      },
+      {
+        "file": "12-admin-outfit-swap.png",
+        "exists": true,
+        "expected_sha256": "47273c496cedbff54201acb9daeb78fdaf2de3c3a9870a2e97f548d83fdecf68",
+        "actual_sha256": "47273c496cedbff54201acb9daeb78fdaf2de3c3a9870a2e97f548d83fdecf68",
+        "match": true
+      },
+      {
+        "file": "13-admin-metrics.png",
+        "exists": true,
+        "expected_sha256": "19322ad7cb8ac989fb0d93d664cad291337b889bb2faca198ae0b637727875b1",
+        "actual_sha256": "19322ad7cb8ac989fb0d93d664cad291337b889bb2faca198ae0b637727875b1",
+        "match": true
+      }
+    ],
+    "expected_count": 14,
+    "actual_png_count": 14,
+    "missing_png": [],
+    "unexpected_png": [],
+    "baseline_completion_artifact_matches": {
+      "docs/RAILWAY_FINAL_DEMO_20261123.md": true,
+      "docs/RAILWAY_FINAL_DEMO_20261123.json": true,
+      "docs/RAILWAY_DEMO_20261204.md": true,
+      "output/railway-demo-20261204/manifest.json": true
+    },
+    "pass": true
+  },
+  "provider_counter_delta": {
+    "A3": 0,
+    "A4": 0,
+    "A5": 0
+  },
+  "ledger": {
+    "run_id": "railway-demo-20261123",
+    "generation_limit": "4",
+    "embedding_limit": "3",
+    "daily_limit": "300",
+    "daily_basis": "UTC",
+    "observed_keys": {
+      "ai:run:railway-demo-20261123:generation": 4,
+      "ai:run:railway-demo-20261123:embedding": 3,
+      "ai:daily:20261123": 7,
+      "ai:run:connection-20261117:generation": null,
+      "ai:run:connection-20261117:embedding": null
+    },
+    "note": "missing ledger is unknown here, not reset; session and daily limits both apply; count limits are not money caps",
+    "generation_remaining_by_reservation_policy": 0,
+    "embedding_remaining_by_reservation_policy": 0,
+    "daily_remaining_by_reservation_policy": 293,
+    "absence_policy": "reservation Lua treats a never-created counter as zero; observed_keys still preserves null"
+  },
+  "photo_cache": {
+    "observed_epoch": 1795447719.7224298,
+    "key": "cache:query_embedding:4928ef54c01bb97153f4cce8763fcb69a3a7f325984dcf6c2f670784a185b260",
+    "present": true,
+    "dimension": 768,
+    "ttl_seconds": 600057,
+    "configuration": {
+      "ai_disabled": false,
+      "generation_model": "gemini-3.1-flash-lite",
+      "thinking_level": "MINIMAL",
+      "embedding_model": "gemini-embedding-2",
+      "key_status": "present",
+      "usage_policy": {
+        "run_id": "railway-demo-20261123",
+        "generation_limit": "4",
+        "embedding_limit": "3",
+        "daily_limit": "300",
+        "daily_basis": "UTC"
+      }
+    },
+    "provider_invoked": false
+  },
+  "project_usage_usd": 0.1801526978077778,
+  "services": [
+    {
+      "role": "minio",
+      "deployment_id": "91b3e913-7842-4274-a6b7-0e92c92d529c",
+      "image_digest": "sha256:fc14119f9f04c6825e9a944c04dbb537ed9ccabec1ee247741b9395b631f8742",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "ba57203d366e787da77a98a953914a3e0557cb67",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    },
+    {
+      "role": "simulator",
+      "deployment_id": "d278e715-5b5b-41c7-ac6b-5b8651385ea3",
+      "image_digest": "sha256:90efd6743a03ff4ee4f70f41049ebaa250783bac220e54cfd351af197a7fdfca",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    },
+    {
+      "role": "rec-models",
+      "deployment_id": "936b760a-a69f-4f5e-b367-b44830d46f81",
+      "image_digest": "sha256:1220191bc615110e2c6e6d34e7c67e9fe80307f540fbd80cf9c1aa991c7a671e",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    },
+    {
+      "role": "ct-pipeline",
+      "deployment_id": "bbb5a5e9-44fd-4b78-b3c4-18d4ce8d3ab7",
+      "image_digest": "sha256:63bc61b6f504576bd132e562bf491db88cfe98ff5f78ca413295e6665587d7f4",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    },
+    {
+      "role": "dashboard",
+      "deployment_id": "9b89f7eb-0ebf-46d8-b50e-8164326d9df0",
+      "image_digest": "sha256:f291b0cd1a098abcd074ee0d7ca2ec8483a150742c0252eee11dc28cef1ac181",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "c27a0b9b7aca261064299557ddcbbaed05fbf534",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    },
+    {
+      "role": "api-gateway",
+      "deployment_id": "54f83564-762b-4358-aaa1-eb74662ca8e0",
+      "image_digest": "sha256:004fb13807f94f23d0eb792ced812912d8c9b1f86f8971b922b4fe52477cdf8c",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    },
+    {
+      "role": "frontend",
+      "deployment_id": "b7531075-e05e-4292-a1af-dc5c1c416324",
+      "image_digest": "sha256:d119905fe32c20f8e35fb422001de232ec68e01202a42fb57e1adb91c7638141",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "7f0126191a6006379bfe7bcfc31bc563cd94a762",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    },
+    {
+      "role": "redis",
+      "deployment_id": "e8eaf66d-e26b-42d9-b09e-fd3338b7ed96",
+      "image_digest": "sha256:d7152888c1b25c4c3d6285abd671fc3d41a98e50cc98afa42d148418106fba72",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    },
+    {
+      "role": "search-engine",
+      "deployment_id": "2dfeda36-529a-48fc-a14b-a531960280fe",
+      "image_digest": "sha256:f11991c9553929c5c6a066f5336fc9318f645b30bd284124469e7684f3800b5d",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "41e3601b4f3ddc6326d35350304215a6d121cafd",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    }
+  ],
+  "same_deployments_and_images": true,
+  "same_volume_ids_and_mounts": true,
+  "raw_evidence": "tmp\\railway-20261123\\readiness-20261124-002830\\readiness.json",
+  "dec3_rehearsal": "not executed; additional authorization and same-day check required",
+  "dec4_demo": "not executed; no automation scheduled",
+  "settings_deploy_restart_or_restore_changes": false
+}
