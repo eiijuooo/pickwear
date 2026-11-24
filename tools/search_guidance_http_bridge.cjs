@@ -1,6 +1,6 @@
 // Transparent local HTTP proxies. No API responses are replayed or manufactured.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
-const ROOT=path.resolve(__dirname,'..'), BASE=path.join(ROOT,'tmp/search-guidance-integration-20261124');
+const ROOT=path.resolve(__dirname,'..'), BASE=process.env.PICKWEAR_GUIDANCE_TEST_DIR||path.join(ROOT,'tmp/search-guidance-integration-20261124');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 async function start(evidence) {
   let searchPort=19402,dropOnce=false;

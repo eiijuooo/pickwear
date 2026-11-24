@@ -15,7 +15,7 @@ import time
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'tmp/search-guidance-integration-20261124'
+OUT = Path(os.environ.get('PICKWEAR_GUIDANCE_TEST_DIR', ROOT/'tmp/search-guidance-integration-20261124'))
 PORTS = {16389, 19400, 19401, 19402, 19403, 19404, 19405, 19406, 19407}
 PREFIX = 'guidance-integration:'
 CONFIG = {'AI_DISABLED':'0', 'LLM_PROVIDER':'gemini', 'LLM_API_KEY':'isolated-cache-only-never-a-real-key',

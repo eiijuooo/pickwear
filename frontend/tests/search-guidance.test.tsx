@@ -10,6 +10,24 @@ const result: SearchResponse = {request_id:'r',catalog_version:'v',search_mode:'
   ai:{records:[{point:'A4',failure_category:'timeout',status:'fail'}]},
   trace:[{stage:'Q3',status:'fallback'},{stage:'Q6',conditions:{filters:{},ranking:{category_l1:'pants',colors:['khaki']},ignored:{}}}]};
 afterEach(cleanup);
+it.each([false,true])('healthy default profile is not a read failure, prior save=%s',(saved)=>{
+  const state=initialState('new-or-expired');state.saved=saved;state.saveStatus='취향 미설정';
+  state.results={...result,persona_source:'default',degraded:['redis'],
+    trace:[{stage:'features',source:'store',status:'executed'},{stage:'cache',source:'cache',status:'fallback'}]};
+  state.resultRatios={a:100};state.confirmedRatios={a:100};state.ratios={a:100};
+  state.resultPreferenceRevision=0;state.personas=[{key:'a',name:'유형',description:'',profile:{}}];
+  const ui=render(<ResultPreferences state={state} open={()=>{}}/>);
+  expect(ui.getByText(/기본값\(미저장\)/)).toBeTruthy();
+  expect(ui.queryByText(/조회 실패/)).toBeNull();
+});
+it('new user gets a read warning only when the feature-read trace confirms failure',()=>{
+  const state=initialState('new');state.results={...result,persona_source:'default',degraded:['redis'],
+    trace:[{stage:'features',source:'fallback',status:'fallback'}]};state.resultRatios={a:100};
+  state.personas=[{key:'a',name:'유형',description:'',profile:{}}];
+  const ui=render(<ResultPreferences state={state} open={()=>{}}/>);
+  expect(ui.getByRole('status').textContent).toContain('취향 조회 실패');
+  expect(ui.getByText(/기본값\(임시 적용\)/)).toBeTruthy();
+});
 it('formats API discount fractions as percentages without inventing a score',()=>{
   expect(discountPercent(.30000000000000004)).toBe('30%');
   expect(discountPercent(.45110220440881765)).toBe('45.1%');
