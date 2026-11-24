@@ -156,6 +156,17 @@ class PriceRefreshTests(unittest.TestCase):
         self.assertEqual(job(self.data,self.root/'missing')['status'],'no_verified_input')
         self.assertEqual((self.data/'index/current').read_text().strip(),BASE)
 
+    def test_job_stale_base_reports_skip_without_new_candidate(self):
+        inbox=self.job_input()
+        self.payload['base_version']='v20261118-0000'
+        write_json(inbox/'input.json',self.payload)
+        before=sorted(p.name for p in (self.data/'index').iterdir())
+        result=job(self.data,inbox)
+        self.assertEqual(result['results'][0]['status'],'stale_base_version')
+        self.assertEqual(result['results'][0]['expected_base'],BASE)
+        self.assertEqual(before,sorted(p.name for p in (self.data/'index').iterdir()))
+        self.assertFalse(result['activated'])
+
     def test_job_refuses_synthetic_observations(self):
         self.prepare();inbox=self.root/'inbox';inbox.mkdir()
         shutil.copy2(self.input,inbox/'input.json');shutil.copy2(self.root/'evidence.txt',inbox/'evidence.txt')

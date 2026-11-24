@@ -8,7 +8,7 @@ import pyarrow.parquet as pq
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from data_pipeline.price_contract import make_plan,digest
+from data_pipeline.price_contract import INPUT_SCHEMA,make_plan,digest
 from data_pipeline.price_catalog import folder,build,verify_candidate
 from data_pipeline.state import writer_lock
 from tools.price_refresh import exclusive_json
@@ -25,6 +25,14 @@ def run(data,inbox):
         for source in inputs:
             identity=digest(source);receipt=data/'price_updates'/('job-'+identity+'.json')
             if receipt.exists():results.append({'input_sha':identity,'status':'already_processed'});continue
+            observation=json.loads(source.read_text(encoding='utf-8'))
+            if observation.get('schema')!=INPUT_SCHEMA or type(observation.get('test_only')) is not bool:
+                raise ValueError('invalid_scheduled_observation_contract')
+            if observation['test_only']:raise ValueError('scheduled_job_refuses_test_input')
+            if observation.get('base_version')!=current:
+                results.append({'input_sha':identity,'status':'stale_base_version',
+                    'input_base':observation.get('base_version'),'expected_base':current,'activated':False})
+                continue
             plan=make_plan(base,source,pq.read_table(base/'items.parquet').to_pylist())
             if plan['test_only']:raise ValueError('scheduled_job_refuses_test_input')
             target=data/'price_updates'/identity;target.mkdir(parents=True,exist_ok=True)
