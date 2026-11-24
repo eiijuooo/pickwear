@@ -48,6 +48,8 @@
 !tools/
 !tools/import_bundle.py
 !tools/bundle_common.py
+!tools/price_refresh.py
+!tools/price_refresh_job.py
 !frontend/
 !frontend/package.json
 !frontend/package-lock.json
