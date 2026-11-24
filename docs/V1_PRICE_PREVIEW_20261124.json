@@ -1,0 +1,248 @@
+{
+  "at": "2026-11-24T23:18:56.911250+09:00",
+  "branch": "codex/v1-price-preview-20261124",
+  "start_head": "5d547048d646c12c646e7e9113b524f7fd835986",
+  "implementation_sha": "ceede6d961ab70134c665a5ce5f1e6d6cd475944",
+  "functional_candidate_sha": "11e1d7b5d3fc5ac45f8b130e2fb44ba5d429f85a",
+  "production_reference_sha": "5498e378e5a3c517523258e5855fab54bc1c4064",
+  "production_deployed": false,
+  "catalog": "v20261119-2200",
+  "policy": "v1-no-newness-20261119",
+  "functional_evidence_reused": {
+    "path": "docs/V1_CANDIDATE_VALIDATION_20261124.json",
+    "sha256": "3a935d9c7074a4885698a22be0218eb1519ec1649e6e4c0de92f377f625e971e"
+  },
+  "price": {
+    "scope": "isolated synthetic price candidate, not latest retailer prices",
+    "candidate": "v20261124-2301",
+    "target_template_items": 22,
+    "verified_live_price_updates": 0,
+    "test_changed_items": 4,
+    "test_failed_retained_items": 1,
+    "successful_http_recorded_phases": {
+      "before": 6,
+      "after": 6,
+      "restored": 6
+    },
+    "comparison_checks": {
+      "before_personalization_reads_matching_catalog": true,
+      "before_recommendation_prices_and_fit": true,
+      "before_zero_provider_attempts": true,
+      "after_personalization_reads_matching_catalog": true,
+      "after_recommendation_prices_and_fit": true,
+      "after_zero_provider_attempts": true,
+      "restored_personalization_reads_matching_catalog": true,
+      "restored_recommendation_prices_and_fit": true,
+      "restored_zero_provider_attempts": true,
+      "price_fields_restored": true,
+      "failed_price_and_date_preserved": true,
+      "price_filter_changes_and_restores": true,
+      "processed_bytes_restored": true
+    },
+    "browser_checks": {
+      "after": [
+        {
+          "name": "actual card price and checked date",
+          "pass": true,
+          "item_id": "2383020",
+          "price": 39500,
+          "date": "2026-11-24"
+        },
+        {
+          "name": "anchor price, outfit sum and real slot replacement",
+          "pass": true,
+          "anchor": "2383020",
+          "before": 159800,
+          "after": 170800,
+          "delta": 11000
+        },
+        {
+          "name": "observed provider attempts zero",
+          "pass": true
+        }
+      ],
+      "restored": [
+        {
+          "name": "actual card price and checked date",
+          "pass": true,
+          "item_id": "2383020",
+          "price": 55300,
+          "date": "2026-10-26T19:41:46.850812+00:00"
+        },
+        {
+          "name": "anchor price, outfit sum and real slot replacement",
+          "pass": true,
+          "anchor": "2383020",
+          "before": 157190,
+          "after": 161690,
+          "delta": 4500
+        },
+        {
+          "name": "observed provider attempts zero",
+          "pass": true
+        }
+      ]
+    },
+    "job": {
+      "tag": "pickwear-price-job:20261124-r3",
+      "image_id": "sha256:226bd08c058519c51d5832fed748b02883dea86f25beb6086049b003b0a222a2",
+      "unique_tests": 19,
+      "windows_passed": 19,
+      "linux_passed": 19,
+      "linux_exit": 0,
+      "oom_killed": false,
+      "source_sha256": {
+        "data_pipeline/price_contract.py": "52dea2de571e21f629b2b6152a7d6f76e66a13587a777ffe54e948cc82f70dd8",
+        "data_pipeline/price_catalog.py": "e0dc55e04208c5d90d632d96b1db63a224892226ee419e721e49d241f0cb2a26",
+        "tools/price_refresh.py": "6a545993df647a2bdc16d9d70d87edcf765cea8754ef282337f6a126226ecfaa",
+        "tools/price_refresh_job.py": "7c1b51b8da4b3c3a854de3a2a1369a6b93c0b2825cc66d7982a57507e9c940d1"
+      },
+      "source_matches": true,
+      "prior_empty_job_evidence": "job-image-verification.json",
+      "reviewed_integration_plan_unchanged_after_contract_fixes": true
+    },
+    "railway_schedule_applied": false,
+    "prepared_cron_utc": "0 12 * * *",
+    "schedule_scope": "prepare reviewed-input candidate only; no automatic activation"
+  },
+  "design": {
+    "kind": "response replay, no API or provider requests",
+    "data_sha256": "a2af7ed9e700ac6078f7650d544b3aa14b14976c9ceefc258ea0df2ddf03f9eb",
+    "images": 63,
+    "screenshots": 12,
+    "checks": 21,
+    "first_card_measurements": [
+      {
+        "variant": "a",
+        "width": 1600,
+        "y": 456.4375,
+        "overflow": 0,
+        "font_loaded": true
+      },
+      {
+        "variant": "b",
+        "width": 1600,
+        "y": 478.4375,
+        "overflow": 0,
+        "font_loaded": true
+      },
+      {
+        "variant": "c",
+        "width": 1600,
+        "y": 619.421875,
+        "overflow": 0,
+        "font_loaded": true
+      },
+      {
+        "variant": "a",
+        "width": 390,
+        "y": 547.140625,
+        "overflow": 0,
+        "font_loaded": true
+      },
+      {
+        "variant": "b",
+        "width": 390,
+        "y": 613.921875,
+        "overflow": 0,
+        "font_loaded": true
+      },
+      {
+        "variant": "c",
+        "width": 390,
+        "y": 713.421875,
+        "overflow": 0,
+        "font_loaded": true
+      }
+    ],
+    "urls": {
+      "a": "http://127.0.0.1:19680/?variant=a",
+      "b": "http://127.0.0.1:19680/?variant=b",
+      "c": "http://127.0.0.1:19680/?variant=c"
+    },
+    "mobile_url": "http://127.0.0.1:19680/mobile.html?variant=a",
+    "selected_for_production": null
+  },
+  "preservation": {
+    "scope": "Local read only; no Railway API calls or mutations this turn",
+    "nine_local_ids_images_start_times_unchanged": true,
+    "source_items_unchanged": true,
+    "source_manifest_unchanged": true,
+    "current": "v20261119-2200",
+    "registry_sha256": "8640cb27d751178bca7cf9d07a11e9d768a00aa7cca5a4dc5da39e680b8d33fd"
+  },
+  "new_provider_attempts": {
+    "embedding": 0,
+    "generation": 0
+  },
+  "source_sha256": {
+    ".dockerignore": "9e09a4c69b6de46d880a1c757af36d0846f80aae75c40173534e39fa8c8e2e39",
+    "SPEC.md": "1ec6b8b84b4a54197600092e7d90f3e8b92d8c19c1974e889a1fad8d2b3684be",
+    "data_pipeline/price_catalog.py": "e0dc55e04208c5d90d632d96b1db63a224892226ee419e721e49d241f0cb2a26",
+    "data_pipeline/price_contract.py": "52dea2de571e21f629b2b6152a7d6f76e66a13587a777ffe54e948cc82f70dd8",
+    "frontend/preview/index.html": "20efa4e0c5a390665edf44bab63a7539e4791ef6ce63fe971c14ac6c9750a72c",
+    "frontend/preview/main.tsx": "882e9357d2f63056d4ea10d685d63867c389923d89e907105779a1e57ca87b15",
+    "frontend/preview/mobile.html": "b0dd9ce47efd254d796c706f0ed4217a9e2236998738f7030780f74bd7a094be",
+    "frontend/preview/preview.css": "c1d5925dd64374d1b099731c5a6b4fc885982fcc4a9329de9be8f76acc88fc69",
+    "frontend/preview/tsconfig.json": "6e626049afaee14dc25f0054b8abfa1943d9e70e4517d58e8f5ee22c30fcefae",
+    "frontend/preview/vite.config.ts": "10b76c40a455b41fb8eff36e348af60b402e5f0d675fb787ff6781ee5526e667",
+    "infra/railway/price-refresh.Dockerfile": "b63dff3a76fe1ba887f702f06b75305471c6d4acf0ef0d834b8f0b30fa18cd96",
+    "infra/railway/price-refresh.railway.json": "828417987a4e7370cce3ef5cbed301f4bdba1ed9093d015ae5e2e535e3d6e86f",
+    "tests/test_price_refresh.py": "416247b8993430de50e4242e7b223b973af1a74f5de68dd04a58967740accbb2",
+    "tools/design_preview_check.cjs": "9a0e3d392c509c9a663c1eecc6b7d20c428a68b1f70e05b6c71c22646461bb70",
+    "tools/prepare_design_preview.py": "f56a16265754712eca9400fc1dcd411c5d4c42fc5abdbde49ee226a36d07c765",
+    "tools/price_candidate_browser.cjs": "b1e3fb5bc0682fe3e45214e8eb6a109d507c0f72eb56b769c4a83a62eeffc7fd",
+    "tools/price_refresh.py": "6a545993df647a2bdc16d9d70d87edcf765cea8754ef282337f6a126226ecfaa",
+    "tools/price_refresh_job.py": "7c1b51b8da4b3c3a854de3a2a1369a6b93c0b2825cc66d7982a57507e9c940d1",
+    "tools/price_refresh_validation.py": "81cc456bb1370158d593ab54b68e80860c7d498d1a0993f5888fe33b3399ba70",
+    "tools/serve_design_preview.py": "edbb59119b843de6cb1a756dfa10e89c7b3a01fbe8f770162b7e1a8af16d1056"
+  },
+  "evidence_sha256": {
+    "output/v1-design-preview-20261124/assets/index-CO8jhBrx.js": "49571ed7073cef31c2c483ea08f450b48436ea3df3703b4be09ea10a954b651b",
+    "output/v1-design-preview-20261124/assets/index-Fni0v3dH.css": "bc4ae2a8d761c135deaf7bc6fa55616e4cd942056e98cb44b161ff71772883e7",
+    "output/v1-design-preview-20261124/assets/mobile-CLDHlx4b.js": "bfeff36674291f5776c26355b98ee8b70e89c0f56889188e11d75ed9fc79ad90",
+    "output/v1-design-preview-20261124/assets/modulepreload-polyfill-B5Qt9EMX.js": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0",
+    "output/v1-design-preview-20261124/captures/a-1600-board.png": "7fc3772ade178c2dd109efa9a6a72049088601c12e83ce891046d5ae0e997e1b",
+    "output/v1-design-preview-20261124/captures/a-1600-search.png": "d1104a662911c374a6979ce20d92980dffc31406653d761f4f729c52170c2314",
+    "output/v1-design-preview-20261124/captures/a-390-board.png": "90e93cdbbb5184dab63c2779b2548c9f2c18d446e05fec9e9399c2469769c7d1",
+    "output/v1-design-preview-20261124/captures/a-390-search.png": "89c532f98c81bc492180be1b0fa92f3094cf17d9763a6dcbfdbe12272452baa7",
+    "output/v1-design-preview-20261124/captures/b-1600-board.png": "650702f2f079b7a7461a49ab90c1d4c4e8468d40b2914cd7bbcae5d024950ec9",
+    "output/v1-design-preview-20261124/captures/b-1600-search.png": "7d3c266d85e3fa11f4634d968b5ab871574236777afcf9143b3565014c861ec0",
+    "output/v1-design-preview-20261124/captures/b-390-board.png": "c3ef65e8c9dd19641dd57e71b6d5ab3f50243467d14983a77b0d7ab6044ee5b7",
+    "output/v1-design-preview-20261124/captures/b-390-search.png": "0c6576a90ac6a5ab90d301164fbecdd40a3c91c77d0ef8bc0c16bb4816357b16",
+    "output/v1-design-preview-20261124/captures/c-1600-board.png": "4f955eaa8b06fabb2233279cb3f08eeba7241e189c35d7ea698e9e6ec12cce3b",
+    "output/v1-design-preview-20261124/captures/c-1600-search.png": "7367e8d181859e98ac9e2daf681290f25a659bab4b5767b311bc8930dd2ab2b8",
+    "output/v1-design-preview-20261124/captures/c-390-board.png": "7a1b865cf79df9c929993d87925cac9757d17712ebb5b94f8e9c17f8d11ed01b",
+    "output/v1-design-preview-20261124/captures/c-390-search.png": "faf9f99cec20689b261d6bf1866bcdc633fffd04cac71429ced3b549c852046f",
+    "output/v1-design-preview-20261124/captures/verification.json": "60b67d850788d388e9877aceed4c4435bf53fc04d07f940b5a2a341a8e11ae0c",
+    "output/v1-design-preview-20261124/data.json": "a2af7ed9e700ac6078f7650d544b3aa14b14976c9ceefc258ea0df2ddf03f9eb",
+    "output/v1-design-preview-20261124/index.html": "f71293d9b63e23cd9081f3e4602e50bd6d95dc34294e867ed2fc06fd186acb46",
+    "output/v1-design-preview-20261124/mobile.html": "6e6e768c6827f3b5a8c61863e77dc1ba157b10114d00f178163f9a6a68ef7950",
+    "output/v1-design-preview-20261124/preview-manifest.json": "22d7a6ba2232c496cebd2d2094bd7534bdc7b9032f4127199471c1f10180c646",
+    "tmp/v1-price-preview-20261124/activate.json": "2c31d38da57ba4a0305b9c35943da0aab9f0424c7c8366ccccd0173f0296619f",
+    "tmp/v1-price-preview-20261124/after.json": "8518d55a99172d4f7894ac4dbabc07610451867c225b88184eea7cef00272062",
+    "tmp/v1-price-preview-20261124/before-serialization-failure.json": "59ca5e40bc2ee0a24fade6e394d45596ea303725a27bed10247dce0dc617fc67",
+    "tmp/v1-price-preview-20261124/before.json": "e9150745d2ebfccb8e8de96562684f7d5e2a60d191c2397ebf41ebf20d4da513",
+    "tmp/v1-price-preview-20261124/browser-after/outfit-replaced.png": "d0cbb7b95ebd96ae5e5fd43950249192b7cd6ffe86401df8b9138ab7a83c5811",
+    "tmp/v1-price-preview-20261124/browser-after/price-card.png": "9b0e4d06fd8e899642e048be0dd921952bd3bfaf8ac12b7068a8bf48b69dff54",
+    "tmp/v1-price-preview-20261124/browser-after/verification.json": "a6809f1638ed05c602176711e73b9000d9919ffc68abee9e55507b498bf48dd8",
+    "tmp/v1-price-preview-20261124/browser-restored/outfit-replaced.png": "c53696cacf59be0868dcf3c17592b61142158c61a4cba701bc02e2bce5454b4f",
+    "tmp/v1-price-preview-20261124/browser-restored/price-card.png": "339fc3a2c865312b8dbd64e4b80de8e6b84c2d56d570e30d4e1cee297a424474",
+    "tmp/v1-price-preview-20261124/browser-restored/verification.json": "3b086cdd8c314fe4fd8ebc4ba180ee5da8e4e2f638d48644cb8ecfe5f2fbfb02",
+    "tmp/v1-price-preview-20261124/comparison.json": "0997faf6c092528c2bddfe4f38defa3e1b9b16670797600dd0904c5752210dcc",
+    "tmp/v1-price-preview-20261124/job-image-verification-r2.json": "ecc34e9aba25ca6131a11d3742c774b16980934fd8469fdb7f87b57cabbd8da3",
+    "tmp/v1-price-preview-20261124/job-image-verification-r3.json": "6c2b1f0cfe1c2575f203fca373eb9ca18889e0bd01f67acc4efcd792cac32ae9",
+    "tmp/v1-price-preview-20261124/job-image-verification.json": "d5779ca024a1008b98e1e60901ae1770c3d88dfee1745914a6d67d0b342671e5",
+    "tmp/v1-price-preview-20261124/linux-price-tests-r2.log": "eecf84cb542c3b8a1ad51707963da73b99b41e5cf00f7d02e63545097b4f88e9",
+    "tmp/v1-price-preview-20261124/linux-price-tests-r3.log": "b367bd4b8b234627bd941769e383de4e6ffdb873a63673d0f5dcbfdee36dddc9",
+    "tmp/v1-price-preview-20261124/linux-price-tests.log": "f4c9ac0f27dcf465378c4f738eeedf07f5fc03f2683d69a5bd05c20a0efd05d9",
+    "tmp/v1-price-preview-20261124/manual-price-input.pending.json": "371276a1f2ab09f4624fa4f2e8ba4eeb01fdf01d443da97d9b73c2a94f0503b7",
+    "tmp/v1-price-preview-20261124/manual-price-targets.md": "983a72e0c438ff761557f729fdffc97538a8249415484881cdefc0b0ef53cda6",
+    "tmp/v1-price-preview-20261124/preservation.json": "29043313e0229e9cbaafb8d0437dcb1827198e4f2e2651d1ccbbcd4f98fcce54",
+    "tmp/v1-price-preview-20261124/restored.json": "b12dc547a0dd9744442997c6d7efd85d3c8ec44a28ac5467c00f37c00ee7664b",
+    "tmp/v1-price-preview-20261124/rollback.json": "7b656c142676734f0ff33ad53ab18bfd5116969c3d508f0ff3ccaf33be6ea9fb",
+    "tmp/v1-price-preview-20261124/test-evidence.txt": "2e894dabcaad8bee9d39bf7ab878852102fc5b73be709b15a32885117046e631",
+    "tmp/v1-price-preview-20261124/test-observations.json": "dbc6f0bba37825c19ff4b17fb10b2f2609f3019bf35729d0e1cb7a5bea439e76",
+    "tmp/v1-price-preview-20261124/test-plan.json": "3eb8a3251e30eb3c90a1cfdfb8d4d60f4a435eda9145befec68232434d7d568b"
+  }
+}
