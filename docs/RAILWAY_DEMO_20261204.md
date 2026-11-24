@@ -4,6 +4,8 @@
 
 후속 준비: [11/24 읽기 접속·자료 확인과 남은 작업](RAILWAY_DEMO_READINESS_20261124.md), [약6분 진행 카드·취향 계산 질문 대비](RAILWAY_DEMO_SCRIPT_20261204.md). 12/3·12/4 실행은 아직 미실행이다.
 
+**최신 실행·잔량 기준:** [배포 후 준비 인계](RAILWAY_MENTOR_READINESS_20261124.md)와 [멘토 독립 점검 안내](RAILWAY_MENTOR_CHECK_20261124.md). 앱 SHA는 `5498e378e5a3c517523258e5855fab54bc1c4064`이며 search/gateway/frontend는 11/24 배포를 따른다. 아래 11/23 캡처·상품·비용 예시는 당시 기록이고, 12/3·12/4에는 당일 상태를 조회한다.
+
 **한 사람의 목적:** “이 사진처럼 생긴 바지를 찾고, 가격과 디자인을 비교한 뒤 마음에 든 바지에 맞춰 입을 옷을 고릅니다.”
 
 ## 접속·자료
@@ -77,4 +79,4 @@ $cli = '.\tmp\railway-cli\node_modules\@railway\cli\bin\railway.exe'
 
 배포/안전 종료/복귀는 [현재 배포 문서](RAILWAY_DEPLOY_20261123.md)의 역할별 절차를 따른다. 롤백 시 현재 사용자 상태·원장·MinIO 볼륨을 되돌리지 않는다. 기동 중 일시502와 healthy 이후 지속실패를 구분한다. 기존 게이트웨이 IP변경 후 자동 회복 증거는 재사용하며 무중단이라고 소개하지 않는다.
 
-현재 서비스별 이미지 digest·Deployment와 실행 소스는 [최종 목록](RAILWAY_FINAL_DEMO_20261123.json)에 고정했다. v13은 데이터 복원 기준이며, 현재 Railway 프록시·문서 전체가 v13에 포함됐다는 의미가 아니다. 과거 로컬 원본 바이트 동일성의 한계도 그대로 유지한다.
+현재 search-engine·api-gateway·frontend의 이미지 digest·배포 ID와 실행 소스는 [11/24 배포 목록](RAILWAY_SEARCH_GUIDANCE_RELEASE_20261124.json)을 따른다. [11/23 목록](RAILWAY_FINAL_DEMO_20261123.json)은 당시 기록 및 변경하지 않은 나머지 6역할의 기준으로 보존한다. 준비 도구는 두 근거를 연결해 최신 기준과 비교한다. v13은 데이터 복원 기준이며 최신 Railway 앱 변경은 포함하지 않는다. 과거 로컬 원본 바이트 동일성의 한계도 그대로 유지한다.

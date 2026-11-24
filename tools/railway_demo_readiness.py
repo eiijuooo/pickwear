@@ -2,7 +2,9 @@
 
 Creates a unique local evidence folder; never changes limits or resets ledgers.
 """
+import argparse
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
@@ -23,6 +25,9 @@ REQUEST_SECONDS = 20
 EXPECTED_CAPTURES = 13
 EXPECTED_FILES = EXPECTED_CAPTURES + 1
 CATALOG = 'v20261119-2200'
+UPDATED_ROLES = ('search-engine', 'api-gateway', 'frontend')
+RELEASE_REPORT = 'docs/RAILWAY_SEARCH_GUIDANCE_RELEASE_20261124.json'
+ORIGINAL_STATE = 'tmp/railway-20261123/demo-final/final.json'
 
 
 def read(path):
@@ -31,6 +36,43 @@ def read(path):
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def merge_baseline(original, release):
+    """Update only the three approved roles; never learn an expectation from live state."""
+    expected = deepcopy(original)
+    replacements = release['release_audit']['role_ids']
+    assert set(replacements) == set(UPDATED_ROLES), 'unexpected release role set'
+    for role in UPDATED_ROLES:
+        current = replacements[role]['current']
+        assert current['service'] == original['services'][role]['service'], 'another service'
+        assert current['status'] == 'SUCCESS' and current['image'], 'unverified release'
+        expected['services'][role].update(deployment=current['deployment'], image=current['image'])
+    return expected
+
+
+def compare_baseline(rows, volumes, expected):
+    roles = sorted(set(rows) | set(expected['services']))
+    comparisons = {}
+    for role in roles:
+        actual, before = rows.get(role, {}), expected['services'].get(role, {})
+        comparisons[role] = {
+            'expected_deployment': before.get('deployment'), 'actual_deployment': actual.get('deployment'),
+            'expected_image': before.get('image'), 'actual_image': actual.get('image'),
+            'match': bool(actual and before) and all(actual.get(k) == before.get(k)
+                for k in ('service', 'deployment', 'image'))}
+    return {'deployment_comparisons': comparisons,
+            'same_deployments_and_images': all(r['match'] for r in comparisons.values()),
+            'same_volume_ids_and_mounts': sorted(volumes, key=lambda v: v['id']) ==
+                sorted(expected['volumes'], key=lambda v: v['id'])}
+
+
+def checks_pass(evidence):
+    return (evidence['http']['pass'] and evidence['materials']['pass']
+            and not any(evidence['provider_counter_delta'].values())
+            and evidence['same_deployments_and_images'] and evidence['same_volume_ids_and_mounts']
+            and evidence['shared_ai_state_matches']
+            and all(r['status'] == 'SUCCESS' for r in evidence['services'].values()))
 
 
 def materials():
@@ -95,19 +137,34 @@ def http_checks():
 
 
 def photo_cache(instance):
-    previous = read(ROOT / 'tmp/railway-20261123/demo-final/final.json')
+    previous = read(ROOT / ORIGINAL_STATE)
     key = previous['caches']['cache']['photo_embedding']['key']
     code = '''
-import json,time
+import hashlib,json,os,time
+from datetime import datetime,timezone
 from common.redis_state import RedisState
 from common.ai_gateway import public_configuration
 state=RedisState()
 key=PHOTO_KEY
 value=state.get(key)
 ttl=state.run(lambda p:p.ttl(state.key(key)))[0]
+config=public_configuration();policy=config['usage_policy']
+day=datetime.now(timezone.utc).strftime('%Y%m%d')
+keys=['ai:run:'+str(policy['run_id'])+':generation',
+      'ai:run:'+str(policy['run_id'])+':embedding','ai:daily:'+day]
+raw=state.run(lambda p:p.mget([state.key(k) for k in keys]))[0]
+used=[int(v) if v is not None else None for v in raw]
+daily_remaining=max(0,int(policy['daily_limit'])-int(used[2] or 0))
+usage={'observed_keys':dict(zip(keys,used)),'daily_remaining':daily_remaining,
+ 'absence_policy':'missing counters remain null; reservation policy treats never-created values as zero'}
+for index,kind in enumerate(('generation','embedding')):
+ limit=int(policy[kind+'_limit']);remaining=max(0,limit-int(used[index] or 0))
+ usage[kind]={'used':used[index],'limit':limit,'run_remaining':remaining,
+              'effective_remaining':min(remaining,daily_remaining)}
 print(json.dumps({'observed_epoch':time.time(),'key':key,'present':value is not None,
  'dimension':len(value) if isinstance(value,list) else None,'ttl_seconds':ttl,
- 'configuration':public_configuration(),'provider_invoked':False}))
+ 'configuration':config,'usage':usage,'provider_invoked':False,
+ 'storage_fingerprint':hashlib.sha256(json.dumps([os.environ.get('REDIS_URL',''),state.prefix]).encode()).hexdigest()}))
 '''.replace('PHOTO_KEY', repr(key))
     return remote(instance, code)
 
@@ -118,13 +175,19 @@ def usage():
     return data
 
 
-def main():
+def main(reuse_material_evidence=False):
     now = datetime.now(KST)
     output = ROOT / 'tmp/railway-20261123' / ('readiness-' + now.strftime('%Y%m%d-%H%M%S'))
     output.mkdir(exist_ok=False)
+    if reuse_material_evidence:
+        source = 'docs/RAILWAY_DEMO_READINESS_20261124.json'
+        material_result = {**read(ROOT / source)['materials'],
+            'scope': 'Reused historical file verification; image bytes not rehashed this run', 'source': source}
+    else:
+        material_result = {**materials(), 'scope': 'Files read and hashed in this run'}
     evidence = {'observed_at_kst': now.isoformat(), 'scope': 'Read-only preflight; future rehearsal not executed',
                 'head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
-                'materials': materials()}
+                'materials': material_result}
     try:
         rows, volumes = service_rows()
         evidence.update(services=rows, volumes=volumes)
@@ -139,14 +202,16 @@ def main():
         evidence['provider_counter_delta'] = {
             point: evidence['ledger_after']['ai_calls'][point] - evidence['ledger_before']['ai_calls'][point]
             for point in ('A3', 'A4', 'A5')}
-        old = read(ROOT / 'tmp/railway-20261123/demo-final/final.json')
-        evidence['same_deployments_and_images'] = all(
-            (row['deployment'], row['image']) == (old['services'][role]['deployment'], old['services'][role]['image'])
-            for role, row in rows.items())
-        evidence['same_volume_ids_and_mounts'] = sorted(volumes, key=lambda v: v['id']) == sorted(old['volumes'], key=lambda v: v['id'])
-        evidence['checks_pass'] = (evidence['http']['pass'] and evidence['materials']['pass']
-                                  and not any(evidence['provider_counter_delta'].values())
-                                  and all(r['status'] == 'SUCCESS' for r in rows.values()))
+        gateway_state = photo_cache(rows['api-gateway']['instance'])
+        evidence['ai_service_state'] = {'api-gateway': gateway_state, 'search-engine': evidence['photo_cache']}
+        evidence['shared_ai_state_matches'] = all(gateway_state[k] == evidence['photo_cache'][k]
+            for k in ('storage_fingerprint', 'configuration', 'usage'))
+        release = read(ROOT / RELEASE_REPORT)
+        expected = merge_baseline(read(ROOT / ORIGINAL_STATE), release)
+        evidence['baseline'] = {'original': ORIGINAL_STATE, 'release': RELEASE_REPORT,
+                                'app_sha': release['app_sha'], 'updated_roles': list(UPDATED_ROLES)}
+        evidence.update(compare_baseline(rows, volumes, expected))
+        evidence['checks_pass'] = checks_pass(evidence)
     except Exception as error:
         evidence.update(error_type=type(error).__name__, checks_pass=False)
         # Raw exception details can contain third-party credential diagnostics.
@@ -158,4 +223,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reuse-material-evidence', action='store_true',
+        help='Reuse the completed 11/24 photo/capture file check; still read current deployment and AI state')
+    main(parser.parse_args().reuse_material_evidence)

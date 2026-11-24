@@ -1,0 +1,356 @@
+{
+  "date_kst": "2026-11-24",
+  "scope": "Post-release read-only readiness; no app changes or deployment",
+  "branch": "codex/v1-search-guidance-20261124",
+  "start_head": "9aa0c12df113766dc4a5176c50c8be9484d1d3e0",
+  "running_app_sha": "5498e378e5a3c517523258e5855fab54bc1c4064",
+  "customer_url": "https://frontend-production-4a46f225.up.railway.app",
+  "observed_at_kst": "2026-11-24T19:10:41.447118+09:00",
+  "catalog_version": "v20261119-2200",
+  "policy": "v1-no-newness-20261119",
+  "baseline": {
+    "original": "tmp/railway-20261123/demo-final/final.json",
+    "release": "docs/RAILWAY_SEARCH_GUIDANCE_RELEASE_20261124.json",
+    "app_sha": "5498e378e5a3c517523258e5855fab54bc1c4064",
+    "updated_roles": [
+      "search-engine",
+      "api-gateway",
+      "frontend"
+    ]
+  },
+  "services": {
+    "minio": {
+      "service": "e0ce088f-da7b-4d5d-865a-47985214061c",
+      "deployment": "91b3e913-7842-4274-a6b7-0e92c92d529c",
+      "status": "SUCCESS",
+      "image": "sha256:fc14119f9f04c6825e9a944c04dbb537ed9ccabec1ee247741b9395b631f8742"
+    },
+    "simulator": {
+      "service": "48f97856-7561-483f-92b9-e7ad6e19d8cd",
+      "deployment": "d278e715-5b5b-41c7-ac6b-5b8651385ea3",
+      "status": "SUCCESS",
+      "image": "sha256:90efd6743a03ff4ee4f70f41049ebaa250783bac220e54cfd351af197a7fdfca"
+    },
+    "rec-models": {
+      "service": "661f1923-7c74-451e-bf40-f6aa9e6ac724",
+      "deployment": "936b760a-a69f-4f5e-b367-b44830d46f81",
+      "status": "SUCCESS",
+      "image": "sha256:1220191bc615110e2c6e6d34e7c67e9fe80307f540fbd80cf9c1aa991c7a671e"
+    },
+    "ct-pipeline": {
+      "service": "4825c71e-e955-46b7-8a36-861d4defb8f8",
+      "deployment": "bbb5a5e9-44fd-4b78-b3c4-18d4ce8d3ab7",
+      "status": "SUCCESS",
+      "image": "sha256:63bc61b6f504576bd132e562bf491db88cfe98ff5f78ca413295e6665587d7f4"
+    },
+    "dashboard": {
+      "service": "fc10b095-5c90-4147-a8e6-a0c63ce62455",
+      "deployment": "9b89f7eb-0ebf-46d8-b50e-8164326d9df0",
+      "status": "SUCCESS",
+      "image": "sha256:f291b0cd1a098abcd074ee0d7ca2ec8483a150742c0252eee11dc28cef1ac181"
+    },
+    "api-gateway": {
+      "service": "65603af7-00db-40e3-980d-bffaeb626cdb",
+      "deployment": "af8885a2-910b-449e-8bf4-acb5006ec03d",
+      "status": "SUCCESS",
+      "image": "sha256:ccb958a1d8ce0a245be5716a71ae1d37f10316e8937b24636509037efd58d2b0"
+    },
+    "frontend": {
+      "service": "536b82e6-fce4-491a-b8af-fec42d082ef6",
+      "deployment": "9028fa64-cf43-4295-8a45-5085331c4955",
+      "status": "SUCCESS",
+      "image": "sha256:fc6e24192da51b4927d0d0551498617d6a3347b9e00b7ec4fa644962d2ad1c17"
+    },
+    "redis": {
+      "service": "1e9f0283-a35b-41e7-80a8-dd660edd5aad",
+      "deployment": "e8eaf66d-e26b-42d9-b09e-fd3338b7ed96",
+      "status": "SUCCESS",
+      "image": "sha256:d7152888c1b25c4c3d6285abd671fc3d41a98e50cc98afa42d148418106fba72"
+    },
+    "search-engine": {
+      "service": "c5643236-d87e-4ac6-85f6-4d19a68129ed",
+      "deployment": "4a8cf578-66d6-46fa-a908-3bfe4ef3366f",
+      "status": "SUCCESS",
+      "image": "sha256:fe45cfa32638e48a44fb9f249a63fb0f13faa71f7051eb9e2c2c309291f6a9bd"
+    }
+  },
+  "service_count": 9,
+  "volume_count": 7,
+  "same_deployments_and_images": true,
+  "same_volume_ids_and_mounts": true,
+  "shared_ai_state_matches": true,
+  "readiness_pass": true,
+  "http_checks": [
+    {
+      "name": "customer_guest",
+      "expected": 401,
+      "status": 401,
+      "pass_status": true
+    },
+    {
+      "name": "customer_authenticated",
+      "expected": 200,
+      "status": 200,
+      "pass_status": true
+    },
+    {
+      "name": "customer_health",
+      "expected": 200,
+      "status": 200,
+      "pass_status": true
+    },
+    {
+      "name": "customer_admin_block",
+      "expected": 404,
+      "status": 404,
+      "pass_status": true
+    },
+    {
+      "name": "admin_guest",
+      "expected": 401,
+      "status": 401,
+      "pass_status": true
+    },
+    {
+      "name": "admin_authenticated",
+      "expected": 200,
+      "status": 200,
+      "pass_status": true
+    },
+    {
+      "name": "admin_reject_customer_identity",
+      "expected": 401,
+      "status": 401,
+      "pass_status": true
+    },
+    {
+      "name": "admin_minimal_health",
+      "expected": 200,
+      "status": 200,
+      "pass_status": true
+    }
+  ],
+  "http_scope": "Actual HTTPS GET/auth/health only; no browser JS or application actions",
+  "ai_service_state": {
+    "api-gateway": {
+      "observed_at_kst": "2026-11-24T19:10:58.085792+09:00",
+      "configuration": {
+        "ai_disabled": false,
+        "generation_model": "gemini-3.1-flash-lite",
+        "thinking_level": "MINIMAL",
+        "embedding_model": "gemini-embedding-2",
+        "key_status": "present",
+        "usage_policy": {
+          "run_id": "railway-demo-20261123",
+          "generation_limit": "4",
+          "embedding_limit": "3",
+          "daily_limit": "300",
+          "daily_basis": "UTC"
+        }
+      },
+      "usage": {
+        "observed_keys": {
+          "ai:run:railway-demo-20261123:generation": 4,
+          "ai:run:railway-demo-20261123:embedding": 3,
+          "ai:daily:20261124": null
+        },
+        "daily_remaining": 300,
+        "absence_policy": "missing counters remain null; reservation policy treats never-created values as zero",
+        "generation": {
+          "used": 4,
+          "limit": 4,
+          "run_remaining": 0,
+          "effective_remaining": 0
+        },
+        "embedding": {
+          "used": 3,
+          "limit": 3,
+          "run_remaining": 0,
+          "effective_remaining": 0
+        }
+      },
+      "photo_cache": {
+        "present": true,
+        "dimension": 768,
+        "ttl_seconds": 532719
+      },
+      "estimated_photo_expiry_kst": "2026-11-30T23:09:37.085792+09:00"
+    },
+    "search-engine": {
+      "observed_at_kst": "2026-11-24T19:10:49.125307+09:00",
+      "configuration": {
+        "ai_disabled": false,
+        "generation_model": "gemini-3.1-flash-lite",
+        "thinking_level": "MINIMAL",
+        "embedding_model": "gemini-embedding-2",
+        "key_status": "present",
+        "usage_policy": {
+          "run_id": "railway-demo-20261123",
+          "generation_limit": "4",
+          "embedding_limit": "3",
+          "daily_limit": "300",
+          "daily_basis": "UTC"
+        }
+      },
+      "usage": {
+        "observed_keys": {
+          "ai:run:railway-demo-20261123:generation": 4,
+          "ai:run:railway-demo-20261123:embedding": 3,
+          "ai:daily:20261124": null
+        },
+        "daily_remaining": 300,
+        "absence_policy": "missing counters remain null; reservation policy treats never-created values as zero",
+        "generation": {
+          "used": 4,
+          "limit": 4,
+          "run_remaining": 0,
+          "effective_remaining": 0
+        },
+        "embedding": {
+          "used": 3,
+          "limit": 3,
+          "run_remaining": 0,
+          "effective_remaining": 0
+        }
+      },
+      "photo_cache": {
+        "present": true,
+        "dimension": 768,
+        "ttl_seconds": 532728
+      },
+      "estimated_photo_expiry_kst": "2026-11-30T23:09:37.125307+09:00"
+    }
+  },
+  "provider_counter_delta": {
+    "A3": 0,
+    "A4": 0,
+    "A5": 0
+  },
+  "usage": {
+    "billing_period": {
+      "start": "2026-11-23T10:53:46+00:00",
+      "end": "2026-12-23T10:53:46+00:00"
+    },
+    "pickwear_project_usd": 0.8942069030000618,
+    "workspace_usd": 0.9134558654587037,
+    "scope": "Current-period reported usage, not remaining credit or final cost"
+  },
+  "offline_tests": {
+    "command": ".\\.venv\\Scripts\\python.exe -X utf8 -m unittest tests.test_railway_readiness -v",
+    "passed": 6,
+    "failed": 0,
+    "scope": "Readiness tool regression only; not app/browser/AI retest"
+  },
+  "materials": {
+    "scope": "Reused historical file verification; image bytes not rehashed this run",
+    "source": "docs/RAILWAY_DEMO_READINESS_20261124.json",
+    "manifest_sha256": "f7232cb7782416fbfefab9fcf9953af57c643d7d7cc251f9b8c8ce8924146d1e",
+    "verified_file_count_in_reused_evidence": 14,
+    "manifest_metadata_hash_still_matches": true,
+    "new_14_image_byte_hash_check": false
+  },
+  "pending_approvals": [
+    {
+      "purpose": "mentor_new_uncached_photo_one",
+      "embedding": 1,
+      "generation": 0,
+      "applied": false,
+      "executed": false
+    },
+    {
+      "purpose": "December_3_rehearsal_photo_if_expired",
+      "embedding": 1,
+      "generation": 0,
+      "applied": false,
+      "executed": false
+    },
+    {
+      "purpose": "new_freeform_preference_one",
+      "embedding": 0,
+      "generation": 1,
+      "applied": false,
+      "executed": false
+    },
+    {
+      "purpose": "new_product_reason_one",
+      "embedding": 0,
+      "generation": 1,
+      "applied": false,
+      "executed": false
+    }
+  ],
+  "limitations": [
+    "Mentor physical PC not directly tested",
+    "Isolated historic first-save 503 root cause remains unresolved",
+    "Search A4 timeout remains unresolved",
+    "No new uncached photo or generation attempted",
+    "December 3/4 tasks not executed",
+    "Rollback availability not re-queried because no redeployment"
+  ],
+  "preserved_historical_reports": [
+    {
+      "file": "docs/RAILWAY_SEARCH_GUIDANCE_RELEASE_20261124.md",
+      "sha256": "c3da8741f64a7c2ab0fc92e7e2b1469204646d81c79f7ff97af4775678670495",
+      "matches_start_commit": true
+    },
+    {
+      "file": "docs/RAILWAY_SEARCH_GUIDANCE_RELEASE_20261124.json",
+      "sha256": "08a026b3f3e368ccc57b66c2ff4b4cca097b9164963109bd7e33f772fdabba58",
+      "matches_start_commit": true
+    },
+    {
+      "file": "docs/RAILWAY_DEMO_READINESS_20261124.md",
+      "sha256": "06f5ca2c656d0e549ec63bb04183caba834b6811c10ec9f2dc2df1abc95d4b8e",
+      "matches_start_commit": true
+    },
+    {
+      "file": "docs/RAILWAY_DEMO_READINESS_20261124.json",
+      "sha256": "768c5554720dc636b9a058adc1dca9dc8203ca45ff91c7c392454074841d1002",
+      "matches_start_commit": true
+    },
+    {
+      "file": "docs/RAILWAY_FINAL_DEMO_20261123.md",
+      "sha256": "e15756168f55edafc7957f528e3a15c9b0563d6337937f25defd930c48167e4d",
+      "matches_start_commit": true
+    },
+    {
+      "file": "docs/RAILWAY_FINAL_DEMO_20261123.json",
+      "sha256": "c82b96954327879aff7ba33390dfd395fc100a2bd67ac9c08d7cbc6a6c3692eb",
+      "matches_start_commit": true
+    }
+  ],
+  "preserved_uncommitted_user_files": [
+    {
+      "file": "docs/RAILWAY_DEMO_ADDENDUM_20261124.md",
+      "sha256": "2d1019d0f319699fa543b5b3124c802f2702eceeef9dcae0b570fcb7094d9830"
+    },
+    {
+      "file": "docs/RAILWAY_DEMO_ADDENDUM_20261124.json",
+      "sha256": "970d585339c463f2e3f5bc8a6c23db6c1b3717af67aa443e24ce22012210498a"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "tmp/railway-20261123/readiness-20261124-191041/readiness.json",
+      "sha256": "949dd26fdb62ee9fdc1963178d486004704a83d01c687cf287c6832aef515385"
+    },
+    {
+      "file": "tmp/railway-guidance-release-20261124/completion.json",
+      "sha256": "028188f9321bfe11f23837181a4d7a6a1833c548af22a7c7f51d338bcb0e86f3",
+      "scope": "Reused prior release evidence"
+    },
+    {
+      "file": "tmp/railway-20261123/demo-final/completion.json",
+      "sha256": "87515f065e0045387efd418e519f0b7cb483a8ad718b0bf4e3dbd98f0d456b45",
+      "scope": "Historical demo completion; not rewritten"
+    },
+    {
+      "file": "tools/railway_demo_readiness.py",
+      "sha256": "2b9a59984a7d6a5f2dc86679f9a240aceb6c722772a7a719b054a8a29f903471"
+    },
+    {
+      "file": "tests/test_railway_readiness.py",
+      "sha256": "c23721d0f66680be56b24a5ca731387004fb74acfb230d63a7411437c095e1eb"
+    }
+  ]
+}
