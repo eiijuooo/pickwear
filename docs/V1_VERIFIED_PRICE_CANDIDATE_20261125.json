@@ -1,0 +1,202 @@
+{
+  "date_kst": "2026-11-25",
+  "implementation_sha": "853ba8c4cfb8edd5f20227708016a7918ecb08a8",
+  "frontend_change_sha": "0211b5a810c1ce5ef2f82338bb4ea6c0b71342f4",
+  "operating_implementation": "5498e378e5a3c517523258e5855fab54bc1c4064",
+  "published": false,
+  "deployed": false,
+  "new_ai_provider_attempts": 0,
+  "catalog": {
+    "base": "v20261119-2200",
+    "candidate": "v20261125-0215",
+    "plan_sha": "e171b3d0710d25076e28bead732d1406494a8c0c029b92f7ae750d4fe08505b9",
+    "candidate_manifest_sha": "29a021f45b70ce7e6aa9f6db9f99065d23a48cf3534dc1669fc6478899a90b79",
+    "verified": 18,
+    "price_amount_changed": 11,
+    "date_only": 7,
+    "unverified_retained": [
+      {"item_id": "3792520", "retained": {"price": 97200, "list_price": 108000, "discount_rate": 0.09999999999999998, "price_checked_at": "2026-10-27T09:03:31.625045+00:00"}, "reason": "Only coupon-applied price is shown. Coupon information says apply coupon at checkout. General sale price not independently established; retain previous values and date."},
+      {"item_id": "5339819", "retained": {"price": 88200, "list_price": 98000, "discount_rate": 0.09999999999999998, "price_checked_at": "2026-10-27T15:33:16.157055+00:00"}, "reason": "Only coupon-applied price is shown. Coupon information says apply coupon at checkout. General sale price not independently established; retain previous values and date."},
+      {"item_id": "6066302", "retained": {"price": 26900, "list_price": 39000, "discount_rate": 0.31025641025641026, "price_checked_at": "2026-10-29T04:19:37.463640+00:00"}, "reason": "Only coupon-applied price is shown. Coupon information says apply coupon at checkout. General sale price not independently established; retain previous values and date."},
+      {"item_id": "7397184", "retained": {"price": 83400, "list_price": 139000, "discount_rate": 0.4, "price_checked_at": "2026-11-09T09:51:47.409461+00:00"}, "reason": "Only coupon-applied price is shown. Coupon information says apply coupon at checkout. General sale price not independently established; retain previous values and date."}
+    ],
+    "reviewed_changes": [
+      {"item_id": "2383006", "name": "cotton fatigue pants wide fit beige", "before": {"price": 63200, "list_price": 79000, "discount_rate": 0.19999999999999996, "price_checked_at": "2026-11-11T02:16:41.351759+00:00"}, "after": {"price": 55300, "list_price": 79000, "discount_rate": 0.30000000000000004, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/2383006", "evidence": {"file": "evidence/2383006.json", "sha256": "e06fd704fc143da3746c366a3fbcc647dd9036e22c29db92afb1f44f6bb2c83e"}, "observed_discount_rate": 0.3, "changed": true, "money_changed": true},
+      {"item_id": "2383020", "name": "cotton fatigue pants regular fit forest", "before": {"price": 55300, "list_price": 79000, "discount_rate": 0.30000000000000004, "price_checked_at": "2026-10-26T19:41:46.850812+00:00"}, "after": {"price": 55300, "list_price": 79000, "discount_rate": 0.30000000000000004, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/2383020", "evidence": {"file": "evidence/2383020.json", "sha256": "eef1ac3ad04a8f209bb2db0137d58e418971392b3bb665815491fedb5c6ed103"}, "observed_discount_rate": 0.3, "changed": true, "money_changed": false},
+      {"item_id": "2611229", "name": "레플리카 퍼티그 팬츠 [네이비]", "before": {"price": 38390, "list_price": 49900, "discount_rate": 0.2306613226452906, "price_checked_at": "2026-10-27T21:18:59.869642+00:00"}, "after": {"price": 38390, "list_price": 49900, "discount_rate": 0.2306613226452906, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/2611229", "evidence": {"file": "evidence/2611229.json", "sha256": "00c77ed367adb07da08738b2b4a6c24dc905778178304f322cc9299b58a58c46"}, "observed_discount_rate": 0.23, "changed": true, "money_changed": false},
+      {"item_id": "3758249", "name": "립스탑 퍼티그 팬츠 [그레이]", "before": {"price": 19900, "list_price": 49900, "discount_rate": 0.6012024048096192, "price_checked_at": "2026-10-26T18:15:41.188658+00:00"}, "after": {"price": 19900, "list_price": 49900, "discount_rate": 0.6012024048096192, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/3758249", "evidence": {"file": "evidence/3758249.json", "sha256": "22f18432219ab46ca08f133dfc4d99869fbf09045c480264746c86e63764e98c"}, "observed_discount_rate": 0.6, "changed": true, "money_changed": false},
+      {"item_id": "4186471", "name": "빈티지 워싱 브라운  체크셔츠", "before": {"price": 31150, "list_price": 89000, "discount_rate": 0.65, "price_checked_at": "2026-10-27T11:46:48.582683+00:00"}, "after": {"price": 35600, "list_price": 89000, "discount_rate": 0.6, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/4186471", "evidence": {"file": "evidence/4186471.json", "sha256": "b7f962d25fe8f703f822b51c9f0f3afcc4522c956d5f241e5d9e28cf5ba10707"}, "observed_discount_rate": 0.6, "changed": true, "money_changed": true},
+      {"item_id": "4396927", "name": "FATIGUE PANTS (KHAKI OLIVE)", "before": {"price": 59250, "list_price": 79000, "discount_rate": 0.25, "price_checked_at": "2026-10-28T00:46:33.669851+00:00"}, "after": {"price": 51350, "list_price": 79000, "discount_rate": 0.35, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/4396927", "evidence": {"file": "evidence/4396927.json", "sha256": "19d33be39f5f5e026f91a97c601abcc1b3aa87d1719758729e373ea4a950c040"}, "observed_discount_rate": 0.35, "changed": true, "money_changed": true},
+      {"item_id": "4415621", "name": "부클 저지 후디 올리브", "before": {"price": 39000, "list_price": 129000, "discount_rate": 0.6976744186046512, "price_checked_at": "2026-10-29T02:00:56.393944+00:00"}, "after": {"price": 38700, "list_price": 129000, "discount_rate": 0.7, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/4415621", "evidence": {"file": "evidence/4415621.json", "sha256": "686c5b9ad19bdf0bac5746587140d9939d906cae581ebc2646bb1ec8b032f727"}, "observed_discount_rate": 0.7, "changed": true, "money_changed": true},
+      {"item_id": "4773025", "name": "HBT fatigue pants charcoal", "before": {"price": 74500, "list_price": 149000, "discount_rate": 0.5, "price_checked_at": "2026-10-29T18:43:31.848461+00:00"}, "after": {"price": 59600, "list_price": 149000, "discount_rate": 0.6, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/4773025", "evidence": {"file": "evidence/4773025.json", "sha256": "f4d3af67196280c44ec3cdd6ad85b87961200ba101e9b646188c8270e97da9cc"}, "observed_discount_rate": 0.6, "changed": true, "money_changed": true},
+      {"item_id": "5186941", "name": "릴렉스드 16W 코듀로이 셔츠 [브라운]", "before": {"price": 32390, "list_price": 49900, "discount_rate": 0.35090180360721446, "price_checked_at": "2026-11-02T05:19:26.086024+00:00"}, "after": {"price": 42390, "list_price": 49900, "discount_rate": 0.15050100200400807, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/5186941", "evidence": {"file": "evidence/5186941.json", "sha256": "ee175d59456d447f8462cd5483fb99e8455a78326fa902ce9efabdc6aace4356"}, "observed_discount_rate": 0.15, "changed": true, "money_changed": true},
+      {"item_id": "5205799", "name": "[시티 워커스] 8W 코듀로이 블레이저 [다크 올리브]", "before": {"price": 76890, "list_price": 109900, "discount_rate": 0.3003639672429481, "price_checked_at": "2026-10-29T07:54:04.578983+00:00"}, "after": {"price": 76890, "list_price": 109900, "discount_rate": 0.3003639672429481, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/5205799", "evidence": {"file": "evidence/5205799.json", "sha256": "2197d1bfd8c33d74055c729a4da01a8dfaa04665c4a5d6c6a07bcdaf6ff2ac11"}, "observed_discount_rate": 0.3, "changed": true, "money_changed": false},
+      {"item_id": "5215759", "name": "머슬핏 헨리넥 반팔 니트 [블랙]", "before": {"price": 32500, "list_price": 48000, "discount_rate": 0.32291666666666663, "price_checked_at": "2026-10-28T03:54:32.935667+00:00"}, "after": {"price": 31500, "list_price": 48000, "discount_rate": 0.34375, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/5215759", "evidence": {"file": "evidence/5215759.json", "sha256": "dc359976756db0e04a1eabdad8df600a137d05d92212c28c28cd8cd4df732a64"}, "observed_discount_rate": 0.34, "changed": true, "money_changed": true},
+      {"item_id": "5374160", "name": "US ARMY FATIGUE PANTS (REGULAR FIT) - GREEN", "before": {"price": 329000, "list_price": 329000, "discount_rate": 0.0, "price_checked_at": "2026-10-27T14:23:07.692481+00:00"}, "after": {"price": 329000, "list_price": 329000, "discount_rate": 0.0, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/5374160", "evidence": {"file": "evidence/5374160.json", "sha256": "8aacab9d6ec406159f8523078fcea1495b5ddd41fc6c95477195ec16fa4355fb"}, "observed_discount_rate": 0.0, "changed": true, "money_changed": false},
+      {"item_id": "5514367", "name": "헤어리 크롭 니트 카키", "before": {"price": 34300, "list_price": 49000, "discount_rate": 0.30000000000000004, "price_checked_at": "2026-11-09T10:27:48.704419+00:00"}, "after": {"price": 29400, "list_price": 49000, "discount_rate": 0.4, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/5514367", "evidence": {"file": "evidence/5514367.json", "sha256": "66e2ea5eaa502dd726c4136ec8629eba969606f28201ad210c1f22e47b70a771"}, "observed_discount_rate": 0.4, "changed": true, "money_changed": true},
+      {"item_id": "6880694", "name": "[핏더사이즈 콜라보] USAFA 퍼티그 팬츠 올리브 그린", "before": {"price": 55930, "list_price": 79900, "discount_rate": 0.30000000000000004, "price_checked_at": "2026-10-26T17:37:01.550257+00:00"}, "after": {"price": 55900, "list_price": 79900, "discount_rate": 0.3003754693366708, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/6880694", "evidence": {"file": "evidence/6880694.json", "sha256": "1483c496d71cb96ade7fe3a836f1df4e343c32e1f774022fd58163c40a5a6d32"}, "observed_discount_rate": 0.3, "changed": true, "money_changed": true},
+      {"item_id": "7014547", "name": "VTG 유틸 웹자켓_Khaki", "before": {"price": 57900, "list_price": 119900, "discount_rate": 0.5170975813177647, "price_checked_at": "2026-10-28T16:41:13.927204+00:00"}, "after": {"price": 57900, "list_price": 119900, "discount_rate": 0.5170975813177647, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/7014547", "evidence": {"file": "evidence/7014547.json", "sha256": "acd98a2c25ce635f5360c2d668816a3f02d49c8a740283fe9fb669bb6e530bbd"}, "observed_discount_rate": 0.52, "changed": true, "money_changed": false},
+      {"item_id": "7147517", "name": "(M) SUMMER FATIGUE PANTS (GREEN M16)", "before": {"price": 279000, "list_price": 399000, "discount_rate": 0.3007518796992481, "price_checked_at": "2026-10-27T09:55:14.355852+00:00"}, "after": {"price": 223500, "list_price": 399000, "discount_rate": 0.4398496240601504, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/7147517", "evidence": {"file": "evidence/7147517.json", "sha256": "32e4b828f2b8739ce6ee5c0751d576382443d9872c142037a0adfa64c0bcdc74"}, "observed_discount_rate": 0.44, "changed": true, "money_changed": true},
+      {"item_id": "7243520", "name": "워시드 퍼티그 워크 팬츠_3Color", "before": {"price": 49900, "list_price": 79900, "discount_rate": 0.3754693366708386, "price_checked_at": "2026-10-26T17:20:54.638850+00:00"}, "after": {"price": 49900, "list_price": 79900, "discount_rate": 0.3754693366708386, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/7243520", "evidence": {"file": "evidence/7243520.json", "sha256": "1f809ac71c50085a2670f80cd8664a51ca40b3d1fc943143fd0794f518b5c456"}, "observed_discount_rate": 0.38, "changed": true, "money_changed": false},
+      {"item_id": "7398400", "name": "더 시티 체크셔츠 (브라운)", "before": {"price": 39900, "list_price": 73000, "discount_rate": 0.45342465753424654, "price_checked_at": "2026-10-26T22:08:14.447105+00:00"}, "after": {"price": 43800, "list_price": 73000, "discount_rate": 0.4, "price_checked_at": "2026-11-25"}, "source_url": "https://www.musinsa.com/products/7398400", "evidence": {"file": "evidence/7398400.json", "sha256": "180c89008405a3dc66c0fb5f2a32ceb7dfaeb58954d3a995fc73c2e3d56564a7"}, "observed_discount_rate": 0.4, "changed": true, "money_changed": true}
+    ],
+    "score_rows_changed": 4,
+    "candidate_files": {
+      "assets.snapshot.parquet": "73386ccef502ed90358562fb1d0c7a977186dd99c0e79a8f9d9a30b91b8b377c",
+      "collection_source.json": "62cf2c9783b5b5463c7326f56bd390d7efc01a4fcc5149bcf888614b33f5d639",
+      "faiss.index": "ab879638471ee4b7eb60227d7f257affbaf4dd9c07e5daf44958bd1eee61fefd",
+      "items.parquet": "78ee013c64fd22b031de8b67198f1a813f5dcf3af091f6c4e2f36a8da694b494",
+      "item_embeddings.npy": "d6331696b23f2adec84c3102b1f33b46d1bc9cd0fddcbda6d6bd065f95435f10",
+      "item_ids.json": "48b70a65a5d8dd4c61d9a4f8f34f1892e6954e281a53d7faf947056080faa522",
+      "item_neighbors.parquet": "966a52f42d8fe2f0ca6a1f55d5faf3e468c99bd595d67c466a568d5b40c94b12",
+      "item_persona_scores.parquet": "d3920c063f23ea389c3a05ce7681644175751f13ba90a50dd4a5e8b2926c4cf3",
+      "manifest.json": "29a021f45b70ce7e6aa9f6db9f99065d23a48cf3534dc1669fc6478899a90b79",
+      "persona_centroids.npy": "2ab676957e40351a162d11ab6c839fb558e53878bee62f3219589952fe4e473e",
+      "persona_registry.json": "8640cb27d751178bca7cf9d07a11e9d768a00aa7cca5a4dc5da39e680b8d33fd",
+      "persona_representatives.json": "e1fce2699b69c35372fd98d2e3ae1acd223e85c5119fb9f7a9d697fde4ed4421",
+      "price_changes.json": "e171b3d0710d25076e28bead732d1406494a8c0c029b92f7ae750d4fe08505b9"
+    },
+    "bytes": {
+      "catalog": 69159392,
+      "input_evidence": 30210,
+      "job_state": 140040911
+    }
+  },
+  "browser_defect": {
+    "old_board_catalog": "v20261119-2200",
+    "new_swap_catalog": "v20261125-0215",
+    "anchor_still_old_price": true,
+    "new_alternatives_visible": 6,
+    "mixed_displayed_item_sum": 147650,
+    "server_new_catalog_total": 139750,
+    "total_mismatch": true
+  },
+  "browser_after": [
+    {
+      "name": "catalog mismatch invalidates old board and alternatives, refreshes then swaps",
+      "pass": true,
+      "anchor": "2383006",
+      "anchor_price": 55300,
+      "sum": 179700,
+      "delta": 14000
+    }
+  ],
+  "preservation": {
+    "services": true,
+    "volumes": true,
+    "local": true,
+    "hashes": true,
+    "ai_counters": true,
+    "ai_modes": true,
+    "catalog": true,
+    "public_auth_checks": true
+  },
+  "role_baseline": {
+    "minio": {
+      "deployment": "91b3e913-7842-4274-a6b7-0e92c92d529c",
+      "image": "sha256:fc14119f9f04c6825e9a944c04dbb537ed9ccabec1ee247741b9395b631f8742",
+      "status": "SUCCESS"
+    },
+    "simulator": {
+      "deployment": "d278e715-5b5b-41c7-ac6b-5b8651385ea3",
+      "image": "sha256:90efd6743a03ff4ee4f70f41049ebaa250783bac220e54cfd351af197a7fdfca",
+      "status": "SUCCESS"
+    },
+    "rec-models": {
+      "deployment": "936b760a-a69f-4f5e-b367-b44830d46f81",
+      "image": "sha256:1220191bc615110e2c6e6d34e7c67e9fe80307f540fbd80cf9c1aa991c7a671e",
+      "status": "SUCCESS"
+    },
+    "ct-pipeline": {
+      "deployment": "bbb5a5e9-44fd-4b78-b3c4-18d4ce8d3ab7",
+      "image": "sha256:63bc61b6f504576bd132e562bf491db88cfe98ff5f78ca413295e6665587d7f4",
+      "status": "SUCCESS"
+    },
+    "dashboard": {
+      "deployment": "9b89f7eb-0ebf-46d8-b50e-8164326d9df0",
+      "image": "sha256:f291b0cd1a098abcd074ee0d7ca2ec8483a150742c0252eee11dc28cef1ac181",
+      "status": "SUCCESS"
+    },
+    "api-gateway": {
+      "deployment": "af8885a2-910b-449e-8bf4-acb5006ec03d",
+      "image": "sha256:ccb958a1d8ce0a245be5716a71ae1d37f10316e8937b24636509037efd58d2b0",
+      "status": "SUCCESS"
+    },
+    "frontend": {
+      "deployment": "9028fa64-cf43-4295-8a45-5085331c4955",
+      "image": "sha256:fc6e24192da51b4927d0d0551498617d6a3347b9e00b7ec4fa644962d2ad1c17",
+      "status": "SUCCESS"
+    },
+    "redis": {
+      "deployment": "e8eaf66d-e26b-42d9-b09e-fd3338b7ed96",
+      "image": "sha256:d7152888c1b25c4c3d6285abd671fc3d41a98e50cc98afa42d148418106fba72",
+      "status": "SUCCESS"
+    },
+    "search-engine": {
+      "deployment": "4a8cf578-66d6-46fa-a908-3bfe4ef3366f",
+      "image": "sha256:fe45cfa32638e48a44fb9f249a63fb0f13faa71f7051eb9e2c2c309291f6a9bd",
+      "status": "SUCCESS"
+    }
+  },
+  "candidate_role_images": {
+    "rec-models": {
+      "image": "sha256:1e96797e2a30a94f46291b98efb5a5133a3e313ff62d77028c0a6710c0c20945",
+      "files_checked": 73,
+      "matched": true
+    },
+    "search-engine": {
+      "image": "sha256:0dc0c960b0070aedb20d9b1562647b52399aa18c642e19165bf72f85ac132aea",
+      "files_checked": 73,
+      "matched": true
+    },
+    "api-gateway": {
+      "image": "sha256:1afca28d4fe066076d88429c6dae3fb81443fe63100f203385b8504ce18b0356",
+      "files_checked": 73,
+      "matched": true
+    },
+    "ct-pipeline": {
+      "image": "sha256:2ad1fc4ed11be02eb52e0b2413c6ef58fbdc33dba143f834c85ed41fd28c0138",
+      "files_checked": 73,
+      "matched": true
+    }
+  },
+  "frontend_image": "sha256:48e1e40e233ba620a8f776358beb7c5ebbf30916ba7d268838dd666bfb91684c",
+  "job_image": "sha256:5677b5b9bca785fb714bb5049cf0e3c53558313330b1e0ae4b32e6fea3490fb1",
+  "evidence": {
+    "tmp/v1-price-review-20261125/input/observations.json": "b1328e7c705cd6833704416926791ef372115216a1543cefc84a2fb4d2fcf6f0",
+    "tmp/v1-price-review-20261125/reviewed-plan.json": "e171b3d0710d25076e28bead732d1406494a8c0c029b92f7ae750d4fe08505b9",
+    "tmp/v1-price-review-20261125/comparison.json": "6ee1a09fecbd8a455ab64a928496544211a01dea89c145ac9bbe81ec8df2268b",
+    "tmp/v1-price-review-20261125/role-staging.json": "a6575c38dd1c239d20b594b694da7b238396eba64726419f70fd764f5601202f",
+    "tmp/v1-price-review-20261125/transition-before-fix.json": "9427e16f9f1fe557a95d1dcc34570382c875626f2a90b46ef65c7b0f37932dcb",
+    "tmp/v1-price-review-20261125/transition-after-fix-r2.json": "fe9cd5c45c54849d18e8d95630fac234d790c66043e57e77d849f91fd01ae014",
+    "tmp/v1-price-review-20261125/final-rollback.json": "084eac7544b2ba7d6bcb7880033a176904fb6198dbbcded57be15fc5f667dfdb",
+    "tmp/v1-price-review-20261125/http-before.json": "45211487a8acffcb09ec365d7a0d0702f72b6fee7d46b8439f8b5c1a96423a48",
+    "tmp/v1-price-review-20261125/http-after.json": "65676e8a3d5a0f573d3a8dbf036f62bf6bb13558a43e7705457044562c78f1d6",
+    "tmp/v1-price-review-20261125/http-restored.json": "cc303b04cd247d854a756aaec217112b5841899cf5074c8e5dafe537a69f68b0",
+    "tmp/v1-price-review-20261125/browser-before-fix/verification.json": "f694af4f34ca81dc0838c0e65a518edf8bf9260c4df21b9da3dcbc711e29aa44",
+    "tmp/v1-price-review-20261125/browser-after-fix/verification.json": "fdcd35ab74eb3de5d63248e1fe156f2b0c2e4da16b8b08c4e30a6f3420526871",
+    "tmp/v1-price-review-20261125/browser-after-fix-r2/verification.json": "81d15029d9fb4be5f3791e5c86cf8713cf88fb4f1500900c509cfd93fbc8c9ea",
+    "tmp/v1-price-review-20261125/frontend-tests.log": "6da0c0325c8033904d9c403aa95b8e45f066ec80f240242f296e600c34b70289",
+    "tmp/v1-price-review-20261125/frontend-build.log": "e9ff224d52ebb75e29b1d67c5861ee394ec0f5bddc69d1391c96cd9f27d9e88b",
+    "tmp/v1-price-review-20261125/frontend-bundle-match.json": "73e10c79790686da64a2908d3294cccd320785db81eca43e878bd1e1e17b1277",
+    "tmp/v1-price-review-20261125/price-tools-final-tests.log": "22f8331bf0e61c46aba4ca7787fe85860d3c08038b06a1d26703742e88a1f5e3",
+    "tmp/v1-price-review-20261125/job-linux-tests.log": "045f3849bce6d3e6f0051c3d6fc8d4e820d918a1e6aa8e1afc96964b32b67ce5",
+    "tmp/v1-price-review-20261125/job-image-runs.json": "02f17b9d3bfe2c940161f1441ceefb6dfe7821fd7e1cc5bf3a9619fcab6263c0",
+    "tmp/v1-price-review-20261125/job-base-sync.json": "9c12a922efb356f87e69b098375802c5efc1168edcfff1a26cb6c22f0823a233",
+    "tmp/v1-price-review-20261125/job-base-rollback.json": "db7a9a5012cf01a717257ad8a66ea71011f65e42709b17060c5441102924965d",
+    "tmp/v1-price-review-20261125/maintenance-package.json": "1560a1bdb8f3be595d89b23857bb2d28f19c6bceda6d8fa4c94427cfc3e9e89e",
+    "tmp/v1-price-review-20261125/functional-release.json": "9804e4a11eed5793de4fda800831a75e858e5da33870514a3bdc385375d86137",
+    "tmp/v1-price-review-20261125/production-before.json": "2cf9b00227fc44fada075655718c0dbdb981c575d7eac7e57c6cca92185b892e",
+    "tmp/v1-price-review-20261125/production-after.json": "76d47832a4bc3c78d1a67f5ca1c43531ec0ec8a0a67282c8ac855ef8e73b8a2d",
+    "tmp/v1-price-review-20261125/preservation.json": "a43bee49360eccf76760433d374f1a08e9228caa23862e32a06b1319db065bc0"
+  },
+  "report_sha256": "9114fa25c9cdab67fc59a6921550b13cb16b97006f0d1079538e0dcc74ae7ee0",
+  "limitations": [
+    "no operating price publication or functional deployment",
+    "no live scheduled Railway job",
+    "preview uses previous recorded responses",
+    "limited actual browser price sample; not all 18 cards",
+    "4 coupon-only observations retained",
+    "new photo/human quality evaluation and physical mobile pending"
+  ]
+}
