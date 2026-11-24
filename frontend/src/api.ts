@@ -1,4 +1,5 @@
 import { API_BASE, MAX_UPLOAD_BYTES } from "./config";
+import { photoFailureMessage } from './searchGuidance';
 import type {
   Meta,
   PersonaResponse,
@@ -10,8 +11,6 @@ import type {
   OnboardingRequest,
 } from "./types";
 const errors: Record<string, string> = {
-  image_embedding_unavailable:
-    "사진 검색을 사용할 수 없습니다. AI OFF에서는 검색어를 함께 입력해 주세요.",
   invalid_request: "입력 내용을 확인해 주세요.",
   preference_not_saved: "취향을 저장하지 못했습니다. 다시 시도해 주세요.",
   event_not_confirmed_saved: "활동 기록을 저장하지 못했습니다.",
@@ -24,7 +23,7 @@ export class ApiError extends Error {
     public body: Partial<Meta> & Record<string, unknown>,
   ) {
     super(
-      errors[String(body.error)] ||
+      (body.error === 'image_embedding_unavailable' ? photoFailureMessage(body) : errors[String(body.error)]) ||
         String(body.error || body.detail || `요청 실패 (${status})`),
     );
   }

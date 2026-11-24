@@ -35,6 +35,7 @@ export interface State {
   saved: boolean;
   saveStatus: string;
   results?: SearchResponse;
+  resultRatios?: Record<string, number>;
   previous: string[];
   rankUntil: number;
   order: "personal" | "similarity";
@@ -47,6 +48,7 @@ export interface State {
   trace?: Meta;
   busy: boolean;
   error: string;
+  errorCode?: string;
   notice: string;
   refresh: number;
 }
@@ -75,7 +77,7 @@ export function initialState(user: string): State {
 export type Action =
   | { type: "patch"; value: Partial<State> }
   | { type: "controls"; value: Partial<Controls> }
-  | { type: "results"; value: SearchResponse }
+  | { type: "results"; value: SearchResponse; ratios?: Record<string, number> }
   | { type: "board"; value: OutfitResponse }
   | { type: "swap"; value: SwapResponse; key: string }
   | { type: "replace"; item: Item; slot: Slot };
@@ -87,6 +89,7 @@ export function reducer(state: State, action: Action): State {
     return {
       ...state,
       results: action.value,
+      resultRatios: { ...(action.ratios || state.ratios) },
       previous: visibleItems(state).map((i) => i.item_id),
       rankUntil: Date.now() + RANK_MS,
       trace: action.value,

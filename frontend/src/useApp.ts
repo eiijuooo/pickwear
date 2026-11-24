@@ -40,6 +40,7 @@ export function useApp() {
     patch({
       busy: false,
       error: error instanceof Error ? error.message : "처리 실패",
+      errorCode: error instanceof ApiError ? String(error.body?.error || '') : undefined,
       ...(error instanceof ApiError
         ? { trace: error.body as typeof s.trace }
         : {}),
@@ -113,6 +114,7 @@ export function useApp() {
           dispatch({
             type: state.screen === "board" ? "board" : "results",
             value: response,
+            ratios: { ...state.ratios },
           } as Parameters<typeof reducer>[1]);
       } catch (e) {
         if (job.current()) {
@@ -151,8 +153,8 @@ export function useApp() {
       }
     } catch (e) {
       if (revision === saveRevision.current) preferencePending.current = false;
-      patch({ saveStatus: "저장 실패 · 다시 저장해 주세요" });
       fail(e);
+      patch({ saveStatus: "저장 실패 · 다시 저장해 주세요", errorCode: 'preference_not_saved' });
     } finally {
       saving.current = false;
       if (pending.current) {

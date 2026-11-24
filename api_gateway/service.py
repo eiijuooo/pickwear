@@ -18,7 +18,7 @@ from search_engine.config import modes_from_env
 from search_engine.retrieval import category_match,color_match,recent_key
 from api_gateway.features import Features,RECOMMEND_TTL
 from api_gateway import explanation_evidence
-from api_gateway.transport import InternalClient,DependencyUnavailable,VersionMismatch,SEARCH_TIMEOUT,REC_TIMEOUT
+from api_gateway.transport import InternalClient,DependencyUnavailable,VersionMismatch,SearchUnavailable,SEARCH_TIMEOUT,REC_TIMEOUT
 
 BLEND_BASE=0.08
 BLEND_RANGE=0.32
@@ -93,6 +93,11 @@ class GatewayService:
             work.pipe.trace.extend({**t,"service":which} for t in result.get("trace",[]))
             work.degraded.update(result.get("degraded",[]))
             return {k:v for k,v in result.items() if k not in ("trace","request_id","catalog_version","degraded")}
+        except SearchUnavailable as error:
+            work.pipe.trace.append({'stage':which,'source':'fallback','status':'failed','in':1,'out':0,
+                'ms':(perf_counter()-start)*MILLISECONDS,'note':'image_embedding_unavailable'})
+            work.pipe.trace.extend({**row,'service':which} for row in error.details.get('trace',[]))
+            raise
         except DependencyUnavailable as error:
             work.pipe.trace.append({"stage":which,"source":"fallback","status":"failed","in":1,"out":0,
                 "ms":(perf_counter()-start)*MILLISECONDS,"note":"catalog_version_mismatch" if isinstance(error,VersionMismatch) else "dependency_unavailable"});raise
@@ -151,6 +156,9 @@ class GatewayService:
                     if row['stage'] in ('search','features'):row['parallel_group']='search_and_features'
             else:result=await self.internal("search","/search",payload,work)
         except VersionMismatch:raise GatewayError(503,"catalog_version_mismatch",{"upload_id":upload_id,"ai":await self.search_ai_count(work)})
+        except SearchUnavailable:
+            work.degraded.add('search')
+            raise GatewayError(503,'image_embedding_unavailable',{'upload_id':upload_id,'ai':await self.search_ai_count(work)}) from None
         except DependencyUnavailable:
             work.degraded.add("search");raise GatewayError(503,"검색을 일시적으로 사용할 수 없습니다",{"upload_id":upload_id,"ai":await self.search_ai_count(work)})
         result["ai"]={**result.get("ai",{}),**await self.search_ai_count(work)}

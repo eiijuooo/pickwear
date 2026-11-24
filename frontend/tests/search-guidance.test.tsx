@@ -1,0 +1,51 @@
+import { cleanup, render } from '@testing-library/react';
+import { afterEach, expect, it } from 'vitest';
+import { ApiError } from '../src/api';
+import { discountPercent } from '../src/Card';
+import { SearchGuidance, ResultPreferences } from '../src/SearchContext';
+import { initialState, reducer } from '../src/state';
+import type { SearchResponse } from '../src/types';
+const result: SearchResponse = {request_id:'r',catalog_version:'v',search_mode:'hybrid',
+  parsed_query:{raw:'카키 바지 주말 산책',category_l1:'pants',colors:['khaki'],residual:'주말 산책',sources:{colors:'rule'}},
+  ai:{records:[{point:'A4',failure_category:'timeout',status:'fail'}]},
+  trace:[{stage:'Q3',status:'fallback'},{stage:'Q6',conditions:{filters:{},ranking:{category_l1:'pants',colors:['khaki']},ignored:{}}}]};
+afterEach(cleanup);
+it('formats API discount fractions as percentages without inventing a score',()=>{
+  expect(discountPercent(.30000000000000004)).toBe('30%');
+  expect(discountPercent(.45110220440881765)).toBe('45.1%');
+});
+it('distinguishes rank-only color/category from hard filters and preserves residual',()=>{
+  const ui=render(<SearchGuidance result={result}/>);
+  expect(ui.getByText('필수 조건').parentElement?.textContent).toContain('추가 조건 없음');
+  expect(ui.getByText('순위에 반영').parentElement?.textContent).toContain('바지 · 카키');
+  expect(ui.getByText(/별도 조건으로 해석하지/).textContent).toContain('주말 산책');
+  expect(ui.getByText(/보조 해석 시간이/)).toBeTruthy();
+});
+it('does not invent conditions for historical responses without Q6 metadata',()=>{
+  const ui=render(<SearchGuidance result={{...result,trace:[]}}/>);
+  expect(ui.getByText(/필터·순위 구분 정보가 없어요/)).toBeTruthy();
+  expect(ui.queryByText('필수 조건')).toBeNull();
+});
+it('shows relaxation without presenting the relaxed condition as a current filter',()=>{
+  const ui=render(<SearchGuidance result={{...result,trace:[{stage:'Q6',relaxed:['gender','season'],conditions:{filters:{price_max:60000},ranking:{},ignored:{fit:'over'}}}]}}/>);
+  expect(ui.getByText('필수 조건').parentElement?.textContent).toContain('60,000원 이하');
+  expect(ui.getByText(/완화한 조건/).textContent).toContain('대상·계절');
+  expect(ui.getByText(/꺼져 있는 조건/).textContent).toContain('오버핏');
+});
+it.each([['ai_call_limit','한도'],['permission','연결'],['timeout','늦어'],['ai_disabled','꺼져'],['unknown','분석할 수 없어요']])('photo error %s gives an evidence-based next action',(reason,word)=>{
+  const error=new ApiError(503,{error:'image_embedding_unavailable',trace:[{stage:'Q4',status:'fallback',failure_reason:reason}]});
+  expect(error.message).toContain(word);expect(error.message).toContain('사진을 빼고');
+  if(reason!=='ai_disabled')expect(error.message).not.toContain('꺼져');
+});
+it('applied taste remains tied to old results while new preferences save',()=>{
+  let state=initialState('user');state.ratios={first:100,second:0};
+  state=reducer(state,{type:'results',value:result,ratios:{...state.ratios}});
+  state=reducer(state,{type:'patch',value:{ratios:{first:0,second:100},saveStatus:'저장 중…'}});
+  state.personas=[{key:'first',name:'유형 1',description:'',profile:{}},{key:'second',name:'유형 2',description:'',profile:{}}];
+  const ui=render(<ResultPreferences state={state} open={()=>{}}/>);
+  expect(ui.getByText('유형 1 100%')).toBeTruthy();
+  expect(ui.getByRole('status').textContent).toContain('이전 결과 표시 중');
+  state=reducer(state,{type:'results',value:result,ratios:{...state.ratios}});
+  ui.rerender(<ResultPreferences state={state} open={()=>{}}/>);
+  expect(ui.getByText('유형 2 100%')).toBeTruthy();
+});

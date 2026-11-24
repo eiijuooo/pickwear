@@ -8,11 +8,19 @@ import { Board } from "./Board";
 import { Preferences } from "./Preferences";
 import { Icon, personaSummary } from "./visuals";
 import { TracePanel } from "./TracePanel";
+import { SearchGuidance, ResultPreferences } from './SearchContext';
 export default function App() {
   const app = useApp(),
     { s, patch, dispatch } = app;
   const [rankVisible, setRankVisible] = useState(false);
   const upload = useRef(new Latest());
+  const searchInput = useRef<HTMLInputElement>(null);
+  const removePhoto = () => {
+    upload.current.cancel();
+    dispatch({type:'controls',value:{image:undefined,imageName:undefined}});
+    patch({error:'',screen:'find'});
+    searchInput.current?.focus();
+  };
   useEffect(() => {
     document.title = APP_NAME;
   }, []);
@@ -32,7 +40,7 @@ export default function App() {
           <a className="brand" href="/">{APP_NAME}</a>
           <div className="searchbox" role="search">
             <Icon name="search" />
-            <input aria-label="찾고 싶은 옷" placeholder="어떤 옷을 찾고 있나요?" maxLength={200} value={s.controls.query}
+            <input ref={searchInput} aria-label="찾고 싶은 옷" placeholder="어떤 옷을 찾고 있나요?" maxLength={200} value={s.controls.query}
               onChange={e=>{dispatch({type:"controls",value:{query:e.target.value}});patch({screen:"find"});}} />
             <button className="icon-button" aria-label="검색어 지우기" onClick={()=>dispatch({type:"controls",value:{query:""}})}>×</button>
             <label className="upload" title="사진으로 찾기"><Icon name="image" /><input aria-label="사진 올리기" type="file" accept="image/jpeg,image/png"
@@ -76,11 +84,12 @@ export default function App() {
         {s.error && (
           <div role="alert" className="error">
             {s.error}
-            <button
+            {s.controls.image && s.errorCode === 'image_embedding_unavailable' ? <button onClick={removePhoto}>사진 빼고 검색어 입력</button>
+            : s.errorCode === 'preference_not_saved' ? <button onClick={()=>void app.save()}>취향 다시 저장</button> : <button
               onClick={() => patch({ refresh: s.refresh + 1, error: "" })}
             >
               다시 시도
-            </button>
+            </button>}
           </div>
         )}
         {s.busy && (
@@ -91,7 +100,7 @@ export default function App() {
         {s.screen === "find" && <>
                 <div className="section-title">
                   <div>
-                    <h1>{s.controls.query ? `“${s.controls.query}” 검색 결과` : s.controls.image ? "사진 검색 결과" : "나를 위한 옷"} <span className="result-count">{s.results ? `${items.length}개` : "조회 중"}</span></h1>
+                    <h1>{s.controls.query ? `“${s.controls.query}” 검색 결과` : s.controls.image ? "사진 검색 결과" : "나를 위한 옷"} <span className="result-count">{s.results ? `${items.length}개` : s.error ? "검색 중단" : "조회 중"}</span></h1>
                     <p className="subtitle">옷 하나를 고르면 {money(s.controls.budget)} 안에서 코디를 이어 드려요.</p>
                   </div>
                                     {s.results?.similarity_results && (
@@ -111,6 +120,8 @@ export default function App() {
                     </div>
                   )}
                 </div>
+          <ResultPreferences state={s} open={()=>patch({drawer:true})}/>
+          {s.results && <SearchGuidance result={s.results}/>}
         </>}
         <div className={s.screen === "board" ? "board-page" : "layout"}>
           <div>
@@ -187,7 +198,7 @@ export default function App() {
               </section>
             )}
           </div>
-          {s.screen === "find" && <div className="find-aside"><TracePanel meta={s.trace} /><section className="taste-summary"><h2>반영된 취향</h2><p>{personaSummary(s.personas,s.ratios) || "취향을 불러오는 중입니다."}</p><button onClick={()=>patch({drawer:true})}>내 취향 조정하기</button></section><p className="muted">가격은 확인 시점의 값이에요. 구매 전 판매처에서 최종 가격을 확인해 주세요.</p></div>}
+          {s.screen === "find" && <div className="find-aside"><TracePanel meta={s.trace} /><p className="muted">가격은 확인 시점의 값이에요. 구매 전 판매처에서 최종 가격을 확인해 주세요.</p></div>}
         </div>
       </main>
       <footer>

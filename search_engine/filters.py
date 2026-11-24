@@ -1,5 +1,6 @@
 """Q6: exactly the SPEC filters, relaxation order, and weights."""
 from search_engine.retrieval import category_match, color_match, recent_key
+from search_engine.condition_summary import condition_summary
 
 CATEGORY_BONUS = 0.15
 COLOR_BONUS = 0.10
@@ -59,4 +60,5 @@ def rank_candidates(candidates, catalog, parsed, modes, top_k, search_mode, targ
         scored.append({**row, "score": base + sum(bonuses.values()), "score_components": {"base": base, **bonuses}})
     scored.sort(key=lambda row: (-row["score"], -recent_key(catalog.items[row["item_id"]]), row["item_id"]))
     return scored[:top_k], {"relaxed": relaxed, "eligible": len(scored), "joint_filter_applied": joint_applied,
-                           "audience_source": "rule" if parsed["gender"] else "request" if target_audience else "absent"}
+                           "audience_source": "rule" if parsed["gender"] else "request" if target_audience else "absent",
+                           "conditions": condition_summary(parsed, modes, gender, use_gender, use_season, joint_applied)}

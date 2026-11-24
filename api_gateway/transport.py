@@ -11,6 +11,10 @@ MAX_ATTEMPTS=2
 
 
 class DependencyUnavailable(RuntimeError):pass
+class SearchUnavailable(DependencyUnavailable):
+    def __init__(self, details):
+        super().__init__('image_embedding_unavailable')
+        self.details = {key: details[key] for key in ('error', 'trace') if key in details}
 class VersionMismatch(DependencyUnavailable):pass
 class InternalRejected(ValueError):
     def __init__(self,status,reason):self.status,self.reason=status,reason;super().__init__(reason)
@@ -41,6 +45,8 @@ class InternalClient:
                 except ValueError:raise DependencyUnavailable("invalid_internal_response") from None
                 if not isinstance(value,dict):raise DependencyUnavailable("invalid_internal_response")
                 if value.get("catalog_version")!=version:raise VersionMismatch("catalog_version_mismatch")
+                if path == '/search' and response.status_code == 503 and value.get('error') == 'image_embedding_unavailable':
+                    raise SearchUnavailable(value)
                 if response.status_code>=500:raise DependencyUnavailable(value.get("error","dependency_failed"))
                 if response.status_code!=200:raise InternalRejected(response.status_code,value.get("error","internal_request_rejected"))
                 value["internal_attempts"]=attempt+1
@@ -49,7 +55,7 @@ class InternalClient:
                     'response_decode_ms':(perf_counter()-started)*1000,'remote_server_timing':response.headers.get('server-timing'),
                     'upstream_request_id':value.get('request_id')}
                 return value
-            except VersionMismatch:raise
+            except (VersionMismatch, SearchUnavailable):raise
             except asyncio.TimeoutError:
                 # wait_for consumed the entire remaining shared budget. A
                 # positive wall-clock remainder (timer resolution/clock drift)

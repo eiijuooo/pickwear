@@ -3,6 +3,7 @@ import { useState } from "react";
 import { api, imageUrl } from "./api";
 import type { Item } from "./types";
 export const money = (n: number) => n.toLocaleString("ko-KR") + "원";
+export const discountPercent = (value: number) => new Intl.NumberFormat('ko-KR', {style:'percent',maximumFractionDigits:1}).format(value);
 const reasons: Record<string, string> = {
   cold_start_persona: "기본 취향과 어울리는 옷",
   recent_click: "최근 본 옷과 비슷",
@@ -97,6 +98,11 @@ export function Card({
         {item.reason && (
           <span className="chip">{reasons[item.reason] || displayLabel(item.reason)}</span>
         )}
+        {item.personal_components && <div className="personal-evidence">
+          {typeof item.discount_rate === 'number' && <p>할인율 {discountPercent(item.discount_rate)} · 가격 확인 시점 기준</p>}
+          {typeof item.personal_components.persona_norm === 'number' && <p>후보 내 취향 점수 {item.personal_components.persona_norm.toFixed(3)}</p>}
+          <small>서버 계산 · 같은 후보 내 상대값</small>
+        </div>}
         <div className="score-preview">{item.score_components ? <ScoreBars values={item.score_components} /> : <small>세부 점수 미제공</small>}</div>
         <details>
           <summary>점수와 이유</summary>

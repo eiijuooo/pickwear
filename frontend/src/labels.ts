@@ -1,5 +1,6 @@
 // Presentation only. Raw codes remain in the detailed response view.
 const LABELS:Record<string,string>={
+ base:'기본 검색 점수',category:'분류 가산',color:'색상 가산',fit:'핏 가산',season:'계절 가산',
  fallback_persona:'취향 기반 대체 추천',persona_fit:'취향 적합도',
  session_interest_match:'관심 종류와 일치',mab_exploration:'새로운 발견',
  bandit_reward_exploration:'반응 기록을 반영한 탐색',
