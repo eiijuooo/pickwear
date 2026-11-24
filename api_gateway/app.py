@@ -28,6 +28,7 @@ from api_gateway.service import GatewayService,GatewayError,Work
 from api_gateway.storage import Images,HTTP_CACHE_SECONDS
 from api_gateway import accounts
 from api_gateway import outfit_service
+from api_gateway.catalog_client import require_swap_guard, CAPABILITY_HEADER
 from api_gateway import admin,observations
 from api_gateway.admin_catalog import catalog_summary
 from common.outfit_schema import OutfitRequest,OutfitSwapRequest
@@ -85,7 +86,7 @@ def create_app(service=None):
         try:
             if request.method=="OPTIONS" and origin in origins:
                 response=respond(request,{"preflight":True})
-                response.headers.update({"Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type"})
+                response.headers.update({"Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type,"+CAPABILITY_HEADER})
                 return cors(response)
             if request.method=="POST":
                 body=bytearray()
@@ -144,7 +145,9 @@ def create_app(service=None):
             elif path=="/api/events":result=await accounts.event(svc,payload,work)
             elif path=="/api/explain-results":result=await accounts.explain(svc,payload,work)
             elif path=='/api/budget-set':result=await outfit_service.budget_set(svc,payload,work)
-            elif path=='/api/outfit/swap':result=await outfit_service.swap(svc,payload,work)
+            elif path=='/api/outfit/swap':
+                require_swap_guard(request.headers,svc.catalog.manifest)
+                result=await outfit_service.swap(svc,payload,work)
             else:result=await svc.search(payload,work,path=="/api/personalized-search")
         except (ValueError,ValidationError):raise GatewayError(422,"invalid_request") from None
         if path not in ("/api/search","/api/personalized-search"):

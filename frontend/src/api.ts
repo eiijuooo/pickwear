@@ -10,6 +10,8 @@ import type {
   OnboardingResponse,
   OnboardingRequest,
 } from "./types";
+const CATALOG_GUARD_HEADER = 'X-Catalog-Guard';
+const CATALOG_GUARD_VERSION = '1';
 const errors: Record<string, string> = {
   invalid_request: "입력 내용을 확인해 주세요.",
   preference_not_saved: "취향을 저장하지 못했습니다. 다시 시도해 주세요.",
@@ -37,7 +39,8 @@ export async function request<T>(
   try {
     response = await fetch(API_BASE + path, {
       method: body === undefined ? "GET" : "POST",
-      headers: body === undefined ? {} : { "Content-Type": "application/json" },
+      headers: body === undefined ? {} : { "Content-Type": "application/json",
+        ...(path === '/api/outfit/swap' ? { [CATALOG_GUARD_HEADER]: CATALOG_GUARD_VERSION } : {}) },
       body: body === undefined ? undefined : JSON.stringify(body),
       signal,
     });
