@@ -27,6 +27,8 @@ export function photoFailureReason(meta?: Partial<Meta>) {
 export function photoFailureMessage(meta?: Partial<Meta>) {
   const reason = photoFailureReason(meta);
   if (reason === 'ai_call_limit') return '사진 검색 이용 한도에 도달했어요. 사진을 빼고 검색어로 계속 찾을 수 있어요.';
+  if (reason === 'provider_transport_or_server')
+    return '사진 분석 서비스 연결이 불안정해요. 사진을 빼고 검색어로 계속 찾을 수 있어요.';
   if (['permission', 'key_authentication', 'ai_not_configured'].includes(reason))
     return '사진 분석 서비스 연결을 확인해야 해요. 사진을 빼고 검색어로 계속 찾을 수 있어요.';
   if (['timeout', 'deadline_exhausted'].includes(reason))
@@ -38,6 +40,9 @@ export function searchGuidance(result: SearchResponse) {
   const q6 = result.trace.find(t => t.stage === 'Q6');
   const conditions = object(q6?.conditions), parsed = result.parsed_query || {};
   const q3 = result.trace.find(t => t.stage === 'Q3');
+  const q4 = result.trace.find(t => t.stage === 'Q4');
+  const q5 = result.trace.find(t => t.stage === 'Q5');
+  const vectorInputs = Array.isArray(q4?.vector_inputs) && q5?.source === 'index' ? q4.vector_inputs : [];
   const a4 = Array.isArray(result.ai?.records) ? result.ai.records.map(object).filter(r => r.point === 'A4') : [];
   const timeout = a4.some(r => r.failure_category === 'timeout') || q3?.note === 'deadline_exhausted';
   const fallback = q3?.status === 'fallback';
@@ -48,6 +53,9 @@ export function searchGuidance(result: SearchResponse) {
     ignored: conditionList(conditions.ignored), relaxed: conditionWords(q6?.relaxed),
     preferred: conditionWords(parsed.preferred_terms), avoid: conditionWords(parsed.avoid_terms),
     residual: unresolved && typeof parsed.residual === 'string' ? parsed.residual.trim() : '',
-    fallback: fallback ? timeout ? '보조 해석 시간이 초과되어 읽힌 조건으로 검색했어요.' : '보조 해석을 사용하지 못해 읽힌 조건으로 검색했어요.' : '',
+    textVectorUsed: vectorInputs.includes('text'),
+    photoOmitted: result.search_mode === 'keyword' &&
+      (Array.isArray(q4?.input_types) ? q4.input_types.includes('image') : q4?.in === 2 && q4.status === 'fallback'),
+    fallback: fallback ? timeout ? '검색어 해석이 늦어, 확인된 조건으로 결과를 찾았어요.' : '검색어의 추가 해석 없이 확인된 조건으로 결과를 찾았어요.' : '',
   };
 }

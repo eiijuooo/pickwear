@@ -18,13 +18,21 @@ it('distinguishes rank-only color/category from hard filters and preserves resid
   const ui=render(<SearchGuidance result={result}/>);
   expect(ui.getByText('필수 조건').parentElement?.textContent).toContain('추가 조건 없음');
   expect(ui.getByText('순위에 반영').parentElement?.textContent).toContain('바지 · 카키');
-  expect(ui.getByText(/별도 조건으로 해석하지/).textContent).toContain('주말 산책');
-  expect(ui.getByText(/보조 해석 시간이/)).toBeTruthy();
+  expect(ui.getByText(/별도 해석 안 됨/).textContent).toContain('주말 산책');
+  expect(ui.getByText(/검색어 해석이 늦어/)).toBeTruthy();
 });
 it('does not invent conditions for historical responses without Q6 metadata',()=>{
   const ui=render(<SearchGuidance result={{...result,trace:[]}}/>);
-  expect(ui.getByText(/필터·순위 구분 정보가 없어요/)).toBeTruthy();
+  expect(ui.getByText(/필터·순위 구분 정보 없음/)).toBeTruthy();
   expect(ui.queryByText('필수 조건')).toBeNull();
+  expect(ui.queryByText(/문장 전체/)).toBeNull();
+});
+it('only claims text vector use when both Q4 inputs and actual Q5 index use confirm it',()=>{
+  const trace=[...result.trace,{stage:'Q4',vector_inputs:['text','image']},{stage:'Q5',source:'index'}];
+  const ui=render(<SearchGuidance result={{...result,trace}}/>);
+  expect(ui.getByText(/문장 전체를 유사도/)).toBeTruthy();
+  ui.rerender(<SearchGuidance result={{...result,trace:trace.map(t=>t.stage==='Q5'?{stage:'Q5',source:'fallback'}:t)}}/>);
+  expect(ui.queryByText(/문장 전체/)).toBeNull();
 });
 it('does not claim a failed combined-input vector was used in keyword results',()=>{
   const ui=render(<SearchGuidance result={{...result,search_mode:'keyword',trace:[...result.trace,{stage:'Q4',in:2,status:'fallback'}]}}/>);

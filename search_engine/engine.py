@@ -19,7 +19,8 @@ from search_engine import parallel_ai
 MIN_RESIDUAL_WORDS = 2
 PUBLIC_EMBEDDING_FAILURES = frozenset(('ai_call_limit', 'ai_disabled', 'ai_not_configured',
     'redis_limit_unavailable', 'deadline_exhausted', 'provider_busy', 'timeout', 'permission',
-    'key_authentication', 'quota', 'output_schema', 'model_contract_mismatch', 'ai_not_allowed'))
+    'key_authentication', 'quota', 'output_schema', 'model_contract_mismatch', 'ai_not_allowed',
+    'provider_transport_or_server'))
 PROMPT_DIR = Path(__file__).resolve().parents[1] / "common/prompts"
 AI_FAILURES = (ai_gateway.AIUnavailable, ai_gateway.AIInvalidOutput, ValueError, TimeoutError, OSError)
 ALLOWED_Q3 = {"categories_l2": set(L2_PARENT), "colors": set(COLOR_QUERY_TERMS),
@@ -113,6 +114,9 @@ class SearchEngine:
                 return None, reason if reason in PUBLIC_EMBEDDING_FAILURES else "embedding_unavailable"
         vector, reason = pipeline.step("Q4", "벡터화", int(bool(request.query.strip())) + int(image is not None),
                                        "fallback", embed, lambda pair: int(pair[0] is not None))
+        input_types = (['text'] if request.query.strip() else []) + (['image'] if image is not None else [])
+        pipeline.trace[-1].update(input_types=input_types,
+            vector_inputs=input_types if vector is not None and self.catalog.ids else [])
         if vector is None or not self.catalog.ids:
             pipeline.trace[-1].update(source="fallback", status="fallback", note=reason or "empty_vector_index")
             pipeline.trace[-1]['failure_reason'] = reason or 'empty_vector_index'

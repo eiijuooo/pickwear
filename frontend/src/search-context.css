@@ -1,5 +1,6 @@
-.search-guidance,.result-preferences{border:1px solid #dbe3df;border-radius:16px;padding:16px 20px;margin:0 0 16px;background:#f3f7f5;overflow-wrap:anywhere}
-.search-guidance p,.result-preferences p{margin:6px 0;font-size:14px;line-height:1.6}
+.search-guidance,.result-preferences{border:1px solid #dbe3df;border-radius:16px;padding:12px 16px;margin:0 0 12px;background:#f3f7f5;overflow-wrap:anywhere}
+.search-guidance p,.result-preferences p{margin:4px 0;font-size:14px;line-height:1.5}
+.search-guidance details{font-size:13px;margin-top:4px}
 .search-guidance strong,.result-preferences strong{font-size:16px}
 .condition-lines{display:flex;gap:8px 28px;flex-wrap:wrap}
 .condition-lines b{margin-right:8px;color:#39594e}
@@ -9,4 +10,4 @@
 .result-preferences .save-status{color:#39594e;font-size:13px}
 .personal-evidence{margin:12px 0;font-size:13px;color:#39594e}
 .personal-evidence p{margin:4px 0;line-height:1.5}
-@media(max-width:600px){.search-guidance,.result-preferences{padding:14px;border-radius:12px}.result-preferences{align-items:stretch;flex-direction:column;gap:8px}.result-preferences>button{align-self:flex-start}.condition-lines{display:block}}
+@media(max-width:600px){.search-guidance,.result-preferences{padding:10px 12px;border-radius:12px}.result-preferences{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}.result-preferences>button{padding:9px;font-size:13px}.result-preferences small{font-size:12px}.result-preferences .applied-ratios{font-size:13px}.condition-lines{display:block}}

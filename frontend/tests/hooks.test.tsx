@@ -53,6 +53,60 @@ afterEach(() => {
   vi.useRealTimers();
 });
 describe("interaction boundaries", () => {
+  it("retains late restored server ratios without replacing a pending failed edit", async () => {
+    let restore!: (value: Awaited<ReturnType<typeof api.features>>) => void;
+    vi.mocked(api.features).mockImplementationOnce(()=>new Promise(resolve=>{restore=resolve;}));
+    vi.mocked(api.select).mockRejectedValueOnce(new Error('storage unavailable'));
+    const {result}=renderHook(()=>useApp());
+    await waitFor(()=>expect(result.current.s.ratios).toEqual({a:100}));
+    act(()=>result.current.ratios({c:100}));
+    await waitFor(()=>expect(result.current.s.saveStatus).toContain('실패'));
+    await act(async()=>restore({...meta,persona_source:'stored',features:{persona_scores:{b:100}}}));
+    await waitFor(()=>expect(result.current.s.results).toBeTruthy());
+    expect(result.current.s.ratios).toEqual({c:100});
+    expect(result.current.s.resultRatios).toEqual({b:100});
+    expect(result.current.s.saveStatus).toContain('실패');
+  });
+  it("uses response-declared defaults when stored preferences could not be read", async () => {
+    vi.mocked(api.features).mockResolvedValueOnce({...meta,persona_source:'stored',features:{persona_scores:{b:100}}});
+    vi.mocked(api.recommend).mockResolvedValueOnce({...meta,persona_source:'default',degraded:['redis'],recommendations:[]});
+    const {result}=renderHook(()=>useApp());
+    await waitFor(()=>expect(result.current.s.results).toBeTruthy());
+    expect(result.current.s.ratios).toEqual({b:100});
+    expect(result.current.s.resultRatios).toEqual({a:100});
+    expect(result.current.s.resultSaved).toBe(false);
+  });
+  it("displays server-confirmed rounded ratios after save instead of unsaved fractions", async () => {
+    vi.mocked(api.select).mockResolvedValueOnce({...meta,stored:true,persona_scores:{a:100,b:0}});
+    const {result}=renderHook(()=>useApp());
+    await waitFor(()=>expect(api.recommend).toHaveBeenCalledTimes(1));
+    act(()=>result.current.ratios({a:99.6,b:.4}));
+    await waitFor(()=>expect(result.current.s.saveStatus).toBe('저장 완료'));
+    expect(result.current.s.ratios).toEqual({a:100,b:0});
+    expect(result.current.s.confirmedRatios).toEqual({a:100,b:0});
+  });
+  it("waits for restored preferences before taking the first result snapshot", async () => {
+    let restore!: (value: Awaited<ReturnType<typeof api.features>>) => void;
+    vi.mocked(api.features).mockImplementationOnce(() => new Promise(resolve => { restore = resolve; }));
+    const {result}=renderHook(()=>useApp());
+    await new Promise(r=>setTimeout(r,550));
+    expect(api.recommend).not.toHaveBeenCalled();
+    await act(async()=>restore({...meta,persona_source:'stored',features:{persona_scores:{b:100},preferences:{}}}));
+    await waitFor(()=>expect(api.recommend).toHaveBeenCalledTimes(1));
+    expect(result.current.s.resultRatios).toEqual({b:100});
+  });
+  it("keeps confirmed ratios on results requested after a failed save", async () => {
+    vi.mocked(api.select).mockRejectedValueOnce(new Error('isolated storage failure'));
+    vi.mocked(api.search).mockResolvedValue({...meta,similarity_results:[],personalized_results:[]});
+    const {result}=renderHook(()=>useApp());
+    await waitFor(()=>expect(api.recommend).toHaveBeenCalledTimes(1));
+    act(()=>result.current.ratios({b:100}));
+    await waitFor(()=>expect(result.current.s.saveStatus).toContain('실패'));
+    act(()=>result.current.dispatch({type:'controls',value:{query:'바지'}}));
+    await waitFor(()=>expect(api.search).toHaveBeenCalledTimes(1));
+    expect(result.current.s.resultRatios).toEqual({a:100});
+    expect(result.current.s.saveStatus).toContain('실패');
+  });
   it("uses the restored board after same-user budget shortfall, never the old slot pool", async () => {
     const row=(id:string,slot:"top"|"bottom")=>({item_id:id,name:id,brand:"b",price:100,slot});
     vi.mocked(api.outfit)

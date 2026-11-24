@@ -31,11 +31,18 @@ export interface State {
   controls: Controls;
   personas: Persona[];
   ratios: Record<string, number>;
+  confirmedRatios: Record<string, number>;
+  defaultRatios: Record<string, number>;
+  preferencesReady: boolean;
+  preferenceRevision: number;
+  confirmedRevision: number;
   personaSource: string;
   saved: boolean;
   saveStatus: string;
   results?: SearchResponse;
   resultRatios?: Record<string, number>;
+  resultSaved?: boolean;
+  resultPreferenceRevision?: number;
   previous: string[];
   rankUntil: number;
   order: "personal" | "similarity";
@@ -60,6 +67,11 @@ export function initialState(user: string): State {
     controls: { ...initialControls },
     personas: [],
     ratios: {},
+    confirmedRatios: {},
+    defaultRatios: {},
+    preferencesReady: false,
+    preferenceRevision: 0,
+    confirmedRevision: 0,
     personaSource: "default",
     saved: false,
     saveStatus: "취향 미설정",
@@ -77,7 +89,7 @@ export function initialState(user: string): State {
 export type Action =
   | { type: "patch"; value: Partial<State> }
   | { type: "controls"; value: Partial<Controls> }
-  | { type: "results"; value: SearchResponse; ratios?: Record<string, number> }
+  | { type: "results"; value: SearchResponse; ratios?: Record<string, number>; saved?: boolean; preferenceRevision?: number }
   | { type: "board"; value: OutfitResponse }
   | { type: "swap"; value: SwapResponse; key: string }
   | { type: "replace"; item: Item; slot: Slot };
@@ -90,6 +102,8 @@ export function reducer(state: State, action: Action): State {
       ...state,
       results: action.value,
       resultRatios: { ...(action.ratios || state.ratios) },
+      resultSaved: action.saved ?? state.saved,
+      resultPreferenceRevision: action.preferenceRevision ?? state.confirmedRevision,
       previous: visibleItems(state).map((i) => i.item_id),
       rankUntil: Date.now() + RANK_MS,
       trace: action.value,

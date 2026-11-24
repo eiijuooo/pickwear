@@ -60,6 +60,8 @@ class ConditionSummaryTests(unittest.TestCase):
             with self.assertRaises(SearchFailure) as caught: engine.search({'image_base64':photo()})
             q4 = next(t for t in caught.exception.trace if t['stage']=='Q4')
             self.assertEqual(q4['failure_reason'], public)
+            self.assertEqual(q4['input_types'], ['image'])
+            self.assertEqual(q4['vector_inputs'], [])
             self.assertNotIn('secret', str(caught.exception.trace))
 
 

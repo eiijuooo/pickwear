@@ -21,11 +21,8 @@ export function TracePanel({ meta }: { meta?: Meta }) {
           <p>결과가 도착하면 실제 처리 과정을 보여 드려요.</p>
         ) : (
           <>
-            {(meta.degraded || []).length > 0 && (
-              <p className="notice">
-                일부 기능이 대체 동작 중: {meta.degraded?.map(displayLabel).join(", ")}. 성공한 단계와 대체된 단계는 아래 기록에서 각각 확인할 수 있습니다.
-              </p>
-            )}
+            {meta.degraded?.some(code => !['ai_interpretation','ai_embedding'].includes(code)) &&
+              <p className="notice">일부 연결이 불안정해 대체 동작을 사용하고 있어요. 상세 기록에서 확인할 수 있어요.</p>}
             <p className="trace-lead">실제 처리 기록</p><p className="muted">AI 공급자 호출 {typeof meta.ai?.provider_calls === "number" ? `${meta.ai.provider_calls}회` : "정보 미제공"}</p>
             <ol className="trace-steps">{meta.trace?.map((t,n)=><li key={n}><div><strong>{t.stage||t.step} · {t.name||"처리 단계"}</strong><span>{sources[t.source||""]||t.source||"출처 미제공"}</span></div><p>{t.in??"—"} → {t.out??"—"}<small>{typeof t.ms === "number" ? `${t.ms.toFixed(2)}ms` : "시간 미제공"} · {displayLabel(t.status||"상태 미제공")}</small></p></li>)}</ol>
             <small>
@@ -75,6 +72,7 @@ export function TracePanel({ meta }: { meta?: Meta }) {
               <summary>AI 호출 기록</summary>
               <Breakdown value={meta.ai ?? "이 응답에 호출 정보가 없습니다."} />
             </details>
+            {!!meta.degraded?.length && <details><summary>대체 동작 상세</summary><Breakdown value={meta.degraded} /></details>}
             <details><summary>원시 처리 기록</summary><Breakdown value={meta.trace} /></details>
             <p className="muted">중첩·병렬 단계 시간은 합산하지 않습니다.</p>
           </>

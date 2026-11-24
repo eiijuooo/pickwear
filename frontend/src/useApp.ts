@@ -59,9 +59,16 @@ export function useApp() {
       .personas()
       .then(async (r) => {
         if (!live) return;
-        patch({ personas: r.personas, ratios: r.default_scores });
+        patch({ personas: r.personas, confirmedRatios: r.default_scores, defaultRatios: r.default_scores,
+          ...(!preferenceEdited.current ? {ratios: r.default_scores} : {}) });
         try {
           const f = await api.features(s.user);
+          // Restoration may finish while an edit is pending/failed. Keep the
+          // confirmed server baseline without overwriting that newer edit.
+          if (live && current.current.confirmedRevision === 0) {
+            patch({confirmedRatios: (f.features.persona_scores as Record<string, number>) || r.default_scores,
+              saved: f.persona_source !== 'default'});
+          }
           if (
             live &&
             !preferenceEdited.current &&
@@ -84,12 +91,15 @@ export function useApp() {
                 (f.features.persona_scores as Record<string, number>) ||
                 r.default_scores,
               saved: true,
+              confirmedRatios: (f.features.persona_scores as Record<string, number>) || r.default_scores,
               personaSource: f.persona_source,
               saveStatus: "저장된 취향",
             });
           }
         } catch {
-          /* Default is not saved. */
+          if (live) patch({saveStatus: "취향 복원 확인 실패", confirmedRatios: {}});
+        } finally {
+          if (live) patch({preferencesReady: true});
         }
       })
       .catch(fail);
@@ -98,10 +108,11 @@ export function useApp() {
     };
   }, []);
   useEffect(() => {
+    if (!s.preferencesReady) return;
     const job = latest.current.start();
     const timer = setTimeout(async () => {
       if (preferencePending.current) return;
-      patch({ busy: true, error: "" });
+      patch({ busy: true, ...(current.current.errorCode !== 'preference_not_saved' ? {error: "", errorCode: undefined} : {}) });
       try {
         const state = current.current;
         const response =
@@ -114,7 +125,9 @@ export function useApp() {
           dispatch({
             type: state.screen === "board" ? "board" : "results",
             value: response,
-            ratios: { ...state.ratios },
+            ratios: { ...('persona_source' in response && response.persona_source === 'default' ? state.defaultRatios : state.confirmedRatios) },
+            saved: 'persona_source' in response && response.persona_source === 'default' ? false : state.saved,
+            preferenceRevision: state.confirmedRevision,
           } as Parameters<typeof reducer>[1]);
       } catch (e) {
         if (job.current()) {
@@ -127,7 +140,7 @@ export function useApp() {
       clearTimeout(timer);
       latest.current.cancel();
     };
-  }, [requestKey, s.screen, s.refresh]);
+  }, [requestKey, s.screen, s.refresh, s.preferencesReady]);
   const save = async () => {
     if (saving.current) {
       pending.current = true;
@@ -147,14 +160,21 @@ export function useApp() {
         preferencePending.current = false;
         patch({
           saved: true,
+          ratios: r.persona_scores,
+          confirmedRatios: r.persona_scores,
+          confirmedRevision: state.preferenceRevision,
+          error: "",
+          errorCode: undefined,
           saveStatus: "저장 완료",
           refresh: current.current.refresh + 1,
         });
       }
     } catch (e) {
-      if (revision === saveRevision.current) preferencePending.current = false;
-      fail(e);
-      patch({ saveStatus: "저장 실패 · 다시 저장해 주세요", errorCode: 'preference_not_saved' });
+      if (revision === saveRevision.current) {
+        preferencePending.current = false;
+        fail(e);
+        patch({ saveStatus: "저장 실패 · 다시 저장해 주세요", errorCode: 'preference_not_saved' });
+      }
     } finally {
       saving.current = false;
       if (pending.current) {
@@ -173,7 +193,8 @@ export function useApp() {
     clearTimeout(analyzeTimer.current);
     preferenceEdited.current = true;
     saveRevision.current++;
-    patch({ ratios: value, saveStatus: "변경 사항 저장 대기", busy: false });
+    patch({ ratios: value, saveStatus: "변경 사항 저장 대기", busy: false,
+      preferenceRevision: current.current.preferenceRevision + 1 });
     clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => void save(), DEBOUNCE_MS);
   };
@@ -183,7 +204,7 @@ export function useApp() {
   const preferences = (value: Partial<typeof s.controls>) => {
     preferencePending.current = true;
     latest.current.cancel();
-    patch({busy: false, saveStatus: "취향 분석 대기"});
+    patch({busy: false, saveStatus: "취향 분석 대기", preferenceRevision: current.current.preferenceRevision + 1});
     preferenceEdited.current = true;
     dispatch({ type: "controls", value });
     clearTimeout(analyzeTimer.current);
