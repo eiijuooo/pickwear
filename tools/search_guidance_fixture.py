@@ -25,6 +25,7 @@ def sha(data):
 
 
 def prepare():
+    OUT.mkdir(parents=True, exist_ok=True)
     sources = {}
     records = {}
     for phase in ('text', 'combined', 'personal-outfit', 'onboarding-followthrough'):

@@ -13,7 +13,7 @@ from api_gateway.service import GatewayService, GatewayError, Work
 from search_engine.engine import SearchEngine, SearchFailure
 from search_engine.filters import rank_candidates
 from search_engine.config import DEFAULT_MODES
-from test_search_core import item
+from tests.test_search_core import item
 from common.redis_state import StateUnavailable
 
 

@@ -1,0 +1,260 @@
+{
+  "observed_at_kst": "2026-11-24T16:38:17.203324+09:00",
+  "branch": "codex/v1-search-guidance-20261124",
+  "implementation_commit": "9c65b42c2cdd4752a66da09db3537f5047e89a9d",
+  "base_commit": "b1066da17f466a3cc1f2e616a80c375bdf36533e",
+  "deployment_performed": false,
+  "new_provider_calls": 0,
+  "runtime_scope": "Existing deployment evidence reused; current customer static bundle and 67 thumbnails read only. No operational search/save/event requests.",
+  "catalog": "v20261119-2200",
+  "policy": "v1-no-newness-20261119",
+  "verification": {
+    "frontend": {
+      "passed": 54,
+      "failed": 0,
+      "source": "tmp/v1-search-guidance-20261124/frontend-tests-final2.json",
+      "incremental_scope": "Final frontend source: 54 tests, typecheck and build. Previous 30 full-browser assertions reused; final error/normal-search subset has 14 assertions. Combined vector fallback label is unit-tested."
+    },
+    "python": {
+      "passed": 29,
+      "failed": 0,
+      "suites": {
+        "test_search_guidance.py": 7,
+        "test_gateway_transport.py": 6,
+        "test_search_core.py": 8,
+        "test_parallel_search_ai.py": 8
+      },
+      "scope": "MockTransport + ASGI in-process + published data; provider transport blocked or replaced"
+    },
+    "typescript": "passed",
+    "vite_build": "passed / isolated outDir",
+    "node": "v24.18.0",
+    "browser": {
+      "engine": "157.0.4341.60",
+      "full_flow_assertions": 30,
+      "final_error_assertions": 14,
+      "counts_not_added": true,
+      "storage": "in-memory browser replay, not new backend persistence E2E",
+      "viewport": {
+        "desktop": {
+          "width": 1600,
+          "height": 1000
+        },
+        "mobile": {
+          "width": 390,
+          "height": 844
+        },
+        "deviceScaleFactor": 1
+      },
+      "physical_mobile": false,
+      "fonts": "external font requests blocked in both renders",
+      "full_evidence": "tmp/v1-search-guidance-20261124/after-browser-1795504870178/verification.json",
+      "final_evidence": "tmp/v1-search-guidance-20261124/after-browser-1795505649036/verification.json"
+    },
+    "browser_before_after": [
+      {
+        "kind": "text",
+        "same_input_except_isolated_user_id": true,
+        "same_parsed_mode_candidate_order_scores": true,
+        "core_sha256": "64734b0fb68a6e8de20814151a1f2be61c8bb56b7c23037d9eefbc1997b70601"
+      },
+      {
+        "kind": "combined",
+        "same_input_except_isolated_user_id": true,
+        "same_parsed_mode_candidate_order_scores": true,
+        "core_sha256": "ee324aa3a8d6232f6772e37df1537cb76e062dd192abb7cb7a3917af323e0875"
+      },
+      {
+        "kind": "photo",
+        "same_input_except_isolated_user_id": true,
+        "same_parsed_mode_candidate_order_scores": true,
+        "core_sha256": "cdd71bed7e69ac9e44bc8d3802519896077d50f536fdd8569f4e3da64b47d4c2"
+      }
+    ]
+  },
+  "bundle": [
+    {
+      "file": "/index.html",
+      "sha256": "727d6a76fac5cf1ef88fe9bce44a88e1d779ac470b47691c1f9373cf9efa5904"
+    },
+    {
+      "file": "/assets/index-jwl9kb4u.js",
+      "sha256": "656f2aac97c0d57d21e5280b692e3ac0036c56245e3eda19cf51175480a2aee6"
+    },
+    {
+      "file": "/assets/index-CmYLVqAp.css",
+      "sha256": "5d125a13c2df9b919ca75888d61bbf09ec04bb74f27f8f02bf66c62753641f1f"
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/v1-search-guidance-20261124/before-text.png",
+      "source": "tmp/v1-search-guidance-20261124/before-browser-1795504803100/text.png",
+      "sha256": "f5beae0ac8a57a350e7c335c7bfdd0e60deeae405b7c0811b33410a3c2255ad0"
+    },
+    {
+      "path": "output/v1-search-guidance-20261124/after-text.png",
+      "source": "tmp/v1-search-guidance-20261124/after-browser-1795505649036/text-viewport.png",
+      "sha256": "aa880d18beb524df9d5a4881b83930f028b66a5ada864b5065629b7fde95cdb8"
+    },
+    {
+      "path": "output/v1-search-guidance-20261124/after-combined.png",
+      "source": "tmp/v1-search-guidance-20261124/after-browser-1795505649036/combined.png",
+      "sha256": "4828ff2f85475cd67830e7c373c7bf25bb41f39da38eb346b609c558a18af28d"
+    },
+    {
+      "path": "output/v1-search-guidance-20261124/photo-limit.png",
+      "source": "tmp/v1-search-guidance-20261124/after-browser-1795505649036/photo-error-limit-viewport.png",
+      "sha256": "50b797e0b0e074739dda861041423cab13ee18117e0808435b4aeb39197b4022"
+    },
+    {
+      "path": "output/v1-search-guidance-20261124/save-failure.png",
+      "source": "tmp/v1-search-guidance-20261124/after-browser-1795504870178/save-failure-viewport.png",
+      "sha256": "0a9b7c6d0facd787828f08d0af3c1ad158748ce54ce01ef7df126584c1bb1194"
+    },
+    {
+      "path": "output/v1-search-guidance-20261124/value.png",
+      "source": "tmp/v1-search-guidance-20261124/after-browser-1795504870178/value.png",
+      "sha256": "d8e8c258b941b3d4bddb7a7a7fb77dfb12e1cf3e5cc9c4cb8b73db451f89c996"
+    },
+    {
+      "path": "output/v1-search-guidance-20261124/quality.png",
+      "source": "tmp/v1-search-guidance-20261124/after-browser-1795504870178/quality.png",
+      "sha256": "6075f1338ce1d8d2fd4638eda90e127dd725e976d84a8ff410cac8581e0304ef"
+    },
+    {
+      "path": "output/v1-search-guidance-20261124/swapped.png",
+      "source": "tmp/v1-search-guidance-20261124/after-browser-1795504870178/swapped.png",
+      "sha256": "ccdc3fcc1600f5afe5fee772938bb00335b0af5b2ef2d4897d5fe0012bf143c2"
+    },
+    {
+      "path": "output/v1-search-guidance-20261124/mobile.png",
+      "source": "tmp/v1-search-guidance-20261124/after-browser-1795504870178/mobile.png",
+      "sha256": "2cf9ed7a8ac007cc0eb423658b182b871872c6c563c1a967ad86dea22e902a9d"
+    }
+  ],
+  "preservation": {
+    "uncommitted_documents": {
+      "docs/RAILWAY_DEMO_ADDENDUM_20261124.md": true,
+      "docs/RAILWAY_DEMO_ADDENDUM_20261124.json": true
+    },
+    "tags_unchanged": true,
+    "original_response_files_unchanged": true,
+    "frontend_dist_unchanged": true,
+    "operational_configuration_volumes_ledgers": "not changed; counters and all-data hashes not remeasured"
+  },
+  "prior_runtime_records": [
+    {
+      "role": "api-gateway",
+      "deployment_id": "54f83564-762b-4358-aaa1-eb74662ca8e0",
+      "image_digest": "sha256:004fb13807f94f23d0eb792ced812912d8c9b1f86f8971b922b4fe52477cdf8c",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "08c268f00bfba3c33719852a98d90bce0fae6fa3",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    },
+    {
+      "role": "frontend",
+      "deployment_id": "b7531075-e05e-4292-a1af-dc5c1c416324",
+      "image_digest": "sha256:d119905fe32c20f8e35fb422001de232ec68e01202a42fb57e1adb91c7638141",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "7f0126191a6006379bfe7bcfc31bc563cd94a762",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    },
+    {
+      "role": "search-engine",
+      "deployment_id": "2dfeda36-529a-48fc-a14b-a531960280fe",
+      "image_digest": "sha256:f11991c9553929c5c6a066f5336fc9318f645b30bd284124469e7684f3800b5d",
+      "status": "SUCCESS",
+      "recorded_build_source_sha": "41e3601b4f3ddc6326d35350304215a6d121cafd",
+      "source_link_scope": "prior deployment evidence reused after identical deployment ID and image digest check"
+    }
+  ],
+  "prior_runtime_observed_at": "2026-11-24T00:28:30.210729+09:00",
+  "a4_existing_evidence": [
+    {
+      "phase": "text",
+      "request_id": "8e164e54-bd07-4043-a3cf-9d185a5e4fa5",
+      "original_scope": "2026-11-23 real Railway request; not repeated",
+      "records": [
+        {
+          "point": "A4",
+          "kind": "generate",
+          "provider_calls": 1,
+          "status": "fail",
+          "started_at": "2026-11-23T14:40:14.833625+00:00",
+          "timeout_seconds": 2.328755760192871,
+          "wait_ms": 2336.9433730840683,
+          "provider_timing": {
+            "sdk_import_ms": 0.004719942808151245,
+            "client_ready_ms": 0.1260600984096527,
+            "request_dispatch_ms": 39.77454453706741
+          },
+          "failure_category": "timeout",
+          "error_phase": "local_sdk_or_transport",
+          "finished_at": "2026-11-23T14:40:17.194647+00:00"
+        },
+        {
+          "point": "A3",
+          "kind": "embed_text",
+          "provider_calls": 1,
+          "status": "ok",
+          "started_at": "2026-11-23T14:40:14.834734+00:00",
+          "timeout_seconds": 2.3008429050445556,
+          "wait_ms": 573.2752997428179,
+          "provider_timing": {
+            "sdk_import_ms": 0.013479962944984436,
+            "client_ready_ms": 0.17945654690265656,
+            "request_dispatch_ms": 10.07937453687191,
+            "response_headers_ms": 532.567223533988,
+            "provider_completed_ms": 536.2122468650341
+          },
+          "finished_at": "2026-11-23T14:40:15.440049+00:00"
+        }
+      ]
+    },
+    {
+      "phase": "combined",
+      "request_id": "3e8152b8-77b5-48c0-836d-8a8194bfbc89",
+      "original_scope": "2026-11-23 real Railway request; not repeated",
+      "records": [
+        {
+          "point": "A3",
+          "kind": "embed_text",
+          "provider_calls": 0,
+          "status": "cache",
+          "started_at": "2026-11-23T14:41:19.305056+00:00",
+          "finished_at": "2026-11-23T14:41:19.314375+00:00"
+        },
+        {
+          "point": "A3",
+          "kind": "embed_image",
+          "provider_calls": 0,
+          "status": "cache",
+          "started_at": "2026-11-23T14:41:19.324992+00:00",
+          "finished_at": "2026-11-23T14:41:19.331567+00:00"
+        },
+        {
+          "point": "A4",
+          "kind": "generate",
+          "provider_calls": 1,
+          "status": "fail",
+          "started_at": "2026-11-23T14:41:19.334988+00:00",
+          "timeout_seconds": 2.3277760982513427,
+          "wait_ms": 2334.589743986726,
+          "provider_timing": {
+            "sdk_import_ms": 0.004649162292480469,
+            "client_ready_ms": 0.10742060840129852,
+            "request_dispatch_ms": 1.194668933749199
+          },
+          "failure_category": "timeout",
+          "error_phase": "local_sdk_or_transport",
+          "finished_at": "2026-11-23T14:41:21.676434+00:00"
+        }
+      ]
+    }
+  ],
+  "offline_comparison": "tmp/v1-search-guidance-20261124/offline-comparison.json",
+  "error_transport_comparison": "tmp/v1-search-guidance-20261124/transport-comparison.json",
+  "provider_test_needed_for_this_change": 0,
+  "future_real_ai_comparison": "If separately approved and caches absent: one photo plus one text plus combined cache reuse needs at most 2 embeddings and 2 search A4 generation attempts; not authorized or executed here."
+}
