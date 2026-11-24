@@ -25,7 +25,7 @@ def fixtures():
 def evidence(rows, volumes, expected):
     return {'services': rows, 'http': {'pass': True}, 'materials': {'pass': True},
             'provider_counter_delta': {'A3': 0, 'A4': 0, 'A5': 0},
-            'shared_ai_state_matches': True,
+            'shared_ai_state_matches': True, 'catalog_states_match': True,
             **readiness.compare_baseline(rows, volumes, expected)}
 
 
@@ -90,6 +90,23 @@ def test_release_cannot_replace_another_service_or_expand_the_role_set():
     release['release_audit']['role_ids']['redis'] = {}
     with unittest.TestCase().assertRaisesRegex(AssertionError, 'role set'):
         readiness.merge_baseline(old, release)
+
+
+def test_price_pointer_alone_cannot_hide_stale_loaded_catalog_or_manifest():
+    states = {r: {'status': 200, 'loaded': 'new', 'pointer': 'new',
+        'manifest_sha256': 'published-hash'} for r in readiness.CATALOG_PORTS}
+    assert readiness.compare_catalogs(states, 'new', 'published-hash')
+    for field, value in [('loaded', 'old'), ('pointer', 'old'),
+                         ('manifest_sha256', 'unpublished-hash'), ('status', 503)]:
+        changed = deepcopy(states)
+        changed['search-engine'][field] = value
+        assert not readiness.compare_catalogs(changed, 'new', 'published-hash')
+    assert not readiness.compare_catalogs({}, 'new', 'published-hash')
+    old, release = fixtures()
+    expected = readiness.merge_baseline(old, release)
+    result = evidence(expected['services'], expected['volumes'], expected)
+    result['catalog_states_match'] = False
+    assert not readiness.checks_pass(result)
 
 
 def load_tests(loader, tests, pattern):

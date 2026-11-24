@@ -1,0 +1,227 @@
+{
+  "observed_at": "2026-11-24T19:21:19.572706+00:00",
+  "app_sha": "4ac79462fdee0379853b9d9624a1fe05ea960d64",
+  "branch": "codex/v1-price-preview-20261124",
+  "catalog_version": "v20261125-0215",
+  "previous_catalog": "v20261119-2200",
+  "policy": "v1-no-newness-20261119",
+  "published_manifest_sha256": "b9e5724d4272857b931661839176872297184134ffc26c8151bd4b9cbe5feecf",
+  "candidate_manifest_sha256": "29a021f45b70ce7e6aa9f6db9f99065d23a48cf3534dc1669fc6478899a90b79",
+  "reviewed_plan_sha256": "e171b3d0710d25076e28bead732d1406494a8c0c029b92f7ae750d4fe08505b9",
+  "customer_url": "https://frontend-production-4a46f225.up.railway.app",
+  "admin_url": "https://dashboard-production-c9bab703.up.railway.app",
+  "functional_release_pass": true,
+  "price_release_pass": true,
+  "provider_delta": {
+    "A3": 0,
+    "A4": 0,
+    "A5": 0
+  },
+  "provider_run_usage": {
+    "embedding": 3,
+    "embedding_limit": 3,
+    "generation": 4,
+    "generation_limit": 4
+  },
+  "price_scope": {
+    "verified": 18,
+    "money_changes": 11,
+    "date_only_changes": 7,
+    "failed_retained": 4,
+    "bronson_5339819_price": 88200,
+    "official_recheck_ids": [
+      "2383006",
+      "6880694",
+      "2383020"
+    ],
+    "test_prices": false
+  },
+  "release_audit": {
+    "role_ids": {
+      "rec-models": {
+        "previous": {
+          "service": "661f1923-7c74-451e-bf40-f6aa9e6ac724",
+          "instance": "6682137d-8e36-448c-a1c0-9920029caab1",
+          "deployment": "936b760a-a69f-4f5e-b367-b44830d46f81",
+          "status": "SUCCESS",
+          "image": "sha256:1220191bc615110e2c6e6d34e7c67e9fe80307f540fbd80cf9c1aa991c7a671e",
+          "created_at": "2026-11-23T11:15:54.164Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": []
+          }
+        },
+        "current": {
+          "service": "661f1923-7c74-451e-bf40-f6aa9e6ac724",
+          "instance": "6682137d-8e36-448c-a1c0-9920029caab1",
+          "deployment": "7bc5baaf-5f6e-4f5f-87d8-cf141ef6ecf3",
+          "status": "SUCCESS",
+          "image": "sha256:bca32f048c67f347e84216350bb0bbbd58f43a233de94f4a0ceef3da1bfdc808",
+          "created_at": "2026-11-24T18:25:36.143Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": []
+          }
+        }
+      },
+      "search-engine": {
+        "previous": {
+          "service": "c5643236-d87e-4ac6-85f6-4d19a68129ed",
+          "instance": "d4763e5f-a5de-4def-aa73-718d8517798f",
+          "deployment": "4a8cf578-66d6-46fa-a908-3bfe4ef3366f",
+          "status": "SUCCESS",
+          "image": "sha256:fe45cfa32638e48a44fb9f249a63fb0f13faa71f7051eb9e2c2c309291f6a9bd",
+          "created_at": "2026-11-24T09:10:15.546Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": []
+          }
+        },
+        "current": {
+          "service": "c5643236-d87e-4ac6-85f6-4d19a68129ed",
+          "instance": "d4763e5f-a5de-4def-aa73-718d8517798f",
+          "deployment": "ed99e8ac-0b4a-4047-8f2a-157582c1b7e3",
+          "status": "SUCCESS",
+          "image": "sha256:c312756a79aa203637923f0d8f641dd6dd833588f32b5b5495ab2118c181c3fe",
+          "created_at": "2026-11-24T18:40:45.977Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": []
+          }
+        }
+      },
+      "api-gateway": {
+        "previous": {
+          "service": "65603af7-00db-40e3-980d-bffaeb626cdb",
+          "instance": "bfe95e28-b33d-4fe9-b77f-3cebde018dd1",
+          "deployment": "af8885a2-910b-449e-8bf4-acb5006ec03d",
+          "status": "SUCCESS",
+          "image": "sha256:ccb958a1d8ce0a245be5716a71ae1d37f10316e8937b24636509037efd58d2b0",
+          "created_at": "2026-11-24T09:14:24.559Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": []
+          }
+        },
+        "current": {
+          "service": "65603af7-00db-40e3-980d-bffaeb626cdb",
+          "instance": "bfe95e28-b33d-4fe9-b77f-3cebde018dd1",
+          "deployment": "3201dd36-3616-4ea2-94ea-a6541b0121ce",
+          "status": "SUCCESS",
+          "image": "sha256:f83d2f134cf00fd78eb15077525426187b6ada0e3269a7161270c14255647355",
+          "created_at": "2026-11-24T18:42:29.607Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": []
+          }
+        }
+      },
+      "frontend": {
+        "previous": {
+          "service": "536b82e6-fce4-491a-b8af-fec42d082ef6",
+          "instance": "c2d20a8f-cd73-4acb-8798-1f015ead8dbd",
+          "deployment": "9028fa64-cf43-4295-8a45-5085331c4955",
+          "status": "SUCCESS",
+          "image": "sha256:fc6e24192da51b4927d0d0551498617d6a3347b9e00b7ec4fa644962d2ad1c17",
+          "created_at": "2026-11-24T09:16:47.003Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": [
+              {
+                "domain": "frontend-production-4a46f225.up.railway.app",
+                "id": "d3211d94-363a-4a32-8f9a-7bfbb8ea02b6",
+                "targetPort": 3000
+              }
+            ]
+          }
+        },
+        "current": {
+          "service": "536b82e6-fce4-491a-b8af-fec42d082ef6",
+          "instance": "c2d20a8f-cd73-4acb-8798-1f015ead8dbd",
+          "deployment": "3b0c532b-d909-40b3-a51c-c8ad37b6732f",
+          "status": "SUCCESS",
+          "image": "sha256:3cda0a52b7129039c5d2cf4a4e048cbbe91012c3a76472a8a9a8c38d1b06291b",
+          "created_at": "2026-11-24T18:45:08.999Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": [
+              {
+                "domain": "frontend-production-4a46f225.up.railway.app",
+                "id": "d3211d94-363a-4a32-8f9a-7bfbb8ea02b6",
+                "targetPort": 3000
+              }
+            ]
+          }
+        }
+      }
+    },
+    "same_volume_ids_and_mounts": true,
+    "same_service_settings": true,
+    "same_variables": true,
+    "service_count": 9,
+    "volume_count": 7
+  },
+  "outfit_examples": {
+    "fixed_ids": [
+      "1409102",
+      "2383006",
+      "5991805"
+    ],
+    "before_total": 165390,
+    "after_total": 157490,
+    "replacement_id": "6606207",
+    "before_swap_total": 183540,
+    "after_swap_total": 175640,
+    "after_remaining": 24360
+  },
+  "browser_scope": {
+    "functional": "fresh profile real HTTPS, initial save 200, update/reload/fixed/swap",
+    "held_new": "actual tab across price publication, old alternatives discarded, board reloaded",
+    "held_old": "actual tab across code and price publication; 409 and visible refresh message; exact-text test selector then timed out",
+    "legacy_reload_complement": "preserved verified old static bundle with live production API; then actual reload fetches production bundle and swap succeeds; not API response replay",
+    "fresh_price": "fresh profile real HTTPS, prices/date/filter/images/fixed/swap pass"
+  },
+  "historical_evaluation_catalog": "v20261119-2200",
+  "scheduled_job": {
+    "active": false,
+    "base_sync": "local independent job root from hash-identical verified published snapshot",
+    "extra_paid_resource_created": false
+  },
+  "remaining": [
+    "old pre-release tabs must refresh before further use",
+    "time-limited sale prices require official recheck before demo",
+    "search A4 provider timeout unresolved",
+    "no new photo provider call",
+    "CT image/data remain historical and CT_RUN_EVAL=0; sync before a future isolated evaluation",
+    "v13 restoration bundle does not include this Railway app or price publication"
+  ],
+  "evidence": {
+    "tmp/railway-functional-price-release-20261125/pre-deploy.json": "1d1bd7bdd8f87e87948c70faa38c7b4dcb52a6929d26ce4379c524a920ccaea9",
+    "tmp/railway-functional-price-release-20261125/source.json": "1f016a1babe0fdca8301c559e9ecb764ffe9624d14a7c0100640f3976875317f",
+    "tmp/railway-functional-price-release-20261125/post-release.json": "e04a4a16d1ce9967b6a69dd64286b1505e3c79848968a3a2fdd005961f1fa397",
+    "tmp/railway-functional-price-release-20261125/price-selection.json": "59096de449b135880cac0e82586207cd85b4fe18d62aa0fb1d0ac313f738497b",
+    "tmp/railway-functional-price-release-20261125/price-package.json": "a2c7b0fb1158f2a0c89cb2ed54671494adf21d214ac40b635b2a0a1297eb2e0c",
+    "tmp/railway-functional-price-release-20261125/price-loaded-final.json": "329edd6bd432fbd0a05594977e450e0f91977a7f771efb647cee02081fb93e91",
+    "tmp/railway-functional-price-release-20261125/published-snapshot.json": "af7453e266ede5b80e3d2ac3f46caa73d1c752c5510f6d5246f2a0537bdcd36c",
+    "tmp/railway-functional-price-release-20261125/external-price-before.json": "4b929c5b36afc9195db3050f61758ff8d7d376f329b910d43252ae784388c6e8",
+    "tmp/railway-functional-price-release-20261125/external-price-after.json": "030a74d27f0d4e2845c06cba266e7e1389eec4364cee5dd2ffab865ff1dc22d2",
+    "tmp/railway-functional-price-release-20261125/job-base-sync.json": "593e4070238dbad0a758cfe63b87ab24d452b252852120dd28c321a3edc715c1",
+    "tmp/railway-functional-price-release-20261125/functional-browser-pass.json": "f467ed57bb628592182728cdf882989fe8c13139f355119b60ce8c7bce9cac0f",
+    "tmp/railway-functional-price-release-20261125/held-old/verification.json": "fdbcacad27efc5c3ed962383505a26eef83a2f90dea707544c5ae48e967e1d64",
+    "tmp/railway-functional-price-release-20261125/held-new/verification.json": "338eb8ac104c271f9095dc7ff9a61a64fb71361a6132d931853f74a15f38a4ed",
+    "tmp/railway-functional-price-release-20261125/fresh-price-browser/verification.json": "bbf65b56618acecedf88570ccef0e25473acfbbf2687773b21e447816f0a8efc",
+    "tmp/railway-functional-price-release-20261125/fresh-price-browser-r2/verification.json": "bc64c7b73c07713c4f7f13ec0a4649cafea93f19956dfa513b61610b0a1f0a72",
+    "tmp/railway-functional-price-release-20261125/legacy-reload-complement/verification.json": "b51bf8e1e120624bec2976ed2b3a9af8356a83377bcace7a6f9a7a85556d7da8",
+    "tmp/railway-functional-price-release-20261125/official-recheck/confirmed.json": "1dccfd12ce118a9eecc615fc0ab3770afd1f8d7a5a6fada16029dd53961287d6",
+    "tmp/railway-functional-price-release-20261125/historical-evaluation-labels.json": "cdae662cab79781f46104a1427805f2c372b6b928854765f76b1704581925bbd",
+    "tmp/railway-functional-price-release-20261125/price-transition-health.jsonl": "923365505d241713d8c3dea2be838fc6098cbe4f5bae5fa525f3c9f7ad5f7eb9",
+    "tmp/railway-functional-price-release-20261125/failed-rec-build.log": "ad0afc289788a966fbe31303f0cc66d29d874cf24c4e19444c985b7a785470b7",
+    "tmp/railway-functional-price-release-20261125/checked-rec-models.json": "bb4f8403cce392ccce926dccb436aa9c02a063263c5af7067d1101436fecaacc",
+    "tmp/railway-functional-price-release-20261125/checked-search-engine.json": "781dc9dee347254a11e3bab84bbc79366bfa036b78880dfe59b228ed6ce7d8ff",
+    "tmp/railway-functional-price-release-20261125/checked-api-gateway.json": "22741266a763cabfe21d7e3e8721fc799737aa998f518dda453289e76b76d056",
+    "tmp/railway-functional-price-release-20261125/checked-frontend.json": "06fb21a0263bbcb7d02c3e63153a2c4db3981471f5d34d33da8ae36413b40771",
+    "tmp/railway-functional-price-release-20261125/price-staged-rec-models.json": "1324a32cd864a1299f4d716d94f5a166e14f8f74384fe2a8e5bd96537718e638",
+    "tmp/railway-functional-price-release-20261125/price-staged-search-engine.json": "c83971aaf534b4404641f5bb7f9973f1183ec880e7f286e0b3a99fb2206e5ceb",
+    "tmp/railway-functional-price-release-20261125/price-staged-api-gateway.json": "b21bb4cc92b8c9e5905aec6b58baf7426c2a412a5932f7097a964d4315b46703"
+  }
+}

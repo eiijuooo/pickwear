@@ -24,10 +24,11 @@ ADMIN = 'https://dashboard-production-c9bab703.up.railway.app'
 REQUEST_SECONDS = 20
 EXPECTED_CAPTURES = 13
 EXPECTED_FILES = EXPECTED_CAPTURES + 1
-CATALOG = 'v20261119-2200'
-UPDATED_ROLES = ('search-engine', 'api-gateway', 'frontend')
-RELEASE_REPORT = 'docs/RAILWAY_SEARCH_GUIDANCE_RELEASE_20261124.json'
+CATALOG = 'v20261125-0215'
+UPDATED_ROLES = ('rec-models', 'search-engine', 'api-gateway', 'frontend')
+RELEASE_REPORT = 'docs/RAILWAY_FUNCTIONAL_PRICE_RELEASE_20261125.json'
 ORIGINAL_STATE = 'tmp/railway-20261123/demo-final/final.json'
+CATALOG_PORTS = {'rec-models': 8003, 'search-engine': 8002, 'api-gateway': 8000}
 
 
 def read(path):
@@ -39,7 +40,7 @@ def sha(path):
 
 
 def merge_baseline(original, release):
-    """Update only the three approved roles; never learn an expectation from live state."""
+    """Update only the four approved roles; never learn an expectation from live state."""
     expected = deepcopy(original)
     replacements = release['release_audit']['role_ids']
     assert set(replacements) == set(UPDATED_ROLES), 'unexpected release role set'
@@ -72,7 +73,30 @@ def checks_pass(evidence):
             and not any(evidence['provider_counter_delta'].values())
             and evidence['same_deployments_and_images'] and evidence['same_volume_ids_and_mounts']
             and evidence['shared_ai_state_matches']
+            and evidence['catalog_states_match']
             and all(r['status'] == 'SUCCESS' for r in evidence['services'].values()))
+
+
+def compare_catalogs(states, version, manifest_sha):
+    return set(states) == set(CATALOG_PORTS) and all(
+        r['status'] == 200 and r['loaded'] == r['pointer'] == version
+        and r['manifest_sha256'] == manifest_sha for r in states.values())
+
+
+def catalog_states(rows):
+    """Read each actual role, not only gateway's outward catalog label."""
+    results = {}
+    for role, port in CATALOG_PORTS.items():
+        code = '''import json,os,hashlib,urllib.request
+from pathlib import Path
+d=Path(os.environ['DATA_DIR']);v=(d/'index/current').read_text().strip()
+with urllib.request.urlopen('http://127.0.0.1:PORT/health',timeout=10) as response:
+ body=json.load(response);status=response.status
+print(json.dumps({'status':status,'loaded':body['catalog_version'],'pointer':v,
+ 'manifest_sha256':hashlib.sha256((d/'index'/v/'manifest.json').read_bytes()).hexdigest()}))
+'''.replace('PORT', str(port))
+        results[role] = remote(rows[role]['instance'], code)
+    return results
 
 
 def materials():
@@ -207,6 +231,10 @@ def main(reuse_material_evidence=False):
         evidence['shared_ai_state_matches'] = all(gateway_state[k] == evidence['photo_cache'][k]
             for k in ('storage_fingerprint', 'configuration', 'usage'))
         release = read(ROOT / RELEASE_REPORT)
+        assert CATALOG == release['catalog_version'], 'release catalog expectation mismatch'
+        evidence['catalog_states'] = catalog_states(rows)
+        evidence['catalog_states_match'] = compare_catalogs(evidence['catalog_states'],
+            release['catalog_version'], release['published_manifest_sha256'])
         expected = merge_baseline(read(ROOT / ORIGINAL_STATE), release)
         evidence['baseline'] = {'original': ORIGINAL_STATE, 'release': RELEASE_REPORT,
                                 'app_sha': release['app_sha'], 'updated_roles': list(UPDATED_ROLES)}
