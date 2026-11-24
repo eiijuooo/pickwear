@@ -63,6 +63,10 @@ class BanditStore:
                 begin=perf_counter();cpu=thread_time()
                 if timing is not None:timing['io_worker_wait_ms']=(begin-started)*MILLISECONDS
                 try:
+                    # Executor scheduling is part of the same deadline. A caller
+                    # that has already timed out must not start a fresh Redis IO.
+                    if begin-started >= REDIS_TIMEOUT:
+                        raise redis.ConnectionError("bandit_worker_deadline")
                     return pipe.execute()
                 finally:
                     if timing is not None:
@@ -74,6 +78,7 @@ class BanditStore:
             try:
                 return pending.result(timeout=max(0,REDIS_TIMEOUT-(perf_counter()-started)))
             except (FutureTimeout,redis.RedisError):
+                if pending.cancel():pipe.reset()
                 self._retry_at = monotonic()+RECONNECT_COOLDOWN
                 raise redis.ConnectionError("bandit_batch_deadline_or_connection_failure") from None
         finally:

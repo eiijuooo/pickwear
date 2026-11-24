@@ -9,6 +9,21 @@ from rec_models.bandit_store import BanditStore, REDIS_TIMEOUT
 
 
 class BatchAdmissionTests(TestCase):
+    def test_delayed_worker_does_not_start_redis_after_caller_deadline(self):
+        store = BanditStore()
+        release = Event()
+        pipe = MagicMock()
+        submit = store._executor.submit
+        def delayed_submit(fn):
+            return submit(lambda: (release.wait(2), fn())[-1])
+        store._executor.submit = delayed_submit
+        try:
+            with self.assertRaises(redis.ConnectionError):store._execute(pipe)
+        finally:
+            release.set(); store._executor.shutdown(wait=True)
+        pipe.execute.assert_not_called()
+        pipe.reset.assert_called_once()
+
     def test_two_healthy_overlapping_batches_both_finish(self):
         store = BanditStore()
         started, release = Event(), Event()

@@ -1,0 +1,82 @@
+// Full candidate nginx -> role containers. Only delivery delay / network faults are injected.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require('../tmp/v1-browser-deps/node_modules/playwright');
+const ROOT=path.resolve(__dirname,'..'),BASE=path.join(ROOT,'tmp/v1-candidate-validation-20261124');
+const OUT=path.join(BASE,'browser-'+Date.now());fs.mkdirSync(OUT);
+const password=fs.readFileSync(path.join(BASE,'private.env'),'utf8').match(/^SITE_PASSWORD=(.*)$/m)[1];
+const origin='http://127.0.0.1:19580',user='candidate-browser-'+Date.now();
+const ev={at:new Date().toISOString(),user,checks:[],http:[],timings:[],scope:'Actual role-specific images, isolated Redis/MinIO. No API replay.'};
+const save=()=>fs.writeFileSync(path.join(OUT,'verification.json'),JSON.stringify(ev,null,2));
+const check=(name,pass,detail)=>{ev.checks.push({name,pass:!!pass,detail});save();};
+(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+ const holds=new Map(),failures=new Set();
+ const holdNext=p=>{let seen,release;const observed=new Promise(r=>seen=r),released=new Promise(r=>release=r);holds.set(p,{seen,released});return{observed,release};};
+ try{
+  const context=await browser.newContext({viewport:{width:1600,height:1000},deviceScaleFactor:1,serviceWorkers:'block',httpCredentials:{username:'viewer',password,origin}});
+  await context.addInitScript(id=>localStorage.setItem('customer_user_id',id),user);
+  await context.route('**/*',async route=>{
+   const url=new URL(route.request().url());if(url.origin!==origin)return route.abort('blockedbyclient');
+   if(failures.has(url.pathname))return route.abort('connectionfailed');
+   const hold=holds.get(url.pathname);if(!hold)return route.continue();holds.delete(url.pathname);
+   const response=await route.fetch();const body=await response.body();hold.seen(JSON.parse(body));await hold.released;
+   await route.fulfill({response,body}).catch(()=>{});
+  });
+  const page=await context.newPage();page.on('response',r=>{const u=new URL(r.url());if(!u.pathname.startsWith('/api/')||u.pathname.startsWith('/api/images'))return;
+   r.json().then(body=>{ev.http.push({path:u.pathname,status:r.status(),body,timing:r.request().timing()});save();}).catch(()=>{});});
+  const wait=p=>page.waitForResponse(r=>new URL(r.url()).pathname===p,{timeout:20000});
+  const query=page.getByRole('textbox',{name:'찾고 싶은 옷'});
+  const capture=async name=>page.screenshot({path:path.join(OUT,name+'.png'),fullPage:true});
+  const visible=()=>page.locator('.product-grid .card').first().waitFor();
+  const search=async text=>{let start=Date.now();const pending=wait('/api/personalized-search');await query.fill(text);const response=await pending;const body=await response.json();await visible();ev.timings.push({kind:'search-input-to-card',ms:Date.now()-start,request_id:body.request_id,http:response.request().timing()});return body;};
+  await page.goto(origin);await visible();await search('바지');
+  let hold=holdNext('/api/personalized-search');await query.fill('카키 바지 주말 산책');const old=await hold.observed;
+  check('new query has no previous cards/conditions while real response is held',await page.locator('.product-grid .card').count()===0&&await page.locator('.search-guidance').count()===0);
+  let pending=wait('/api/personalized-search');await query.fill('바지 1원 이하');const empty=await(await pending).json();hold.release();await page.locator('.empty').waitFor();
+  await page.waitForTimeout(150);check('late older search cannot overwrite current empty result',empty.similarity_results.length===0&&await page.locator('.product-grid .card').count()===0,{old_request:old.request_id,current_request:empty.request_id});
+  await search('바지');failures.add('/api/personalized-search');await query.fill('카키 바지 주말 산책');await page.getByRole('alert').waitFor();
+  check('transport failure clears cards and loading',await page.locator('.product-grid .card').count()===0&&await page.locator('.loading').count()===0);failures.clear();
+  pending=wait('/api/personalized-search');await page.getByRole('button',{name:'다시 시도',exact:true}).click();await pending;await visible();
+  pending=wait('/api/personalized-search');await query.fill('');await page.getByLabel('사진 올리기').setInputFiles(path.join(ROOT,'output/railway-demo-20261204/01-photo-results.png'));const limited=await(await pending).json();
+  await page.getByRole('button',{name:'사진 빼고 검색어 입력'}).waitFor();await query.fill('바지');pending=wait('/api/personalized-search');await page.getByRole('button',{name:'사진 빼고 검색어 입력'}).click();
+  const focus=await query.evaluate(e=>e===document.activeElement);await pending;await visible();
+  check('uncached quota error then photo removal retains text focus and keyword results',limited.error==='image_embedding_unavailable'&&focus&&await query.inputValue()==='바지',{request_id:limited.request_id});
+  const before=await(await context.request.get(origin+'/api/features/'+user)).json(),count=ev.http.filter(r=>r.path==='/api/onboarding/select').length;
+  const candidates=()=>page.locator('.product-grid .card-actions a').evaluateAll(xs=>xs.map(x=>x.href).sort());
+  const ids=await candidates();
+  await page.getByRole('button',{name:'유사도순',exact:true}).click();await page.getByRole('button',{name:'개인화순',exact:true}).click();
+  const after=await(await context.request.get(origin+'/api/features/'+user)).json();
+  check('sort preserves candidates and stored features',JSON.stringify(before.features)===JSON.stringify(after.features)&&count===ev.http.filter(r=>r.path==='/api/onboarding/select').length&&JSON.stringify(ids)===JSON.stringify(await candidates()),{before:before.features,after:after.features,ids,after_ids:await candidates()});
+  const open=async()=>{await page.locator('button.taste').click();};
+  const setTaste=async name=>{await page.locator('.persona-range').filter({hasText:name}).locator('input').evaluate(el=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,'100');el.dispatchEvent(new Event('input',{bubbles:true}));});};
+  await open();let started=Date.now();pending=wait('/api/personalized-search');let saved=wait('/api/onboarding/select');await setTaste('가성비형');const stored=await(await saved).json();const updated=await(await pending).json();await page.keyboard.press('Escape');await visible();
+  ev.timings.push({kind:'taste-input-to-updated-card',ms:Date.now()-started,save_request:stored.request_id,result_request:updated.request_id});
+  pending=wait('/api/recommend');await page.reload();await pending;await open();
+  check('actual role images save and restore last taste',await page.locator('.persona-range').filter({hasText:'가성비형'}).locator('input').inputValue()==='100');await page.keyboard.press('Escape');
+  await search('바지');pending=wait('/api/budget-set');await page.locator('.product-grid .card').first().getByRole('button',{name:'이 옷으로 코디 ↗'}).click();let board=await(await pending).json();const anchor=board.sets[0].find(x=>x.locked).item_id;
+  const swap=async()=>{const p=wait('/api/outfit/swap');await page.locator('.outfit-grid').getByRole('button',{name:'다른 옷으로',exact:true}).first().click();return(await p).json();};
+  await swap();hold=holdNext('/api/budget-set');await page.getByLabel('예산 원').fill('210000');await hold.observed;
+  check('budget invalidates previously visible alternative buttons',await page.locator('.alternative-grid button:not([disabled])').count()===0);pending=wait('/api/budget-set');hold.release();board=await(await pending).json();
+  hold=holdNext('/api/outfit/swap');await page.locator('.outfit-grid').getByRole('button',{name:'다른 옷으로',exact:true}).first().click();await hold.observed;
+  check('set switch is disabled while a real swap response is pending',await page.locator('.set-tabs button').nth(1).isDisabled());
+  pending=wait('/api/outfit/swap');hold.release();await pending;await page.locator('.set-tabs button').nth(1).click();
+  check('selecting a different set removes prior alternatives',await page.locator('.alternative-grid .card').count()===0);
+  await swap();await open();pending=wait('/api/budget-set');saved=wait('/api/onboarding/select');await setTaste('품질 중시형');
+  check('taste change invalidates old alternatives immediately',await page.locator('.alternative-grid button:not([disabled])').count()===0);await saved;board=await(await pending).json();await page.keyboard.press('Escape');
+  const alternatives=await swap();const item=alternatives.alternatives[0];await page.locator('.alternative-grid').getByRole('button',{name:'이 옷으로 교체',exact:true}).first().click();
+  const total=board.sets[0].reduce((sum,r)=>sum+(r.slot===alternatives.swap_slot?item.price:r.price),0);
+  check('actual role outfit replacement preserves anchor and exact sum',board.sets[0].some(r=>r.item_id===anchor)&&item.set_total_price===total&&(await page.locator('.budget-summary').innerText()).includes(total.toLocaleString('ko-KR')+'원'),{anchor,total,request_id:alternatives.request_id});await capture('outfit');
+  pending=wait('/api/budget-set');await page.getByLabel('예산 원').fill('1');const short=await(await pending).json();
+  pending=wait('/api/budget-set');await page.getByRole('button',{name:'최소 예산으로 올리기'}).click();board=await(await pending).json();
+  check('shortfall restores actual minimum budget and fixed product',!!short.budget_shortfall&&board.sets.every(rows=>rows.some(r=>r.item_id===anchor)),{budget:board.budget});
+  let alt=await swap(),seen=new Set(),batches=[];
+  for(let i=0;i<20;i++){
+   const ids=alt.alternatives.map(r=>r.item_id);assert(ids.every(id=>!seen.has(id)));ids.forEach(id=>seen.add(id));batches.push(ids);
+   if(!ids.length)break;pending=wait('/api/outfit/swap');await page.getByRole('button',{name:'더 보기',exact:true}).click();alt=await(await pending).json();
+  }
+  check('more excludes shown IDs and reaches actual exhaustion',!alt.alternatives.length&&await page.getByRole('button',{name:'더 보기',exact:true}).isDisabled(),{batches,empty_reason:alt.empty_reason});
+  await page.setViewportSize({width:390,height:844});check('390px role-image browser has no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await capture('mobile');
+  check('all observed supplier attempts are zero',ev.http.every(r=>!r.body.ai?.provider_calls));
+  if(ev.checks.some(c=>!c.pass))throw Error('One or more recorded checks failed');
+ }finally{for(const h of holds.values()){}await browser.close();}
+})().catch(e=>{ev.error=String(e.message).replaceAll(password,'[REDACTED]');process.exitCode=1;}).finally(()=>{save();console.log(JSON.stringify({out:OUT,checks:ev.checks.map(({name,pass})=>({name,pass})),error:ev.error}));});
