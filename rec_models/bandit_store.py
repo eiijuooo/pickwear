@@ -45,11 +45,20 @@ class BanditStore:
         # socket_connect_timeout does not bound OS DNS resolution. Bound the whole
         # batch too, allowing at most one outstanding operation and no queued retries.
         started=perf_counter()
-        with self._lock:
+        # Healthy overlaps wait within the SAME batch budget. Only the admitted
+        # caller submits work; a stalled worker still cannot accumulate retries.
+        if not self._lock.acquire(timeout=REDIS_TIMEOUT):
+            pipe.reset()
+            raise redis.ConnectionError("bandit_admission_deadline")
+        try:
             if timing is not None:timing['io_lock_wait_ms']=(perf_counter()-started)*MILLISECONDS
             if monotonic() < self._retry_at or self._pending is not None and not self._pending.done():
                 pipe.reset()
                 raise redis.ConnectionError("bandit_temporarily_unavailable")
+            remaining=REDIS_TIMEOUT-(perf_counter()-started)
+            if remaining <= 0:
+                pipe.reset()
+                raise redis.ConnectionError("bandit_admission_deadline")
             def execute_owned():
                 begin=perf_counter();cpu=thread_time()
                 if timing is not None:timing['io_worker_wait_ms']=(begin-started)*MILLISECONDS
@@ -62,12 +71,13 @@ class BanditStore:
                     pipe.reset()
             self._pending = self._executor.submit(execute_owned)
             pending = self._pending
-        try:
-            return pending.result(timeout=REDIS_TIMEOUT)
-        except (FutureTimeout,redis.RedisError):
-            with self._lock:
+            try:
+                return pending.result(timeout=max(0,REDIS_TIMEOUT-(perf_counter()-started)))
+            except (FutureTimeout,redis.RedisError):
                 self._retry_at = monotonic()+RECONNECT_COOLDOWN
-            raise redis.ConnectionError("bandit_batch_deadline_or_connection_failure") from None
+                raise redis.ConnectionError("bandit_batch_deadline_or_connection_failure") from None
+        finally:
+            self._lock.release()
 
     @classmethod
     def from_env(cls):

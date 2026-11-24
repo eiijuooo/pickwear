@@ -52,6 +52,7 @@ export interface State {
   seen: Record<string, string[]>;
   swap?: SwapResponse;
   swapKey?: string;
+  swapContext?: string;
   trace?: Meta;
   busy: boolean;
   error: string;
@@ -91,12 +92,26 @@ export type Action =
   | { type: "controls"; value: Partial<Controls> }
   | { type: "results"; value: SearchResponse; ratios?: Record<string, number>; saved?: boolean; preferenceRevision?: number }
   | { type: "board"; value: OutfitResponse }
-  | { type: "swap"; value: SwapResponse; key: string }
-  | { type: "replace"; item: Item; slot: Slot };
+  | { type: "swap"; value: SwapResponse; key: string; context?: string }
+  | { type: "replace"; item: Item; slot: Slot; context?: string };
 export function reducer(state: State, action: Action): State {
-  if (action.type === "patch") return { ...state, ...action.value };
-  if (action.type === "controls")
-    return { ...state, controls: { ...state.controls, ...action.value } };
+  if (action.type === "patch" || action.type === "controls") {
+    const next = action.type === "patch"
+      ? { ...state, ...action.value }
+      : { ...state, controls: { ...state.controls, ...action.value } };
+    // A result belongs to the input that produced it, including during debounce.
+    if (requestIdentity(state) !== requestIdentity(next)) {
+      return { ...next, results: undefined, board: undefined, trace: undefined,
+        previous: [], rankUntil: 0, seen: {}, swap: undefined, swapKey: undefined,
+        swapContext: undefined, busy: false,
+        ...(!(next.errorCode === 'preference_not_saved' ||
+          next.errorCode === 'image_embedding_unavailable' && next.controls.image === state.controls.image)
+          ? {error: '', errorCode: undefined} : {}) };
+    }
+    if (outfitContext(state) !== outfitContext(next))
+      return {...next, swap: undefined, swapKey: undefined, swapContext: undefined};
+    return next;
+  }
   if (action.type === "results")
     return {
       ...state,
@@ -117,14 +132,17 @@ export function reducer(state: State, action: Action): State {
       seen: {},
       swap: undefined,
       swapKey: undefined,
+      swapContext: undefined,
       trace: action.value,
       busy: false,
     };
-  if (action.type === "swap")
+  if (action.type === "swap") {
+    if (action.context && action.context !== outfitContext(state)) return state;
     return {
       ...state,
       swap: action.value,
       swapKey: action.key,
+      swapContext: action.context,
       seen: {
         ...state.seen,
         [action.key]: [
@@ -137,7 +155,9 @@ export function reducer(state: State, action: Action): State {
       trace: action.value,
       busy: false,
     };
+  }
   if (!state.board) return state;
+  if (action.context && (action.context !== state.swapContext || action.context !== outfitContext(state))) return state;
   const current = state.board.sets[state.activeSet];
   if (current.find((i) => i.slot === action.slot)?.item_id === state.anchor)
     return state;
@@ -163,6 +183,7 @@ export function reducer(state: State, action: Action): State {
       sets: state.board.sets.map((s, n) => (n === state.activeSet ? rows : s)),
     },
     swap: undefined,
+    swapContext: undefined,
   };
 }
 export function visibleItems(s: State): Item[] {
@@ -245,4 +266,12 @@ export function outfitPayload(s: State) {
     include_outer: c.include_outer,
     ...(s.anchor ? { anchor_item_id: s.anchor } : {}),
   };
+}
+export function requestIdentity(s: State) {
+  return JSON.stringify([s.screen, s.screen === 'board' ? outfitPayload(s)
+    : s.controls.query || s.controls.image ? queryPayload(s) : recommendPayload(s)]);
+}
+export function outfitContext(s: State) {
+  return JSON.stringify([s.board?.request_id, s.activeSet, outfitPayload(s),
+    s.preferenceRevision, s.board?.sets[s.activeSet]?.map(i => i.item_id)]);
 }

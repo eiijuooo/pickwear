@@ -172,8 +172,9 @@ export function Board({ app, aside }: { app: ReturnType<typeof useApp>; aside?: 
                   세트 점수 {item.set_score?.toFixed(3)}
                 </p>
                 <button
+                  disabled={s.busy}
                   onClick={() =>
-                    dispatch({ type: "replace", item, slot: s.swap!.swap_slot })
+                    dispatch({ type: "replace", item, slot: s.swap!.swap_slot, context: s.swapContext })
                   }
                 >
                   이 옷으로 교체

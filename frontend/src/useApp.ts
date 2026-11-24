@@ -5,9 +5,11 @@ import {
   initialState,
   Latest,
   outfitPayload,
+  outfitContext,
   queryPayload,
   recommendPayload,
   reducer,
+  requestIdentity,
 } from "./state";
 import type { Item, Slot } from "./types";
 function userId() {
@@ -46,13 +48,7 @@ export function useApp() {
         : {}),
     });
   };
-  const requestKey = JSON.stringify(
-    s.screen === "board"
-      ? outfitPayload(s)
-      : s.controls.query || s.controls.image
-        ? queryPayload(s)
-        : recommendPayload(s),
-  );
+  const requestKey = requestIdentity(s);
   useEffect(() => {
     let live = true;
     api
@@ -285,6 +281,7 @@ export function useApp() {
     const rows = state.board?.sets[state.activeSet];
     if (!rows || rows.find((i) => i.slot === slot)?.item_id === state.anchor)
       return;
+    const context = outfitContext(state);
     const key = `${state.activeSet}:${slot}`,
       job = latest.current.start();
     patch({ busy: true, error: "" });
@@ -302,7 +299,10 @@ export function useApp() {
         },
         job.signal,
       );
-      if (job.current()) dispatch({ type: "swap", value: r, key });
+      if (job.current()) {
+        if (context === outfitContext(current.current)) dispatch({ type: "swap", value: r, key, context });
+        else patch({busy: false});
+      }
     } catch (e) {
       if (job.current()) fail(e);
     }
