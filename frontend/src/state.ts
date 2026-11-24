@@ -138,6 +138,14 @@ export function reducer(state: State, action: Action): State {
     };
   if (action.type === "swap") {
     if (action.context && action.context !== outfitContext(state)) return state;
+    if (state.board?.catalog_version && action.value.catalog_version &&
+        state.board.catalog_version !== action.value.catalog_version) {
+      // A retained/locked item also needs its new price. Never merge a new
+      // catalog's totals into the old board, even if all product IDs match.
+      return { ...state, board: undefined, results: undefined, seen: {}, swap: undefined,
+        swapKey: undefined, swapContext: undefined, trace: action.value, busy: false,
+        refresh: state.refresh + 1, notice: "상품 정보가 갱신되어 코디를 다시 불러옵니다." };
+    }
     return {
       ...state,
       swap: action.value,
@@ -272,6 +280,6 @@ export function requestIdentity(s: State) {
     : s.controls.query || s.controls.image ? queryPayload(s) : recommendPayload(s)]);
 }
 export function outfitContext(s: State) {
-  return JSON.stringify([s.board?.request_id, s.activeSet, outfitPayload(s),
+  return JSON.stringify([s.board?.request_id, s.board?.catalog_version, s.activeSet, outfitPayload(s),
     s.preferenceRevision, s.board?.sets[s.activeSet]?.map(i => i.item_id)]);
 }
