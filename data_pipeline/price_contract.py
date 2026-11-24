@@ -25,6 +25,17 @@ def price_values(row):
     return {k: str(row[k]) if isinstance(row.get(k), date) else row.get(k) for k in PRICE_FIELDS}
 
 
+def last_checked_day(value):
+    if not value:
+        return None
+    text = str(value)
+    if len(text) == 10:
+        return date.fromisoformat(text)
+    moment = datetime.fromisoformat(text.replace('Z', '+00:00'))
+    # Existing source timestamps are UTC; a new date must not precede their KST day.
+    return moment.astimezone(SEOUL).date() if moment.tzinfo else moment.date()
+
+
 def canonical_url(value):
     p = urlsplit(value)
     if p.scheme != 'https' or not p.hostname or p.username or p.password or p.query or p.fragment:
@@ -78,7 +89,7 @@ def make_plan(base, input_path, items, *, today=None):
         if abs(calculated - rate) > DISPLAY_RATE_TOLERANCE:
             raise ValueError('price_discount_mismatch')
         checked = date.fromisoformat(row.get('checked_at', ''))
-        previous = date.fromisoformat(str(old['price_checked_at'])[:10]) if old['price_checked_at'] else None
+        previous = last_checked_day(old['price_checked_at'])
         if checked > today or previous and checked < previous:
             raise ValueError('future_or_older_price_check')
         if canonical_url(row.get('source_url', '')) != canonical_url(by[key]['product_url']):

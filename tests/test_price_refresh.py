@@ -92,6 +92,13 @@ class PriceRefreshTests(unittest.TestCase):
         self.payload['observations']*=2
         with self.assertRaisesRegex(ValueError,'duplicate'):self.prepare()
 
+    def test_checked_date_compares_existing_utc_timestamp_in_kst(self):
+        self.items[0]['price_checked_at']='2026-11-23T16:00:00+00:00'
+        self.observation['checked_at']='2026-11-23'
+        with self.assertRaisesRegex(ValueError,'older_price_check'):self.prepare()
+        self.observation['checked_at']='2026-11-24'
+        self.assertEqual(self.prepare()['changes'][0]['after']['price_checked_at'],'2026-11-24')
+
     def test_evidence_change_after_plan_blocks_build(self):
         self.prepare();(self.root/'evidence.txt').write_text('changed')
         with self.assertRaisesRegex(ValueError,'hash_mismatch'):build(self.data,NEXT,self.plan,self.input)
