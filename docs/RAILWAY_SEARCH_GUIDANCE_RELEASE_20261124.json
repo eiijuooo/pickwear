@@ -1,0 +1,490 @@
+{
+  "date_kst": "2026-11-24",
+  "app_sha": "5498e378e5a3c517523258e5855fab54bc1c4064",
+  "branch": "codex/v1-search-guidance-20261124",
+  "customer_url": "https://frontend-production-4a46f225.up.railway.app",
+  "admin_url": "https://dashboard-production-c9bab703.up.railway.app",
+  "catalog_version": "v20261119-2200",
+  "policy": "v1-no-newness-20261119",
+  "release_audit": {
+    "unchanged_other_roles": {
+      "minio": true,
+      "simulator": true,
+      "rec-models": true,
+      "ct-pipeline": true,
+      "dashboard": true,
+      "redis": true
+    },
+    "all_services_success": true,
+    "volumes_equal": true,
+    "volume_count": 7,
+    "service_settings_equal": true,
+    "variables_equal": {
+      "search-engine": true,
+      "api-gateway": true,
+      "frontend": true
+    },
+    "provider_calls_equal": true,
+    "persistent_ledgers_equal": true,
+    "ai_modes_equal": true,
+    "cache_hit_delta": {
+      "A3": 1,
+      "A4": 0,
+      "A5": 0
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "platform": "linux",
+      "redis_version": "7.4.12",
+      "redis_mode": "standalone"
+    },
+    "local_preserved": {
+      "docs/RAILWAY_DEMO_ADDENDUM_20261124.md": true,
+      "docs/RAILWAY_DEMO_ADDENDUM_20261124.json": true,
+      "frontend/dist/index.html": true,
+      "data/index/current": true,
+      "persona/persona_registry.json": true
+    },
+    "tags_unchanged": true,
+    "photo_cache_expiration_kst": "2026-11-30T23:09:36.686794+09:00",
+    "remote_app_head": "5498e378e5a3c517523258e5855fab54bc1c4064",
+    "app_sha": "5498e378e5a3c517523258e5855fab54bc1c4064",
+    "role_ids": {
+      "search-engine": {
+        "previous": {
+          "service": "c5643236-d87e-4ac6-85f6-4d19a68129ed",
+          "instance": "d4763e5f-a5de-4def-aa73-718d8517798f",
+          "deployment": "2dfeda36-529a-48fc-a14b-a531960280fe",
+          "status": "SUCCESS",
+          "image": "sha256:f11991c9553929c5c6a066f5336fc9318f645b30bd284124469e7684f3800b5d",
+          "created_at": "2026-11-23T14:32:22.263Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": []
+          }
+        },
+        "current": {
+          "service": "c5643236-d87e-4ac6-85f6-4d19a68129ed",
+          "instance": "d4763e5f-a5de-4def-aa73-718d8517798f",
+          "deployment": "4a8cf578-66d6-46fa-a908-3bfe4ef3366f",
+          "status": "SUCCESS",
+          "image": "sha256:fe45cfa32638e48a44fb9f249a63fb0f13faa71f7051eb9e2c2c309291f6a9bd",
+          "created_at": "2026-11-24T09:10:15.546Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": []
+          }
+        }
+      },
+      "api-gateway": {
+        "previous": {
+          "service": "65603af7-00db-40e3-980d-bffaeb626cdb",
+          "instance": "bfe95e28-b33d-4fe9-b77f-3cebde018dd1",
+          "deployment": "54f83564-762b-4358-aaa1-eb74662ca8e0",
+          "status": "SUCCESS",
+          "image": "sha256:004fb13807f94f23d0eb792ced812912d8c9b1f86f8971b922b4fe52477cdf8c",
+          "created_at": "2026-11-23T14:32:24.550Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": []
+          }
+        },
+        "current": {
+          "service": "65603af7-00db-40e3-980d-bffaeb626cdb",
+          "instance": "bfe95e28-b33d-4fe9-b77f-3cebde018dd1",
+          "deployment": "af8885a2-910b-449e-8bf4-acb5006ec03d",
+          "status": "SUCCESS",
+          "image": "sha256:ccb958a1d8ce0a245be5716a71ae1d37f10316e8937b24636509037efd58d2b0",
+          "created_at": "2026-11-24T09:14:24.559Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": []
+          }
+        }
+      },
+      "frontend": {
+        "previous": {
+          "service": "536b82e6-fce4-491a-b8af-fec42d082ef6",
+          "instance": "c2d20a8f-cd73-4acb-8798-1f015ead8dbd",
+          "deployment": "b7531075-e05e-4292-a1af-dc5c1c416324",
+          "status": "SUCCESS",
+          "image": "sha256:d119905fe32c20f8e35fb422001de232ec68e01202a42fb57e1adb91c7638141",
+          "created_at": "2026-11-23T10:51:11.038Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": [
+              {
+                "domain": "frontend-production-4a46f225.up.railway.app",
+                "id": "d3211d94-363a-4a32-8f9a-7bfbb8ea02b6",
+                "targetPort": 3000
+              }
+            ]
+          }
+        },
+        "current": {
+          "service": "536b82e6-fce4-491a-b8af-fec42d082ef6",
+          "instance": "c2d20a8f-cd73-4acb-8798-1f015ead8dbd",
+          "deployment": "9028fa64-cf43-4295-8a45-5085331c4955",
+          "status": "SUCCESS",
+          "image": "sha256:fc6e24192da51b4927d0d0551498617d6a3347b9e00b7ec4fa644962d2ad1c17",
+          "created_at": "2026-11-24T09:16:47.003Z",
+          "domains": {
+            "customDomains": [],
+            "serviceDomains": [
+              {
+                "domain": "frontend-production-4a46f225.up.railway.app",
+                "id": "d3211d94-363a-4a32-8f9a-7bfbb8ea02b6",
+                "targetPort": 3000
+              }
+            ]
+          }
+        }
+      }
+    },
+    "browser": {
+      "pass": true,
+      "checks": 18,
+      "user": "railway-guidance-review-7ec202aa-ea23-4956-b41f-bca0beef32f2",
+      "save_request_id": "9c0ef66a-d397-4bdc-8220-4528500da6f3",
+      "save_http_ms": 234.379,
+      "photo_ids": [
+        "5339819",
+        "2383020",
+        "3792520",
+        "6880694",
+        "4396927",
+        "7243520",
+        "7147517",
+        "5374160",
+        "2611229",
+        "2383006",
+        "4773025",
+        "3758249"
+      ],
+      "photo_request_id": "d8b605bd-be5b-4b8a-9c9a-930c74d068e8",
+      "outfit_request_id": "084fbaae-609a-4721-b0f6-49d56ab18775",
+      "swap_request_id": "6066d52d-f25f-4c0f-88cc-363d37a8a921",
+      "api_error_count": 0,
+      "blocked_request_count": 0
+    },
+    "same_photo_similarity_order_as_prior_railway": true,
+    "offline_final_checks": [
+      {
+        "name": "new user receives defaults without outage warning",
+        "pass": true,
+        "detail": "현재 결과에 적용된 취향 · 기본값(미저장)\n\n실용형 35% · 기본템 선호형 25% · 트렌드형 20% · 가성비형 20%\n\n취향 비율을 추천에 반영해요.\n\n취향 미설정\n\n취향 바꾸기"
+      },
+      {
+        "name": "new user actual Redis read denial retained",
+        "pass": true
+      },
+      {
+        "name": "confirmed outage uses temporary-default warning",
+        "pass": true,
+        "detail": "현재 결과에 적용된 취향 · 기본값(임시 적용)\n\n실용형 35% · 기본템 선호형 25% · 트렌드형 20% · 가성비형 20%\n\n취향 비율을 추천에 반영해요.\n\n취향 조회 실패 · 기본 취향으로 임시 표시\n\n취향 바꾸기"
+      },
+      {
+        "name": "gateway-only rollback preserves search candidates/order/scores",
+        "pass": true,
+        "detail": {
+          "before_sha256": "f0a2d788f7d26d53d656458d520c7f03b23544f2e70047753e8f0b6a3a5b6b60",
+          "rollback_sha256": "f0a2d788f7d26d53d656458d520c7f03b23544f2e70047753e8f0b6a3a5b6b60"
+        }
+      },
+      {
+        "name": "new frontend with old gateway and new search works",
+        "pass": true
+      },
+      {
+        "name": "missing legacy classification is unknown, not inferred",
+        "pass": true
+      }
+    ],
+    "preflight_failed_checks": [],
+    "pass": true
+  },
+  "rollback_availability": {
+    "search-engine": {
+      "canRedeploy": true,
+      "canRollback": true,
+      "environmentId": "cd8186ce-59e9-483b-a169-979c1b2a0072",
+      "id": "2dfeda36-529a-48fc-a14b-a531960280fe",
+      "projectId": "d8d49332-064e-44eb-b0e0-92b2710a192c",
+      "serviceId": "c5643236-d87e-4ac6-85f6-4d19a68129ed",
+      "status": "REMOVED",
+      "imageDigest": "sha256:f11991c9553929c5c6a066f5336fc9318f645b30bd284124469e7684f3800b5d",
+      "matches_previous_image": true
+    },
+    "api-gateway": {
+      "canRedeploy": true,
+      "canRollback": true,
+      "environmentId": "cd8186ce-59e9-483b-a169-979c1b2a0072",
+      "id": "54f83564-762b-4358-aaa1-eb74662ca8e0",
+      "projectId": "d8d49332-064e-44eb-b0e0-92b2710a192c",
+      "serviceId": "65603af7-00db-40e3-980d-bffaeb626cdb",
+      "status": "REMOVED",
+      "imageDigest": "sha256:004fb13807f94f23d0eb792ced812912d8c9b1f86f8971b922b4fe52477cdf8c",
+      "matches_previous_image": true
+    },
+    "frontend": {
+      "canRedeploy": true,
+      "canRollback": true,
+      "environmentId": "cd8186ce-59e9-483b-a169-979c1b2a0072",
+      "id": "b7531075-e05e-4292-a1af-dc5c1c416324",
+      "projectId": "d8d49332-064e-44eb-b0e0-92b2710a192c",
+      "serviceId": "536b82e6-fce4-491a-b8af-fec42d082ef6",
+      "status": "REMOVED",
+      "imageDigest": "sha256:d119905fe32c20f8e35fb422001de232ec68e01202a42fb57e1adb91c7638141",
+      "matches_previous_image": true
+    }
+  },
+  "static_assets": {
+    "index.html": "67f5af42f8e5642f92d1593f73c2030ac46b54283e1479018defd8220395c8ac",
+    "assets/index-vdO_qCeV.js": "e46597c6120114eccbebdb7110841efba1b61ba193dbb89ed0f8bd0f524ddff3",
+    "assets/index-CipJdMpd.css": "d4ac3d12f426e223f8859909a4b2477b7e130618b06f28d70beef3a0f40c1ded"
+  },
+  "provider_ledger": {
+    "ai_modes": {
+      "gateway": {
+        "status": "observed",
+        "ai_disabled": false,
+        "generation_model": "gemini-3.1-flash-lite",
+        "thinking_level": "MINIMAL",
+        "embedding_model": "gemini-embedding-2",
+        "key_status": "present",
+        "usage_policy": {
+          "run_id": "railway-demo-20261123",
+          "generation_limit": "4",
+          "embedding_limit": "3",
+          "daily_limit": "300",
+          "daily_basis": "UTC"
+        }
+      },
+      "search": {
+        "status": "observed",
+        "ai_disabled": false,
+        "generation_model": "gemini-3.1-flash-lite",
+        "thinking_level": "MINIMAL",
+        "embedding_model": "gemini-embedding-2",
+        "key_status": "present",
+        "usage_policy": {
+          "run_id": "railway-demo-20261123",
+          "generation_limit": "4",
+          "embedding_limit": "3",
+          "daily_limit": "300",
+          "daily_basis": "UTC"
+        }
+      }
+    },
+    "ai_usage": {
+      "run_id": "railway-demo-20261123",
+      "generation_limit": "4",
+      "embedding_limit": "3",
+      "daily_limit": "300",
+      "daily_basis": "UTC",
+      "observed_keys": {
+        "ai:run:railway-demo-20261123:generation": 4,
+        "ai:run:railway-demo-20261123:embedding": 3,
+        "ai:daily:20261124": null,
+        "ai:run:connection-20261117:generation": null,
+        "ai:run:connection-20261117:embedding": null
+      },
+      "note": "missing ledger is unknown here, not reset; session and daily limits both apply; count limits are not money caps",
+      "generation_remaining_by_reservation_policy": 0,
+      "embedding_remaining_by_reservation_policy": 0,
+      "daily_remaining_by_reservation_policy": 300,
+      "absence_policy": "reservation Lua treats a never-created counter as zero; observed_keys still preserves null"
+    },
+    "ai_calls": {
+      "A3": 3,
+      "A4": 3,
+      "A5": 1
+    },
+    "ai_cache_hits": {
+      "A3": 8,
+      "A4": 0,
+      "A5": 1
+    },
+    "catalog_version": "v20261119-2200",
+    "observed_at": "2026-11-24T09:26:37.900105+00:00"
+  },
+  "evidence": [
+    {
+      "path": "tmp/railway-guidance-release-20261124/pre-deploy.json",
+      "bytes": 34997,
+      "sha256": "b9fd61c6c399c9d6239e09465efe602083d5a23d99149784cab91cde9837253b"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/source.json",
+      "bytes": 23113,
+      "sha256": "a6ef5bf6ca1085a01b692f7e225536bd8476cc13d77fbd03ee928f064438747e"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/checked-search-engine.json",
+      "bytes": 81454,
+      "sha256": "637030a106b140ad16deb09482dc9648d6ae862becd706f15725dc3de4049e66"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/checked-api-gateway.json",
+      "bytes": 81461,
+      "sha256": "6e50a13ceabdcfb9310199e76d15224932310bfc3c1b5e9294cb70f9bc5ac48a"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/checked-frontend.json",
+      "bytes": 74678,
+      "sha256": "360a7cfcb0b469a395b64a679dd4e880912ba5e2ce34f4f71af51db00e5e986a"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/before-browser.json",
+      "bytes": 35227,
+      "sha256": "b49fb808d1af09d5ad5ef8e2254e8b54103c966a4415fc193588ed2cb832addb"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/after.json",
+      "bytes": 35226,
+      "sha256": "e113fff4539b07b1734d763dc02400a95bcb163cd1005e8feff825d82883e435"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/production-runtime.json",
+      "bytes": 112,
+      "sha256": "ed95d2bc1aab822c6d048e51229facf49fdf64f507d1b6e7a8414367141d96f5"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/release-audit.json",
+      "bytes": 6870,
+      "sha256": "1d99f0aa0652e67947dd03d8c321d9dbc5fbb82b0c0e6cd2ce5133e51ef25d13"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/rollback-availability.json",
+      "bytes": 1394,
+      "sha256": "a4ff2f013d6a7ca1d6ac6ef936507ffa5014e879291dbb66b75d88e64078c4c7"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/regression-before.json",
+      "bytes": 7432,
+      "sha256": "6139802f27d4cd77ccd17cf18ba0d4a2354144e788cf1e3e5d27475aa8c25b19"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/frontend-tests.json",
+      "bytes": 11900,
+      "sha256": "63216c7ab472eb5531d9d5761e1e459099917436e1accb886b5720b86104425d"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/local-provider-audit.json",
+      "bytes": 94,
+      "sha256": "da0789df6d5f3d85ed2bde4838d3a229fb21df847b90fec945e35bb61d2f14dd"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/closed-ports.json",
+      "bytes": 165,
+      "sha256": "84cc8829aaa520bfdfd01d4396e6ac1c8f2cb2c0dfd44b36d13a871caae78d8c"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/preflight-browser-1795510843191/verification.json",
+      "bytes": 438461,
+      "sha256": "0a5ddd4633584f36ac8be8021153e6294936cac1b9afc2e5e0b714f34a6ecf10"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512107877/verification.json",
+      "bytes": 155100,
+      "sha256": "02b76b06bf028574c0bb51b510af1300face6d80178808a9feccafa23b21db2a"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512107877/01-new-viewer-default.png",
+      "bytes": 923689,
+      "sha256": "6d051b50d9a0fdb357896defac4cdeb60e305992b12862f5027ca9b0dad427ee"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512107877/failure.png",
+      "bytes": 731351,
+      "sha256": "3c12befae114469114e2519df41e378d0f0db12f55d1dac018c4d25c59867808"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512209543/verification.json",
+      "bytes": 441756,
+      "sha256": "f6870d027af3cc8482ca16371b43a40766582dfd9b3ae0a3bb04affde9eb0d7f"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512209543/01-new-viewer-default.png",
+      "bytes": 885508,
+      "sha256": "6d9b4e59ce4f025dee66bf71179f39cfecf9199713d789e5e16047538f565093"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512209543/02-keyword-conditions.png",
+      "bytes": 873535,
+      "sha256": "4e03b476a7bab3f03b686033dddf39eb83441df7ce41b84ec62b9852d66d3bc1"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512209543/03-saved-taste-results.png",
+      "bytes": 845059,
+      "sha256": "aae79becc35840fe78c415cf7421482349a5c92f912de0ac730b182f98ee789e"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512209543/failure.png",
+      "bytes": 801572,
+      "sha256": "f9968610a83ce59882ed1013d825c1c2e84597473c646ff2fb3ce60380808ab8"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512300298/verification.json",
+      "bytes": 652820,
+      "sha256": "ccf93e314ac038fa4e64742ebef9476d6f2f8b6321f1d4c84c9318b82e9388fd"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512300298/01-new-viewer-default.png",
+      "bytes": 895794,
+      "sha256": "a1df26170af4ca9c8442b3507cda6c9af7fcb31c0621ab45f61d31b4967f4f97"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512300298/02-keyword-conditions.png",
+      "bytes": 871163,
+      "sha256": "9be7d14a1a27e67cb1d65a152a3c83206e518d34a3c31bd2e548c2ec1650d02b"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512300298/03-saved-taste-results.png",
+      "bytes": 842411,
+      "sha256": "a7dc2a9fc1d077bfd02c154a979c08f1268aca10351c1152dc5fd0c7628ad2fb"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512300298/04-reloaded-persisted-taste.png",
+      "bytes": 904253,
+      "sha256": "51db571da9e84bb44d64cf1cf36ae65ba0b7cb016a1ea33290cd96c9c7ede904"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512300298/05-cached-photo-real-cards.png",
+      "bytes": 827557,
+      "sha256": "e263cc7279d47d1d33c922a6fdfda549d9bf869619e80711c5f0e64bd32976d0"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512300298/06-fixed-outfit-set-two.png",
+      "bytes": 338628,
+      "sha256": "49d59c21095fe6178c01edb666968c41b56814c526f4c57b9732c0bf54e341bb"
+    },
+    {
+      "path": "tmp/railway-guidance-release-20261124/external-browser-1795512300298/07-replaced-outfit.png",
+      "bytes": 406899,
+      "sha256": "917df847b8b95d0731192d49fb3d1cc269c65e7a10ff41e65f65e0a08dbe9abc"
+    },
+    {
+      "path": "tmp/railway-20261123/ai-followup/admin-https-1795512107770/verification.json",
+      "bytes": 2653,
+      "sha256": "c291bd40b62c223d502e2c0b08671a29768c4078618fa593cba4bb167297201a"
+    },
+    {
+      "path": "tmp/railway-20261123/ai-followup/admin-https-1795512107770/01-catalog.png",
+      "bytes": 127838,
+      "sha256": "ff590da01550bc4112858ac39b06834bfd6a9e063302a01a938545a72b9b4f41"
+    },
+    {
+      "path": "tmp/railway-20261123/ai-followup/admin-https-1795512107770/02-metrics.png",
+      "bytes": 135264,
+      "sha256": "423cc5021efb7e4fbba1c244d19bb8e7030474618c4685537337fa35af52b483"
+    }
+  ],
+  "limits": [
+    "fresh external browser, not a physically separate mentor PC",
+    "new provider attempts 0; photo success cache only",
+    "prior isolated Redis 8.0.5 first-save 503 cause not proven resolved",
+    "no real mobile or formal human search-quality evaluation",
+    "v13 unchanged; follow Railway app branch and deployment evidence"
+  ]
+}
