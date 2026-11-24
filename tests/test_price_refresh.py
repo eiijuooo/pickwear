@@ -99,6 +99,12 @@ class PriceRefreshTests(unittest.TestCase):
         self.observation['checked_at']='2026-11-24'
         self.assertEqual(self.prepare()['changes'][0]['after']['price_checked_at'],'2026-11-24')
 
+    def test_ambiguous_test_marker_cannot_be_treated_as_real_prices(self):
+        for marker in (None,1,'true','false'):
+            with self.subTest(marker=marker):
+                self.payload['test_only']=marker
+                with self.assertRaisesRegex(ValueError,'explicit_boolean'):self.prepare()
+
     def test_evidence_change_after_plan_blocks_build(self):
         self.prepare();(self.root/'evidence.txt').write_text('changed')
         with self.assertRaisesRegex(ValueError,'hash_mismatch'):build(self.data,NEXT,self.plan,self.input)

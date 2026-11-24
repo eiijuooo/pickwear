@@ -61,6 +61,8 @@ def make_plan(base, input_path, items, *, today=None):
     source = load(input_path)
     if source.get('schema') != INPUT_SCHEMA or source.get('base_version') != base.name:
         raise ValueError('input_schema_or_base_version')
+    if type(source.get('test_only')) is not bool:
+        raise ValueError('test_only_must_be_explicit_boolean')
     observations = source.get('observations', [])
     if not isinstance(observations, list) or not 1 <= len(observations) <= MAX_OBSERVATIONS:
         raise ValueError('observation_count')
