@@ -26,6 +26,10 @@ it('does not invent conditions for historical responses without Q6 metadata',()=
   expect(ui.getByText(/필터·순위 구분 정보가 없어요/)).toBeTruthy();
   expect(ui.queryByText('필수 조건')).toBeNull();
 });
+it('does not claim a failed combined-input vector was used in keyword results',()=>{
+  const ui=render(<SearchGuidance result={{...result,search_mode:'keyword',trace:[...result.trace,{stage:'Q4',in:2,status:'fallback'}]}}/>);
+  expect(ui.getByText(/사진은 이번 결과에 반영되지/)).toBeTruthy();
+});
 it('shows relaxation without presenting the relaxed condition as a current filter',()=>{
   const ui=render(<SearchGuidance result={{...result,trace:[{stage:'Q6',relaxed:['gender','season'],conditions:{filters:{price_max:60000},ranking:{},ignored:{fit:'over'}}}]}}/>);
   expect(ui.getByText('필수 조건').parentElement?.textContent).toContain('60,000원 이하');

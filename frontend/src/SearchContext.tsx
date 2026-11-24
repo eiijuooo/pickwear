@@ -8,6 +8,7 @@ export function SearchGuidance({ result }: { result: SearchResponse }) {
   return <section className="search-guidance" aria-label="이번 검색에 사용한 조건">
     <strong>이번 검색에 사용한 조건</strong>
     <p>{g.fallback} {result.search_mode === 'keyword' ? '검색어로 후보를 찾았어요.' : '입력의 유사도로 후보를 찾았어요.'}</p>
+    {result.search_mode === 'keyword' && result.trace.some(t => t.stage === 'Q4' && t.in === 2 && t.status === 'fallback') && <p>사진은 이번 결과에 반영되지 않았어요. 검색어 조건으로만 비교해 주세요.</p>}
     {g.known ? <div className="condition-lines">
       <p><b>필수 조건</b> {g.filters.join(' · ') || '추가 조건 없음'}</p>
       <p><b>순위에 반영</b> {g.ranking.join(' · ') || '별도 속성 가산 없음'}</p>
