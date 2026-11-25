@@ -14,6 +14,7 @@ from datetime import datetime,timezone
 from railway_control import api,cli,PROJECT,ENVIRONMENT
 from railway_demo_prepare import service_rows,remote
 from railway_functional_price_release import OUT,read,save,sha,ROLES,ROOT
+from catalog_readiness import assess, probe_code, external_health
 
 PRICE_ROLES=ROLES[:-1]
 BASE='v20261119-2200'
@@ -151,30 +152,30 @@ def restart(role):
     print(json.dumps({'role':role,'deployment':dep,'restart_requested':True}))
 
 
-def probe(label):
+def probe(label, expected_version='v20261125-0215', expected_manifest=None):
     rows,_=service_rows();results={}
     for role in PRICE_ROLES:
-        code=f'''import json,os,hashlib,urllib.request
-from pathlib import Path
-d=Path(os.environ['DATA_DIR']);v=(d/'index/current').read_text().strip();p=d/'index'/v
-try:
- with urllib.request.urlopen('http://127.0.0.1:{PORTS[role]}/health',timeout=10) as r:b=json.load(r);status=r.status
-except urllib.error.HTTPError as e:status=e.code;b=json.load(e)
-print(json.dumps({{'data':str(d),'pointer':v,'manifest_sha256':hashlib.sha256((p/'manifest.json').read_bytes()).hexdigest(),'health_status':status,'health':b}}))'''
         try:
-            results[role]=remote(rows[role]['instance'],code)
+            results[role]=remote(rows[role]['instance'],probe_code(PORTS[role]))
         except Exception as error:
             results[role]={'observation_error':type(error).__name__,'deployment_status':rows[role]['status']}
-    save(label,results)
-    print(json.dumps({k:({'pointer':v['pointer'],'loaded':v['health'].get('catalog_version'),'status':v['health_status']}
-        if 'health' in v else v) for k,v in results.items()}))
+    from dotenv import dotenv_values
+    from railway_demo_readiness import CUSTOMER
+    password=dotenv_values(ROOT/'data/runtime/railway-20261123/demo-access.env')['DEMO_PASSWORD']
+    external=external_health(CUSTOMER,('viewer',password))
+    decision=assess(results,expected_version,external,expected_manifest)
+    save(label,{'observed_at':datetime.now(timezone.utc).isoformat(),'roles':results,'external':external,**decision})
+    print(json.dumps(decision))
+    return decision['ready']
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=['package','stage','activate','rollback','restart','probe']);p.add_argument('--role',choices=PRICE_ROLES);p.add_argument('--label')
+    p.add_argument('--expected-version',default='v20261125-0215')
+    p.add_argument('--expected-manifest-sha',help='Reviewed published manifest SHA; read-only completion gate')
     a=p.parse_args()
     if a.action=='package':package()
     elif a.action=='stage':stage_role(a.role)
     elif a.action in ('activate','rollback'):switch(a.role,a.action=='rollback')
     elif a.action=='restart':restart(a.role)
-    else:probe(a.label)
+    elif not probe(a.label,a.expected_version,a.expected_manifest_sha):raise SystemExit(1)
