@@ -2,6 +2,8 @@
 
 > **Railway 별도 배포 (2026-11-23):** [실행·복구·중지 안내](../docs/RAILWAY_DEPLOY_20261123.md), [실제 HTTPS 검수 결과](../docs/RAILWAY_RESULT_20261123.md). 로컬 V1과 v13을 보존하고 별도 프로젝트에 배포했다. 아래 AWS/단일 서버 Compose 명령을 Railway에 그대로 적용하지 않는다.
 
+> **실가격 배포 후 검수 (2026-11-25):** [현재 가격의 전환·복귀·품질·지연 근거](../docs/V1_PRICE_STABILITY_20261125.md). 현재 가격은 v20261125-0215. `railway_price_publish.py probe`는 이제 포인터/메모리/manifest/고객 경로가 불일치하면 실패로 종료한다. 복귀 확인 시 이전 버전과 해당 manifest SHA를 명시한다. 다음 가격 발행 및 21시 운영 예약 활성화는 별도 절차·승인 대상이다.
+
 # 새 서버 준비 및 논리적 복원
 
 사용자가 서울 Ubuntu24.04 x86_64 8GB/2vCPU/160GB IPv4 서버 1대와 부착 고정IP를 승인했다.
