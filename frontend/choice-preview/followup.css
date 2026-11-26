@@ -1,0 +1,16 @@
+.preview-goal{flex-basis:100%;margin:3px 0;font-size:13px;color:#243f35}
+.preview-photo-picker{display:flex;align-items:center;gap:20px;padding:20px;border:1px solid #d5dfd6;border-radius:12px;background:#fff;margin:16px auto;max-width:1304px}
+.preview-photo-picker>img{width:90px;height:120px;object-fit:contain;background:#f5f6f3;border-radius:8px}
+.preview-photo-picker>div{display:flex;flex-direction:column;gap:9px;min-width:0}
+.preview-photo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.preview-photo-actions label{font-size:13px;display:flex;flex-direction:column;gap:3px}
+.preview-photo-actions input{max-width:240px;font-size:12px}
+.preview-photo-picker small,.preview-photo-picker a{font-size:12px}
+.choice-start{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 22px}
+.baseline-replay[data-search-submitted=false] .loading,.baseline-replay[data-search-submitted=false] main .section-title,.baseline-replay[data-search-submitted=false] .layout,.baseline-replay[data-search-submitted=false] .result-preferences{display:none}
+.baseline-replay>.preview-photo-picker{margin:18px 24px}
+.review-top5 label{display:block;font-size:11px;margin:8px 0}.review-top5 input{display:block;width:100%;font-size:11px;padding:7px}
+#photo>label,#missing-top>label{display:block;margin:14px 0}#photo textarea,#missing-top>label>input{display:block;width:min(100%,650px);min-height:54px}
+#photo>button{margin:6px 8px 6px 0}.photo-revealed{border-top:1px solid #b7cdbb;margin-top:12px;padding-top:10px}
+.season-observation{border-top:1px solid #d9e1da}.review-season-sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.review-season-sets article{background:white;padding:12px;border:1px solid #d9e1da;border-radius:9px}.review-season-sets .review-items img{height:150px}
+@media(max-width:700px){.preview-photo-picker{padding:12px;gap:12px;align-items:flex-start}.preview-photo-picker>img{width:65px;height:90px}.preview-photo-actions{gap:7px}.preview-photo-actions input{max-width:195px}.preview-photo-picker strong{font-size:14px}.preview-photo-picker small{font-size:11px}.baseline-replay>.preview-photo-picker{margin:12px 14px}.choice-start{gap:8px;font-size:12px}.review-season-sets{grid-template-columns:1fr}}
