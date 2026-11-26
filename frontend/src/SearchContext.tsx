@@ -43,8 +43,8 @@ export function ResultPreferences({ state: s, open, compact = false }: { state: 
     return <section className="result-preferences compact-preferences" aria-label="저장된 취향과 결과 상태">
       <div><strong>{s.saved ? '저장된 취향' : '기본 취향 · 미저장'}</strong>
         <details><summary>비율 보기</summary><p className="applied-ratios">{confirmed || '취향 정보를 확인하는 중이에요.'}</p></details>
-        <p role="status" className="save-status">{status}{(s.busy || refreshing) && ' · 결과 갱신 중'}</p>
-        {(waiting || refreshing) && <p className="previous-result">아직 이전 취향으로 계산한 결과예요.</p>}
+        {(status !== '취향 미설정' || s.busy || refreshing) && <p role="status" className="save-status">{status}{(s.busy || refreshing) && ' · 결과 갱신 중'}</p>}
+        {(waiting || refreshing) && <p className="previous-result">{similarity ? '취향 변경은 개인화순에 적용돼요. 현재 유사도순은 유지돼요.' : '아직 이전 취향으로 계산한 결과예요.'}</p>}
         {!similarity && s.results && <details><summary>현재 결과의 취향 기준</summary><p>{summary || '구분 정보 없음'}{!saved && ' · 기본값(미저장)'}</p></details>}
       </div><button onClick={open}>취향 바꾸기</button>
     </section>;

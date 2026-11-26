@@ -10,8 +10,8 @@ export function ItemCard({item,app,reference,pick,children}:{item:Item;app:Retur
     <div className="item-image">{imageFailed?<div className="placeholder">사진을 불러오지 못했어요<br/>{item.name}</div>:<img src={imageUrl(item.item_id)} alt={item.name} loading="lazy" onError={()=>{setImageFailed(true);void app.event('image_error',item,reference).catch(app.fail);}}/>}{item.locked&&<span className="locked">고정한 옷</span>}</div>
     <div className="item-content"><small>{item.brand}</small><h3 title={item.name}>{item.name}</h3>
       <p className="item-price"><strong>{money(item.price)}</strong>{typeof item.discount_rate==='number'&&item.discount_rate>0&&<span>{discountPercent(item.discount_rate)} 할인</span>}</p>
-      <small className="price-date">가격 확인 {item.price_checked_at?new Date(item.price_checked_at).toLocaleDateString('ko-KR'):'정보 없음'}</small>
       {pick&&<button className="primary" onClick={()=>void app.pick(item,reference)}>이 옷으로 코디 →</button>}
+      <small className="price-date">가격 확인 {item.price_checked_at?new Date(item.price_checked_at).toLocaleDateString('ko-KR'):'정보 없음'}</small>
       {children}
       <details className="item-details"><summary>상품 정보 · 점수와 이유</summary>
         {typeof item.personal_components?.persona_norm==='number'&&<p>후보 내 취향 점수 {item.personal_components.persona_norm.toFixed(3)} · 서버 계산 상대값</p>}
