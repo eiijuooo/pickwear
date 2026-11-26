@@ -61,3 +61,10 @@
 !frontend/src/**
 !frontend/public/
 !frontend/public/**
+!frontend/demo-candidate/
+!frontend/demo-candidate/*.ts
+!frontend/demo-candidate/*.tsx
+!frontend/demo-candidate/*.css
+!frontend/demo-candidate/*.json
+!frontend/demo-candidate/production/
+!frontend/demo-candidate/production/index.html

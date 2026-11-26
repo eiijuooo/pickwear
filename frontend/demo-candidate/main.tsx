@@ -6,6 +6,7 @@ import '../src/panels.css';
 import '../src/responsive.css';
 import '../src/search-context.css';
 import './candidate.css';
+import './polish.css';
 const baseline=new URLSearchParams(location.search).get('view')==='current';
 document.body.classList.toggle('demo-candidate',!baseline);
 createRoot(document.getElementById('root')!).render(<>

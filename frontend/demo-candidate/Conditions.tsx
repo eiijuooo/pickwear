@@ -10,6 +10,7 @@ export function Conditions({result}:{result:SearchResponse}){
       {(g.preferred||g.avoid)&&<p>개인화순에 반영: {g.preferred&&`선호 ${g.preferred}`} {g.avoid&&`회피 ${g.avoid}`}</p>}
       {g.residual&&<p>별도 해석 안 됨: “{g.residual}”</p>}
       {g.textVectorUsed&&<p>문장 전체를 유사도 검색에 사용했어요.</p>}
+      {result.trace.some(t=>t.stage==='Q5'&&t.source==='index')&&result.trace.some(t=>t.stage==='Q4'&&Array.isArray(t.vector_inputs)&&t.vector_inputs.includes('image'))&&<p>사진을 유사도 검색에 사용했어요. 포켓·기장은 별도 필터로 확인하지 않아요.</p>}
       {g.relaxed&&<p>결과가 부족해 완화한 조건: {g.relaxed}</p>}
       {g.ignored.length>0&&<p>꺼져 있는 조건: {g.ignored.join(' · ')}</p>}
     </details>

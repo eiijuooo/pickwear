@@ -21,7 +21,7 @@ export function SearchGuidance({ result }: { result: SearchResponse }) {
   </section>;
 }
 
-export function ResultPreferences({ state: s, open }: { state: State; open: () => void }) {
+export function ResultPreferences({ state: s, open, compact = false }: { state: State; open: () => void; compact?: boolean }) {
   const applied = s.results ? s.resultRatios : s.confirmedRatios;
   const saved = s.results ? s.resultSaved : s.saved;
   const summary = applied ? s.personas.filter(p => (applied[p.key] || 0) > 0)
@@ -35,6 +35,20 @@ export function ResultPreferences({ state: s, open }: { state: State; open: () =
   const refreshing = !!s.results && s.resultPreferenceRevision !== s.confirmedRevision;
   const status = featureReadFailed ? '취향 조회 실패 · 기본 취향으로 임시 표시' :
     defaultResult && !waiting && !refreshing ? '취향 미설정' : s.saveStatus;
+  if (compact) {
+    const confirmed = s.personas.filter(p => (s.confirmedRatios[p.key] || 0) > 0)
+      .sort((a,b) => s.confirmedRatios[b.key] - s.confirmedRatios[a.key])
+      .map(p => `${p.name} ${Number(s.confirmedRatios[p.key].toFixed(1))}%`).join(' · ');
+    const similarity = s.order === 'similarity' && !!s.results?.similarity_results;
+    return <section className="result-preferences compact-preferences" aria-label="저장된 취향과 결과 상태">
+      <div><strong>{s.saved ? '저장된 취향' : '기본 취향 · 미저장'}</strong>
+        <details><summary>비율 보기</summary><p className="applied-ratios">{confirmed || '취향 정보를 확인하는 중이에요.'}</p></details>
+        <p role="status" className="save-status">{status}{(s.busy || refreshing) && ' · 결과 갱신 중'}</p>
+        {(waiting || refreshing) && <p className="previous-result">아직 이전 취향으로 계산한 결과예요.</p>}
+        {!similarity && s.results && <details><summary>현재 결과의 취향 기준</summary><p>{summary || '구분 정보 없음'}{!saved && ' · 기본값(미저장)'}</p></details>}
+      </div><button onClick={open}>취향 바꾸기</button>
+    </section>;
+  }
   return <section className="result-preferences" aria-label="결과에 반영된 취향">
     <div><strong>{!s.results ? '현재 취향' : s.order === 'similarity' && s.results?.similarity_results ? '개인화순에 사용할 취향' : '현재 결과에 적용된 취향'}{summary && !saved && (featureReadFailed ? ' · 기본값(임시 적용)' : ' · 기본값(미저장)')}</strong>
       <p className="applied-ratios">{summary || (s.preferencesReady ? '적용된 취향 정보 없음' : '취향을 불러오는 중이에요.')}</p>

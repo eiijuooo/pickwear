@@ -1,0 +1,42 @@
+.demo-general-outfit{border:0;background:transparent;padding:8px 0;color:#37594c;font-size:13px;text-decoration:underline}
+.compact-preferences{padding:10px 12px;align-items:center}
+.compact-preferences>div{min-width:0;flex:1}
+.compact-preferences strong{font-size:13px}
+.compact-preferences details{display:inline-block;margin:0 0 0 10px;font-size:12px}
+.compact-preferences details[open]{display:block;margin:8px 0}
+.compact-preferences summary{cursor:pointer}
+.compact-preferences p.save-status{margin:3px 0 0;font-size:11px}
+.compact-preferences .previous-result{margin:4px 0;color:#765826;font-size:12px}
+.demo-candidate .compact-preferences button{padding:9px;white-space:nowrap}
+.comparison-anchor{scroll-margin-top:16px}
+.compare-panel small{display:block;font-size:12px;line-height:1.6;margin-top:12px}
+.compare-panel .compare-grid button{display:block;width:100%;margin-top:7px}
+.compare-tray{position:sticky;top:8px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;margin:10px 0;background:#e5eee4;border:1px solid #b6cbb9;border-radius:9px;font-size:13px}
+.compare-tray button{padding:8px 12px}
+.board-overview{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:12px;background:#f4f7f2;border:1px solid #bdcfc0;border-radius:10px;padding:10px 14px}
+.board-overview img{width:38px;height:46px;object-fit:contain;background:#eee}
+.board-overview>div{min-width:0;flex:1;display:grid;gap:4px}
+.board-overview small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.board-overview strong{font-size:17px}
+.board-overview button{white-space:nowrap;padding:9px;font-size:12px}
+.demo-outfit .outfit-summary,.demo-outfit .swap-alternatives{scroll-margin-top:90px}
+.season-note{color:#6a705f;font-size:12px;line-height:1.6}
+.swap-alternatives>button{margin:12px 10px 12px 0}
+@media(max-width:700px){
+ .demo-candidate .search-intro h1{margin:0 0 14px;font-size:22px}
+ .demo-candidate .result-heading{margin-top:12px}
+ .demo-candidate .selected-photo{margin:6px 0 0}
+ .demo-candidate .selected-photo button{padding:7px 10px;font-size:12px}
+ .demo-candidate .compact-preferences{padding:8px 10px}
+ .compact-preferences details{font-size:11px;margin-left:7px}
+ .compact-preferences p.save-status{font-size:10px}
+ .sort-line p{line-height:1.5}
+ .demo-general-outfit{font-size:11px;padding:7px 0}
+ .compare-panel>p{font-size:12px;line-height:1.6}
+ .compare-panel small{font-size:10px}
+ .board-overview{gap:8px;padding:8px 10px}
+ .board-overview strong{font-size:15px}
+ .board-overview small{font-size:10px}
+ .board-overview button{font-size:11px;padding:8px}
+ .demo-outfit .outfit-options{scroll-margin-top:100px}
+}

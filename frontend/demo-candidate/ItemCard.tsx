@@ -5,7 +5,7 @@ import type {Item} from '../src/types';
 import type {useApp} from '../src/useApp';
 export function ItemCard({item,app,reference,pick,children}:{item:Item;app:ReturnType<typeof useApp>;reference?:string;pick?:boolean;children?:React.ReactNode}){
   const [reason,setReason]=useState(''),[pending,setPending]=useState(false),[imageFailed,setImageFailed]=useState(false);
-  const explain=async()=>{setPending(true);try{const r=await api.explain({user_id:app.s.user,item_ids:[item.item_id],context:'',result_request_id:reference});setReason(`${r.reasons[0]} (${r.reason_source==='template'?'규칙 문장':'AI 문장'})`);}catch(e){app.fail(e);}finally{setPending(false);}};
+  const explain=async()=>{if(pending)return;setPending(true);try{const r=await api.explain({user_id:app.s.user,item_ids:[item.item_id],context:'',result_request_id:reference});setReason(`${r.reasons[0]} (${r.reason_source==='template'?'규칙 문장':r.trace.some(t=>t.stage==='A5'&&t.source==='cache')?'AI 문장 · 캐시':'AI 문장'} · ${r.reason_basis?.[0]==='recommendation_evidence'?'추천 계산 근거':'상품 요약'})`);}catch(e){app.fail(e);}finally{setPending(false);}};
   return <article className="demo-item" data-item-id={item.item_id}>
     <div className="item-image">{imageFailed?<div className="placeholder">사진을 불러오지 못했어요<br/>{item.name}</div>:<img src={imageUrl(item.item_id)} alt={item.name} loading="lazy" onError={()=>{setImageFailed(true);void app.event('image_error',item,reference).catch(app.fail);}}/>}{item.locked&&<span className="locked">고정한 옷</span>}</div>
     <div className="item-content"><small>{item.brand}</small><h3 title={item.name}>{item.name}</h3>
