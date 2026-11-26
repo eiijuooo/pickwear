@@ -1,0 +1,225 @@
+{
+  "starting_head": "be9b2492619fec5ddbf3391e6242687341ebe63d",
+  "implementation_sha": "2ede28e335e1844d258575e3a6f24071a30db7f5",
+  "branch": "codex/v1-choice-review-20261125",
+  "production_code": "4ac79462fdee0379853b9d9624a1fe05ea960d64",
+  "catalog": "v20261125-0215",
+  "deployment_performed": false,
+  "provider_calls": 0,
+  "human_evaluators": 0,
+  "human_results": {
+    "wear_intent": "unverified",
+    "alternative_purchase": "unverified",
+    "first_use_success": "unverified"
+  },
+  "sample_counts": {
+    "prior_outfits": 12,
+    "prior_top_alternatives": 71,
+    "historical_outfit": 1,
+    "photo_originals": 1,
+    "photo_top_candidates": 5
+  },
+  "missing_top": {
+    "value": {
+      "current": {
+        "sets": 3,
+        "sets_with_top": 0,
+        "swappable_top_sets": 0,
+        "totals": [
+          198990,
+          190900,
+          198900
+        ]
+      },
+      "existing_no_outer_option": {
+        "sets": 3,
+        "sets_with_top": 3,
+        "swappable_top_sets": 3,
+        "totals": [
+          190790,
+          198900,
+          189900
+        ]
+      }
+    },
+    "quality": {
+      "current": {
+        "sets": 3,
+        "sets_with_top": 0,
+        "swappable_top_sets": 0,
+        "totals": [
+          190900,
+          194400,
+          198900
+        ]
+      },
+      "existing_no_outer_option": {
+        "sets": 3,
+        "sets_with_top": 3,
+        "swappable_top_sets": 3,
+        "totals": [
+          198900,
+          197890,
+          194890
+        ]
+      }
+    }
+  },
+  "season": {
+    "historical_output_reproduced": true,
+    "runs": {
+      "unspecified": {
+        "sets": 3,
+        "swappable_top_sets": 3,
+        "all_items_include_fall": [
+          false,
+          true,
+          false
+        ],
+        "totals": [
+          137290,
+          121400,
+          108700
+        ]
+      },
+      "fall_soft": {
+        "sets": 3,
+        "swappable_top_sets": 3,
+        "all_items_include_fall": [
+          true,
+          false,
+          false
+        ],
+        "totals": [
+          121400,
+          126090,
+          108700
+        ]
+      },
+      "fall_filter_proposal": {
+        "sets": 3,
+        "swappable_top_sets": 3,
+        "all_items_include_fall": [
+          true,
+          true,
+          true
+        ],
+        "totals": [
+          137090,
+          121400,
+          121700
+        ]
+      }
+    }
+  },
+  "preview_http": [
+    {
+      "url": "http://127.0.0.1:19681/current.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:19681/?variant=a",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:19681/?variant=b",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:19681/mobile.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:19681/review.html#outfits",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:19681/review.html#photo",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:19681/followup.json",
+      "status": 200
+    }
+  ],
+  "runtime": "Static loopback replay; production React baseline adapter and two alternatives; no API or Redis connection",
+  "build": {
+    "typescript": "pass",
+    "vite": "pass"
+  },
+  "unit_checks": {
+    "finite_diagnostics": 4,
+    "search_gate": 4,
+    "study_identity": 5
+  },
+  "readiness": {
+    "observed_at_kst": "2026-11-25T14:46:26.108127+09:00",
+    "same_deployments_and_images": true,
+    "same_volume_ids_and_mounts": true,
+    "shared_ai_state_matches": true,
+    "catalog_states_match": true,
+    "provider_counter_delta": {
+      "A3": 0,
+      "A4": 0,
+      "A5": 0
+    },
+    "checks_pass": false
+  },
+  "https_observation": "Separate safe health GET reported CERTIFICATE_VERIFY_FAILED: certificate is not yet valid; HTTPS not passed; TLS verification was not disabled.",
+  "evidence": [
+    {
+      "path": "tmp/v1-choice-followup-20261125/analysis.json",
+      "sha256": "67e084e6a4d4418f41f6bc3917e14e9cf3f1a9309b79704287dab92cd17ee191"
+    },
+    {
+      "path": "tmp/v1-choice-followup-20261125/historical-season.json",
+      "sha256": "2ce3cd6a8ae215b37ce62f0b058211749da97d74f3b8fb0a649ac42f950b7081"
+    },
+    {
+      "path": "tmp/v1-choice-followup-20261125/audit.json",
+      "sha256": "43ad89abb2d215b50c2e4d9bd289143708afd48ee6d6360bef2a2b0b6b76ca73"
+    },
+    {
+      "path": "tmp/v1-choice-followup-20261125/browser-1795685949010/verification.json",
+      "sha256": "81e3cb4a8be0b0bd9363095ffc7fce32462e779416d339145854a372bdbe325c"
+    },
+    {
+      "path": "tmp/v1-choice-followup-20261125/browser-1795686096361/verification.json",
+      "sha256": "fb97b660c519848c63addfbd9641f4276ed2b99617e8c5737b505d86a9e5723a"
+    },
+    {
+      "path": "tmp/v1-choice-followup-20261125/final-1795686575002/verification.json",
+      "sha256": "86f691a9c7b408cc92558ee941fc9d38ea4d4aeb5c035424dc1175b0d05ca18e"
+    },
+    {
+      "path": "tmp/v1-choice-followup-20261125/final-1795686781263/verification.json",
+      "sha256": "23c316e4d4c508a6ce3e9af92423621a4776b428f7c40fdaedfb34b057028723"
+    },
+    {
+      "path": "tmp/v1-choice-followup-20261125/final-1795686899777/verification.json",
+      "sha256": "53d6dd1ca85973aa5c6ae583cef1f3d3b23845e31c1514c9183dfa5b31b86657"
+    }
+  ],
+  "material_hashes": {
+    "original": "3fe20c17667c282b0d3f31ee67a9b1db03e8468a33725584dff2d8525a01a24c",
+    "base_data": "a03000c7ba30b8cccf86d0c2b91405b7ef9af612cdd289c682b21db994913863",
+    "followup": "f32afe630629628b989602bcbea4bafe996ebcab9cbb174b85a4f742ac1aace4"
+  },
+  "preservation": {
+    "prior_materials": {
+      "data.json": true,
+      "manifest.json": true,
+      "original.png": true
+    },
+    "user_docs": true,
+    "production_source_unchanged": true
+  },
+  "limitations": [
+    "No human first-use or wear/purchase choices",
+    "One prior photo only; identity unconfirmed",
+    "No live backend test this turn",
+    "390px viewport, not physical mobile",
+    "Original UI needs scroll to revisit total after replacement",
+    "No new product policy or deployment"
+  ]
+}
