@@ -1,0 +1,21 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require('../tmp/v1-browser-deps/node_modules/playwright');
+const root=path.resolve(__dirname,'..'),base=path.join(root,'tmp/v1-demo-candidate-20261126'),out=path.join(base,'missing-'+Date.now());fs.mkdirSync(out);
+const origin='http://127.0.0.1:19682',ev={scope:'real isolated API; existing anchor and budget; no policy changes',responses:[],checks:[]};
+const save=()=>fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(ev,null,2));
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),page=await ctx.newPage();
+ await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ page.on('response',r=>{const endpoint=new URL(r.url()).pathname;if(endpoint.startsWith('/api/')&&!endpoint.includes('/images'))r.json().then(body=>{ev.responses.push({endpoint,status:r.status(),body});save();}).catch(()=>{});});
+ const wait=endpoint=>page.waitForResponse(r=>new URL(r.url()).pathname===endpoint,{timeout:25000});
+ try{
+  await page.goto(origin);await page.locator('.demo-grid .demo-item').first().waitFor();await page.getByRole('button',{name:'취향 바꾸기',exact:true}).click();
+  let pending=wait('/api/onboarding/select');await page.locator('.persona-range').filter({hasText:'품질 중시형'}).locator('input').focus();await page.locator('.persona-range').filter({hasText:'품질 중시형'}).locator('input').press('End');assert((await(await pending).json()).stored);await page.getByRole('button',{name:'취향 서랍 닫기',exact:true}).click();
+  pending=wait('/api/personalized-search');await page.getByLabel('찾고 싶은 옷',{exact:true}).fill('LOT.032 치노 트라우저 카키');await pending;await page.locator('[data-item-id="1734014"]').first().waitFor();
+  pending=wait('/api/budget-set');await page.locator('.demo-grid>[data-item-id="1734014"]').getByRole('button',{name:'이 옷으로 코디 →',exact:true}).click();const automatic=await(await pending).json();await page.locator('.demo-outfit-grid .demo-item').first().waitFor();ev.automatic=automatic;
+  const noTop=automatic.sets.findIndex(s=>!s.some(i=>i.slot==='top'));assert(noTop>=0,'real request produced no missing-top set');await page.locator('.set-tabs button').nth(noTop).click();await page.getByLabel('상의 없는 코디 안내').waitFor();assert.equal(await page.getByRole('button',{name:'상의 바꾸기',exact:true}).count(),0);await page.screenshot({path:path.join(out,'no-top-390.png'),fullPage:true});
+  pending=wait('/api/budget-set');await page.getByRole('button',{name:'아우터 제외하고 다시 찾기',exact:true}).click();const noOuter=await(await pending).json();await page.getByRole('button',{name:'상의 바꾸기',exact:true}).waitFor();assert(noOuter.sets.every(s=>s.some(i=>i.slot==='top')&&s.some(i=>i.item_id==='1734014'&&i.locked)&&!s.some(i=>i.slot==='outer')));
+  pending=wait('/api/outfit/swap');await page.getByRole('button',{name:'상의 바꾸기',exact:true}).click();const swap=await(await pending).json();assert(swap.alternatives.length);ev.noOuter=noOuter;ev.swap=swap;
+  for(const rows of [...automatic.sets,...noOuter.sets])assert.equal(rows.reduce((n,i)=>n+i.price,0),rows[0].set_total_price);
+  await page.screenshot({path:path.join(out,'no-outer-top-options-390.png'),fullPage:true});ev.checks.push({name:'missing top: no impossible top-swap; real exclude-outer adds tops; fixed item and sums maintained',pass:true,sets_before:automatic.sets.length,sets_after:noOuter.sets.length,top_alternatives:swap.alternatives.length});
+  assert(ev.responses.every(r=>!r.body.ai?.provider_calls));
+ }catch(e){ev.error=String(e.stack);await page.screenshot({path:path.join(out,'failure.png'),fullPage:true}).catch(()=>{});process.exitCode=1;}finally{await browser.close();save();console.log(JSON.stringify({out,checks:ev.checks,error:ev.error}));}})();
