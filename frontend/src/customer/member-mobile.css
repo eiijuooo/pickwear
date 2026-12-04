@@ -1,0 +1,83 @@
+/* Member layout only. API, editing state and actions remain shared with desktop. */
+.outfit-overview{display:none}
+.pickwear.member-customer .outfit-before-save:empty{display:none}
+.pickwear.member-customer .outfit-before-save .season-guidance{margin:12px 0;padding:12px 14px;font-size:13px;line-height:1.55}
+.pickwear.member-customer .season-conflict-summary{margin:6px 0}
+.pickwear.member-customer .season-guidance details{margin:6px 0}
+.pickwear.member-customer .season-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pickwear.member-customer .season-actions button{min-height:44px;white-space:normal}
+.pickwear.member-customer .set-tabs{margin:10px 0;gap:6px}
+.pickwear.member-customer .set-tabs button{min-height:44px;flex:1;padding:8px 6px}
+
+@media(max-width:760px){
+ .pickwear.account-strip{padding:4px 16px;gap:8px;min-height:44px;font-size:13px}
+ .pickwear.member-customer .app-shell{padding:0 14px}
+ .pickwear.member-customer .customer-header{height:auto;min-height:62px;gap:8px;padding:8px 0;flex-wrap:wrap}
+ .pickwear.member-customer .customer-header .logo{font-size:26px;min-height:44px}
+ .pickwear.member-customer .customer-header nav{width:auto;flex:1;justify-content:flex-end;gap:2px}
+ .pickwear.member-customer .customer-header nav button{font-size:13px;min-height:44px;padding:8px 6px;white-space:nowrap}
+ .pickwear.member-customer .customer-steps{margin:4px 0 14px;padding:8px 0;gap:6px}
+ .pickwear.member-customer .customer-steps li{font-size:12px;gap:5px;white-space:nowrap}
+ .pickwear.member-customer .step-number{width:28px;height:28px;min-width:28px;font-size:14px}
+ .pickwear.member-customer .mobile-workspace-tabs{margin:8px 0}
+ .pickwear.member-customer .outfit-panel{padding:14px}
+ .pickwear.member-customer .outfit-panel .section-heading{gap:8px;margin-bottom:8px}
+ .pickwear.member-customer .outfit-panel .section-heading .eyebrow{display:none}
+ .pickwear.member-customer .outfit-panel h2{font-size:22px}
+ .pickwear.member-customer .back-search{font-size:13px;min-height:44px;padding:8px}
+ .pickwear.member-customer .outfit-panel>.muted{display:none}
+ .pickwear.member-customer .set-tabs button{font-size:13px}
+ .pickwear.member-customer .outfit-overview{display:flex;gap:6px;margin:12px 0 6px}
+ .pickwear.member-customer .outfit-overview figure{flex:1;min-width:0;margin:0}
+ .pickwear.member-customer .outfit-overview .saved-image{height:140px;border-radius:10px}
+ .pickwear.member-customer .outfit-overview img{width:100%;height:100%;object-fit:contain}
+ .pickwear.member-customer .outfit-overview figcaption{text-align:center;padding:7px 0;font-size:13px}
+ .pickwear.member-customer .outfit-overview figcaption b{color:#383b84}
+ .pickwear.member-customer .outfit-products,
+ .pickwear.member-customer .outfit-products:has(>div:nth-child(2):last-child){grid-template-columns:1fr;gap:8px;margin:8px 0}
+ .pickwear.member-customer .outfit-products>div{border:1px solid #e3e1da;border-radius:12px;padding:10px 12px;background:white}
+ .pickwear.member-customer .outfit-products>div>h3{min-height:0;margin:0 0 6px;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+ .pickwear.member-customer .outfit-products>div>h3 small{display:inline;font-size:12px;color:#383b84}
+ .pickwear.member-customer .outfit-products .product-card{border:0;border-radius:0;overflow:visible}
+ .pickwear.member-customer .outfit-products .product-image{display:none}
+ .pickwear.member-customer .outfit-products .product-info{padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}
+ .pickwear.member-customer .outfit-products .product-info>h3{grid-column:1/-1;margin:0;min-height:0;font-size:14px;line-height:1.45}
+ .pickwear.member-customer .outfit-products .product-price{align-self:center;grid-column:1}
+ .pickwear.member-customer .outfit-products .product-price strong{font-size:17px}
+ .pickwear.member-customer .outfit-products .product-info>button{grid-column:2;grid-row:2/4;align-self:center;min-height:44px;padding:8px 10px;font-size:13px;max-width:140px}
+ .pickwear.member-customer .outfit-products .product-info>small{grid-column:1;font-size:12px;line-height:1.5}
+ .pickwear.member-customer .outfit-products .product-info>.purchase-note{grid-column:1/-1}
+ .pickwear.member-customer .outfit-products .product-info>.style-status{display:none}
+ .pickwear.member-customer .outfit-products .product-details{grid-column:1/-1;margin:0;padding:0;font-size:13px}
+ .pickwear.member-customer .outfit-products .product-details summary{font-size:13px;padding:10px 0;min-height:44px}
+ .pickwear.member-customer .outfit-summary{margin:10px 0;padding:14px}
+ .pickwear.member-customer .outfit-summary .fixed-summary{display:none}
+ .pickwear.member-customer .outfit-summary .budget-summary{padding:0;margin:0 0 12px}
+ .pickwear.member-customer .budget-heading{gap:4px;flex-direction:column;align-items:flex-start}
+ .pickwear.member-customer .budget-heading strong{font-size:20px}
+ .pickwear.member-customer .budget-heading p{margin:3px 0;font-size:14px}
+ .pickwear.member-customer .save-outfit{padding-top:12px;gap:10px}
+ .pickwear.member-customer .save-outfit input{min-height:44px;font-size:16px}
+ .pickwear.member-customer .swap-feedback p{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+ .pickwear.member-customer .top-requirement{padding:12px;font-size:14px}
+ .pickwear.member-customer .outfit-settings input,.pickwear.member-customer .outfit-settings select{font-size:16px}
+ .pickwear.member-customer .outfit-settings{margin:14px 0}
+ .pickwear.member-customer .season-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pickwear.member-customer .season-actions button{font-size:13px;padding:8px;line-height:1.45}
+ .pickwear.member-customer .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+ .pickwear.member-customer .product-grid .product-info{padding:10px;gap:8px}
+ .pickwear.member-customer .product-grid .product-price strong{font-size:17px}
+ .pickwear.member-customer .product-grid .outfit-button{font-size:13px;min-height:44px;white-space:normal}
+ .pickwear.member-customer .product-grid .product-info>button{min-height:44px}
+ .pickwear.member-customer .saved-items{display:grid;grid-template-columns:1fr;gap:16px}
+ .pickwear.member-customer .saved-items>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:5px 12px}
+ .pickwear.member-customer .saved-items .saved-image{grid-column:1;grid-row:1/6;height:132px}
+ .pickwear.member-customer .saved-items h3{font-size:14px}
+ .pickwear.member-customer .saved-items>div>:not(.saved-image){grid-column:2}
+ .pickwear.member-customer .saved-actions>button{flex:1;min-height:44px}
+ .pickwear.member-customer .outfit-panel,.pickwear.member-customer .closet-page{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+ .pickwear.member-customer .customer-header nav{flex-basis:100%;justify-content:space-between}
+ .pickwear.member-customer .outfit-overview .saved-image{height:124px}
+}

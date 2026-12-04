@@ -1,0 +1,38 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>카탈로그 정제 결과</title><style>
+:root{font-family:system-ui,"맑은 고딕",sans-serif;color:#172033;background:#f3f5f8}*{box-sizing:border-box}
+body{margin:0;padding:24px;max-width:1400px;margin-inline:auto}h1{font-size:28px}h2{margin-top:40px}
+header,.panel{padding:24px;background:white;border-radius:16px;margin-bottom:20px}p{line-height:1.65}
+nav{display:flex;gap:16px;flex-wrap:wrap}a{color:#373b84}button,input,select{font:inherit;padding:10px;border:1px solid #b5bed0;border-radius:8px}
+button{cursor:pointer;background:white;color:#27345a}button:disabled{opacity:.5}label{display:inline-flex;gap:8px;align-items:center;margin:6px 12px 6px 0}
+.stats{font-size:20px;font-weight:700}.muted{color:#53627a}.warning{border-left:4px solid #b97519;padding-left:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{overflow:hidden;background:white;border-radius:14px;border:1px solid #d9dfeb}
+.card>img{width:100%;height:280px;object-fit:contain;background:#fff}.card>div{padding:16px}h3{font-size:16px;line-height:1.5}.tag{padding:4px 8px;font-size:13px;border-radius:5px;background:#e3e7ee}
+.tag.eligible{background:#dcf1e7}.tag.excluded{background:#f8e3e3}.tag.review{background:#f8ecd3}code{font-size:11px;overflow-wrap:anywhere}details{line-height:1.6}summary{cursor:pointer}
+.table-wrap{overflow:auto}table{border-collapse:collapse;min-width:800px;width:100%}th,td{text-align:left;padding:12px;border-bottom:1px solid #e3e7ed;font-size:14px}th{background:#eef1f7}
+.pages{display:flex;gap:16px;align-items:center;margin-top:16px}.empty{padding:30px}
+@media(max-width:700px){body{padding:12px}header,.panel{padding:16px}.grid{grid-template-columns:1fr}.card{display:grid;grid-template-columns:110px 1fr}.card>img{height:160px}.card>div{padding:12px}h1{font-size:23px}.stats{font-size:18px}}
+</style><header><p class="muted">후보 __CATALOG__ · 운영 미반영 · AI 호출 0회</p><h1>코디용 데이터 전수 정제</h1>
+<p class="stats">전체 10,410개<br>__COUNTS__</p>
+<p>모든 상품의 등록 분류·판매명·구매 단위·슬롯·기존 큐레이션 사유를 검사했습니다. 상품 설명은 현재 원천 스키마에 없습니다. 실제 사진 __IMAGES__개를 대표·경계 근거로 대조했으며, 전체 사진을 사람이 확인했다는 뜻은 아닙니다.</p>
+<p class="warning">기존 서비스 10,246개에서 신규 제외 __NEW_EXCLUDED__개·검토 대기 __REVIEW__개를 분리했습니다. 기존 제외 164개는 원래 운영 검색에 없었습니다. 검토 대기는 삭제 확정이 아니며 이번 후보에서 검색·추천·코디·교체·고정에 사용하지 않습니다.</p>
+<nav><a href="#examples">사진·경계 사례</a><a href="#all">전체 10,410개 조회</a><a href="verification.json">실제 격리 API 응답</a><a href="decisions.jsonl" download>전체 판정·원천 근거 내려받기</a><a href="labeling-scope.json">라벨링 보류 범위</a></nav></header>
+<section class="panel"><h2 style="margin-top:0">검수 범위</h2><p>검색·추천·코디 실제 앱 코드를 ASGI로 연결하고, 메모리 Redis 어댑터·임시 SQLite를 사용했습니다. 실제 운영 Redis·새 컨테이너·외부 HTTPS 전환 검수를 대신하지 않습니다. 기존 성공 벡터를 재사용했으며 새 공급자 호출은 없습니다.</p>
+<p>원본 데이터와 과거 저장 코디는 유지합니다. 제외된 상품을 다시 편집하려 하면 구체적인 사유와 재선택을 안내합니다. 일반 후디·조거·트랙 팬츠·바람막이와 브라운 색상 상품은 유지합니다.</p>
+<p>기존 스타일 라벨 24개·보류 10개를 보존했습니다. 신규 __LABELS__개 라벨링은 비용 결정과 실행 모두 보류입니다. 적격 판정은 스타일 정확도·착용 적합성 판정이 아닙니다.</p></section>
+<h2 id="examples">실제 사진으로 대조한 __IMAGES__개</h2><p class="muted">원본 바이트와 카탈로그의 이미지 해시를 대조했습니다. 아래 관찰은 에이전트 관찰이며 사람 판단으로 집계하지 않습니다.</p><section class="grid">__CARDS__</section>
+<section class="panel" id="all"><h2 style="margin-top:0">전체 상품 판정</h2><label>구분 <select id="state"><option value="">전체</option><option value="eligible">적격 후보</option><option value="excluded">제외</option><option value="review">검토 대기</option></select></label>
+<label>상품 ID·이름·사유 <input id="query" type="search" placeholder="예: 브라운, 1685307"></label><p id="count" aria-live="polite"></p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>판매 상품</th><th>등록 품목</th><th>기존 가격</th><th>판정</th><th>사유</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pages"><button id="prev">이전</button><span id="page"></span><button id="next">다음</button></div></section>
+<script type="application/json" id="data">__DATA__</script><script>
+const records=JSON.parse(document.getElementById('data').textContent),size=50,names={eligible:'적격 후보',excluded:'제외',review:'검토 대기'};
+let page=0;const get=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){const q=get('query').value.trim().toLowerCase(),state=get('state').value;
+ const rows=records.filter(r=>(!state||r.status===state)&&(!q||[r.id,r.name,r.category,r.reason].join(' ').toLowerCase().includes(q)));
+ const pages=Math.max(1,Math.ceil(rows.length/size));page=Math.min(page,pages-1);
+ get('count').textContent=`${rows.length.toLocaleString()}개 · 한 페이지 50개`;get('page').textContent=`${page+1} / ${pages}`;
+ get('rows').innerHTML=rows.slice(page*size,(page+1)*size).map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.name)}</td><td>${esc(r.category)}</td><td>${Number(r.price).toLocaleString()}원</td><td>${names[r.status]}</td><td>${esc(r.reason)}</td></tr>`).join('');
+ get('prev').disabled=page===0;get('next').disabled=page===pages-1;
+}get('query').oninput=get('state').onchange=()=>{page=0;render()};get('prev').onclick=()=>{page--;render()};get('next').onclick=()=>{page++;render()};render();
+</script></html>

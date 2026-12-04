@@ -1,0 +1,38 @@
+server {
+    listen ${PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    resolver ${RESOLVERS} valid=5s;
+    set $gateway_address ${GATEWAY_HOST}:${GATEWAY_PORT};
+    client_max_body_size 8m;
+    auth_basic ${SITE_AUTH_REALM};
+    auth_basic_user_file /tmp/site.htpasswd;
+
+    location = /readyz {
+        auth_basic off;
+        default_type text/plain;
+        return 200 'ready\n';
+    }
+    location = /api/admin { return 404; }
+    location ^~ /api/admin/ { return 404; }
+    location /api/ {
+        proxy_pass http://$gateway_address;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        # Never forward caller-provided account attestations. Public HTTP edge
+        # must be the only external ingress; private environment is trusted.
+        proxy_set_header X-Account-Proxy-Key "${ACCOUNT_PROXY_SECRET}";
+        proxy_set_header X-Account-Client-IP $http_x_real_ip;
+        proxy_set_header Authorization "";
+        proxy_set_header X-Admin-Token "";
+        proxy_intercept_errors off;
+    }
+    location = /health {
+        proxy_pass http://$gateway_address;
+        proxy_set_header Authorization "";
+        proxy_set_header X-Admin-Token "";
+        proxy_intercept_errors off;
+    }
+    location / { try_files $uri $uri/ /index.html; }
+}

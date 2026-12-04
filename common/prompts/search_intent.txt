@@ -1,0 +1,1 @@
+Map supported intent to conditions. unresolved quotes only unsupported fragments, never mapped intent or filler. No photo inspection: relative fit, measurements and comfort cannot be resolved.

@@ -1,0 +1,690 @@
+[
+  {
+    "query": "검정 슬랙스",
+    "expected": {
+      "colors": [
+        "black"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "회색 슬랙스",
+    "expected": {
+      "colors": [
+        "gray"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "남색 슬랙스",
+    "expected": {
+      "colors": [
+        "navy"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "갈색 슬랙스",
+    "expected": {
+      "colors": [
+        "brown"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "파랑 슬랙스",
+    "expected": {
+      "colors": [
+        "blue"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "카키 슬랙스",
+    "expected": {
+      "colors": [
+        "khaki"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "베이지 슬랙스",
+    "expected": {
+      "colors": [
+        "beige"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "흰색 슬랙스",
+    "expected": {
+      "colors": [
+        "white"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "크림 슬랙스",
+    "expected": {
+      "colors": [
+        "ivory"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "하늘색 슬랙스",
+    "expected": {
+      "colors": [
+        "skyblue"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "버건디 슬랙스",
+    "expected": {
+      "colors": [
+        "wine"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "초록 슬랙스",
+    "expected": {
+      "colors": [
+        "green"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "분홍 슬랙스",
+    "expected": {
+      "colors": [
+        "pink"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "보라 슬랙스",
+    "expected": {
+      "colors": [
+        "purple"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "빨간 슬랙스",
+    "expected": {
+      "colors": [
+        "red"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "노랑 슬랙스",
+    "expected": {
+      "colors": [
+        "yellow"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "민트 슬랙스",
+    "expected": {
+      "colors": [
+        "mint"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "오렌지 슬랙스",
+    "expected": {
+      "colors": [
+        "orange"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "은색 슬랙스",
+    "expected": {
+      "colors": [
+        "silver"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "후드",
+    "expected": {
+      "categories_l2": [
+        "후드"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "맨투맨",
+    "expected": {
+      "categories_l2": [
+        "맨투맨/스웨트셔츠"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "니트",
+    "expected": {
+      "categories_l2": [
+        "니트/스웨터"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "긴팔 티셔츠",
+    "expected": {
+      "categories_l2": [
+        "긴소매 티셔츠"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "폴로",
+    "expected": {
+      "categories_l2": [
+        "카라/헨리넥"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "민소매",
+    "expected": {
+      "categories_l2": [
+        "민소매"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "반팔 티셔츠",
+    "expected": {
+      "categories_l2": [
+        "티셔츠"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "블라우스",
+    "expected": {
+      "categories_l2": [
+        "셔츠/블라우스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "트랙탑",
+    "expected": {
+      "categories_l2": [
+        "집업/트랙탑"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "청바지",
+    "expected": {
+      "categories_l2": [
+        "데님"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "카고",
+    "expected": {
+      "categories_l2": [
+        "카고/워크"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "슬랙스",
+    "expected": {
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "츄리닝 팬츠",
+    "expected": {
+      "categories_l2": [
+        "스웨트/트레이닝"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "버뮤다",
+    "expected": {
+      "categories_l2": [
+        "쇼츠"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "레깅스",
+    "expected": {
+      "categories_l2": [
+        "레깅스"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "치마 팬츠",
+    "expected": {
+      "categories_l2": [
+        "스커트팬츠"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "코튼 팬츠",
+    "expected": {
+      "categories_l2": [
+        "코튼/기타 팬츠"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "패딩",
+    "expected": {
+      "categories_l2": [
+        "패딩"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "트렌치 코트",
+    "expected": {
+      "categories_l2": [
+        "코트"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "블레이저",
+    "expected": {
+      "categories_l2": [
+        "블레이저"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "가디건",
+    "expected": {
+      "categories_l2": [
+        "가디건"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "후드집업",
+    "expected": {
+      "categories_l2": [
+        "후드집업"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "후드 집업",
+    "expected": {
+      "categories_l2": [
+        "후드집업"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "무스탕",
+    "expected": {
+      "categories_l2": [
+        "플리스/무스탕"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "퍼 점퍼",
+    "expected": {
+      "categories_l2": [
+        "플리스/무스탕"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "점퍼",
+    "expected": {
+      "categories_l2": [
+        "재킷/점퍼"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "바람막이",
+    "expected": {
+      "categories_l2": [
+        "윈드브레이커"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "가죽자켓",
+    "expected": {
+      "categories_l2": [
+        "레더 재킷"
+      ],
+      "residual": ""
+    }
+  },
+  {
+    "query": "검정 와이드 슬랙스",
+    "expected": {
+      "colors": [
+        "black"
+      ],
+      "categories_l2": [
+        "슬랙스"
+      ],
+      "fit": null,
+      "residual": "와이드"
+    }
+  },
+  {
+    "query": "5~10만원 슬랙스",
+    "expected": {
+      "price_min": 50000,
+      "price_max": 100000,
+      "residual": ""
+    }
+  },
+  {
+    "query": "5만원대 니트",
+    "expected": {
+      "price_min": 50000,
+      "price_max": 59999
+    }
+  },
+  {
+    "query": "10만원 이하 코트",
+    "expected": {
+      "price_max": 100000
+    }
+  },
+  {
+    "query": "3만원 미만 티셔츠",
+    "expected": {
+      "price_max": 30000
+    }
+  },
+  {
+    "query": "2만원까지 반팔",
+    "expected": {
+      "price_max": 20000
+    }
+  },
+  {
+    "query": "7만원 이상 재킷",
+    "expected": {
+      "price_min": 70000
+    }
+  },
+  {
+    "query": "남성 슬랙스",
+    "expected": {
+      "gender": "men"
+    }
+  },
+  {
+    "query": "여자 니트",
+    "expected": {
+      "gender": "women"
+    }
+  },
+  {
+    "query": "남녀공용 후드",
+    "expected": {
+      "gender": "unisex"
+    }
+  },
+  {
+    "query": "박시 후드",
+    "expected": {
+      "fit": "over"
+    }
+  },
+  {
+    "query": "타이트 티셔츠",
+    "expected": {
+      "fit": "slim"
+    }
+  },
+  {
+    "query": "정핏 셔츠",
+    "expected": {
+      "fit": "regular"
+    }
+  },
+  {
+    "query": "봄 니트",
+    "expected": {
+      "season": [
+        "spring"
+      ]
+    }
+  },
+  {
+    "query": "한여름 반팔",
+    "expected": {
+      "season": [
+        "summer"
+      ]
+    }
+  },
+  {
+    "query": "가을 코트",
+    "expected": {
+      "season": [
+        "fall"
+      ]
+    }
+  },
+  {
+    "query": "한겨울 패딩",
+    "expected": {
+      "season": [
+        "winter"
+      ]
+    }
+  },
+  {
+    "query": "SS 셔츠",
+    "expected": {
+      "season": [
+        "spring",
+        "summer"
+      ]
+    }
+  },
+  {
+    "query": "FW 코트",
+    "expected": {
+      "season": [
+        "fall",
+        "winter"
+      ]
+    }
+  },
+  {
+    "query": "면접 셔츠",
+    "expected": {
+      "situation": "work"
+    }
+  },
+  {
+    "query": "소개팅 니트",
+    "expected": {
+      "situation": "date",
+      "avoid_terms": [
+        "스웨트/트레이닝"
+      ]
+    }
+  },
+  {
+    "query": "헬스 레깅스",
+    "expected": {
+      "situation": "exercise"
+    }
+  },
+  {
+    "query": "여행 바지",
+    "expected": {
+      "situation": "travel",
+      "category_l1": "pants"
+    }
+  },
+  {
+    "query": "결혼식 하객 블레이저",
+    "expected": {
+      "situation": "wedding"
+    }
+  },
+  {
+    "query": "캠핑 바람막이",
+    "expected": {
+      "situation": "outdoor"
+    }
+  },
+  {
+    "query": "편한 차림 츄리닝",
+    "expected": {
+      "situation": "casual"
+    }
+  },
+  {
+    "query": "옷 추천 좀 찾아줘",
+    "expected": {
+      "residual": ""
+    }
+  },
+  {
+    "query": "검정 멋진 와이드 슬랙스",
+    "expected": {
+      "residual": "멋진 와이드"
+    }
+  },
+  {
+    "query": "navy slim jeans",
+    "expected": {
+      "colors": [
+        "navy"
+      ],
+      "categories_l2": [
+        "데님"
+      ],
+      "residual": "slim"
+    }
+  }
+]

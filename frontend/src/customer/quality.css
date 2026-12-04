@@ -1,0 +1,18 @@
+.pickwear .search-card.is-compact{padding:12px 20px;margin-bottom:16px}
+.pickwear .submitted-search{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pickwear .submitted-search p{min-width:0;overflow-wrap:anywhere;margin:0}
+.pickwear .submitted-search button{flex-shrink:0}
+.pickwear .purchase-note{display:block;color:#6d4b16;margin:6px 0;font-size:12px}
+.pickwear .outfit-summary .swap-feedback{margin-bottom:8px}
+.pickwear .swap-feedback p{margin:4px 0}
+@media(max-width:760px){
+ .pickwear .search-card.is-compact{padding:10px 14px}
+ .pickwear .search-card[data-mobile-board=true]{display:none}
+ .pickwear .submitted-search{align-items:flex-start}
+ .pickwear .submitted-search p{font-size:13px}
+ .pickwear .style-result-main{align-items:flex-start;flex-wrap:wrap}
+}
+.top-requirement{display:grid;gap:.65rem;margin:1rem 0;padding:1rem;border:1px solid #dedbd4;border-radius:12px}
+.top-requirement .choices{display:flex;flex-wrap:wrap;gap:.5rem}
+.top-requirement small{display:block;line-height:1.5}
+.top-requirement button{white-space:normal;min-height:44px}

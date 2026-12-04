@@ -1,0 +1,2 @@
+-r requirements-m2.txt
+redis==8.1.0

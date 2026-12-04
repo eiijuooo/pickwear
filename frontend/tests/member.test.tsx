@@ -1,0 +1,70 @@
+import {afterEach,expect,it,vi} from 'vitest';
+import {render,screen,fireEvent,waitFor,cleanup} from '@testing-library/react';
+import {request} from '../src/api';
+import {setMember} from '../src/memberSession';
+import {SaveOutfit} from '../src/customer/SaveOutfit';
+import {MemberGate} from '../src/customer/MemberGate';
+
+afterEach(()=>{cleanup();setMember();vi.restoreAllMocks();});
+const member={id:'account-a',username:'alice',csrf:'test-csrf',expires_at:1};
+it('uses cookie + CSRF without replacing Basic Authorization and rejects previous-account response',async()=>{
+ setMember(member);let finish!:(r:Response)=>void;
+ const fetcher=vi.spyOn(globalThis,'fetch').mockImplementation(()=>new Promise(r=>finish=r));
+ const response=request('/api/style-profile',{user_id:'account-a'});
+ expect(fetcher.mock.calls[0][1]?.credentials).toBe('same-origin');
+ expect(fetcher.mock.calls[0][1]?.headers).toMatchObject({'X-CSRF-Token':'test-csrf'});
+ expect(fetcher.mock.calls[0][1]?.headers).not.toHaveProperty('Authorization');
+ setMember({...member,id:'account-b'});finish(new Response('{}'));
+ await expect(response).rejects.toMatchObject({name:'AbortError'});
+});
+it('retries current composition with same idempotency key and shows saved only after server confirmation',async()=>{
+ const bodies:any[]=[];let finish!:(r:Response)=>void;
+ vi.spyOn(globalThis,'fetch').mockImplementation(async(_url,init)=>{bodies.push(JSON.parse(String(init?.body)));if(bodies.length===1)return new Response(JSON.stringify({error:'account_storage_unavailable'}),{status:503});return new Promise(r=>finish=r);});
+ const outfit:any={s:{user:'a',activeSet:0,controls:{top_requirement:'thin_long_sleeve'},board:{request_id:'original',sets:[[{item_id:'fixed'},{item_id:'replacement'}]]}}};
+ render(<SaveOutfit outfit={outfit} disabled={false} open={()=>{}}/>);
+ const save=screen.getByRole('button',{name:'코디 저장'});
+ expect(save.querySelector('svg')?.getAttribute('fill')).toBe('none');
+ fireEvent.click(save);
+ await screen.findByRole('button',{name:'다시 저장'});fireEvent.click(screen.getByRole('button',{name:'다시 저장'}));
+ expect(screen.queryByText(/내 코디에 저장했어요/)).toBeNull();
+ const pending=screen.getByRole('button',{name:'저장 중…'});
+ expect(pending.querySelector('svg')?.getAttribute('fill')).toBe('none');
+ expect((pending as HTMLButtonElement).disabled).toBe(true);
+ expect(bodies[0].item_ids).toEqual(['fixed','replacement']);expect(bodies[0].idempotency_key).toBe(bodies[1].idempotency_key);
+ expect(bodies[0]).not.toHaveProperty('total');finish(new Response(JSON.stringify({saved:true,outfit:{id:'saved'}})));
+ await waitFor(()=>expect(screen.getByText(/내 코디에 저장했어요/)).toBeTruthy());
+ const saved=screen.getByRole('button',{name:'저장됨'});
+ expect(saved.querySelector('svg')?.getAttribute('fill')).toBe('currentColor');
+ expect((saved as HTMLButtonElement).disabled).toBe(true);
+ fireEvent.click(saved);expect(bodies).toHaveLength(2);
+});
+it('keeps the new composition unsaved when a previous save finishes late',async()=>{
+ let finish!:(r:Response)=>void;
+ vi.spyOn(globalThis,'fetch').mockImplementation(()=>new Promise(r=>finish=r));
+ const base={user:'a',activeSet:0,controls:{top_requirement:'thin_long_sleeve'}};
+ const outfit=(id:string):any=>({s:{...base,board:{request_id:'original',sets:[[{item_id:'fixed'},{item_id:id}]]}}});
+ const {rerender}=render(<SaveOutfit outfit={outfit('first')} disabled={false} open={()=>{}}/>);
+ fireEvent.click(screen.getByRole('button',{name:'코디 저장'}));
+ rerender(<SaveOutfit outfit={outfit('replacement')} disabled={false} open={()=>{}}/>);
+ finish(new Response(JSON.stringify({saved:true,outfit:{id:'saved'}})));
+ const save=await screen.findByRole('button',{name:'코디 저장'});
+ expect(save.querySelector('svg')?.getAttribute('fill')).toBe('none');
+ expect((save as HTMLButtonElement).disabled).toBe(false);
+ expect(screen.queryByRole('button',{name:'저장됨'})).toBeNull();
+});
+it('unlocks controls after a different tab completes login during a delayed login request',async()=>{
+ let finish!:(r:Response)=>void,reads=0;
+ vi.spyOn(globalThis,'fetch').mockImplementation(async url=>{
+  if(String(url).endsWith('/me'))return new Response(JSON.stringify({member:++reads===1?null:{...member,id:'account-b',username:'bob'}}));
+  return new Promise(r=>finish=r);
+ });
+ render(<MemberGate><p>고객 화면</p></MemberGate>);
+ fireEvent.change(await screen.findByLabelText('아이디'),{target:{value:'alice'}});
+ fireEvent.change(screen.getByLabelText('비밀번호'),{target:{value:'long-test-password'}});
+ fireEvent.click(screen.getByRole('button',{name:'로그인'}));
+ window.dispatchEvent(new StorageEvent('storage',{key:'member_session_changed',newValue:'test-change'}));
+ const logout=await screen.findByRole('button',{name:'로그아웃 · 계정 전환'});
+ expect((logout as HTMLButtonElement).disabled).toBe(false);
+ finish(new Response(JSON.stringify({member})));
+ await waitFor(()=>expect(screen.getByText('bob')).toBeTruthy());
+});

@@ -1,0 +1,59 @@
+{
+  "version": "outfit-observations-20261201-v1",
+  "records": [
+    {
+      "item_id": "2100515",
+      "binding": {
+        "item_id": "2100515",
+        "name": "우먼즈 램스울 니트 베스트 [미디엄 그레이]",
+        "category_l1": "top",
+        "sub_category_raw": "베스트",
+        "sleeve": "sleeveless",
+        "source_image_url": "https://image.msscdn.net/images/prd_img/20210831/2100515/detail_2100515_17673417777907_500.jpg"
+      },
+      "catalog_version": "v20261125-0215",
+      "image_sha256": "0de91c17caf1cc02dfa1d028fef0a550dac88d83df000b097a58a4511a90500e",
+      "observer": "agent_visual_review_not_human",
+      "separate_inner": "present",
+      "low_open_neck": "present",
+      "scope": "Shown inner is a separate garment. Standalone wearing comfort or suitability not verified.",
+      "human_outfit_approval": false
+    },
+    {
+      "item_id": "7306962",
+      "binding": {
+        "item_id": "7306962",
+        "name": "UNISEX CRAFTED V-NECK KNIT VEST_UDSW6C117_DEEP BROWN",
+        "category_l1": "top",
+        "sub_category_raw": "베스트",
+        "sleeve": "sleeveless",
+        "source_image_url": "https://image.msscdn.net/images/prd_img/20260911/7306962/detail_7306962_17890916005317_500.jpg"
+      },
+      "catalog_version": "v20261125-0215",
+      "image_sha256": "a70ab7d274fb054e65a417aa54eb8afaddb085d7273fec0fbf276191ae070dd3",
+      "observer": "agent_visual_review_not_human",
+      "separate_inner": "present",
+      "low_open_neck": "present",
+      "scope": "Shown inner is a separate garment. Standalone wearing comfort or suitability not verified.",
+      "human_outfit_approval": false
+    },
+    {
+      "item_id": "7337894",
+      "binding": {
+        "item_id": "7337894",
+        "name": "[COLLECTION LINE] 스카우트 펜던트 하이넥 니트 베스트 블랙",
+        "category_l1": "top",
+        "sub_category_raw": "베스트",
+        "sleeve": "sleeveless",
+        "source_image_url": "https://image.msscdn.net/images/prd_img/20260915/7337894/detail_7337894_17896150429605_500.jpg"
+      },
+      "catalog_version": "v20261125-0215",
+      "image_sha256": "bac9253e1ae5bc5898a8fa918dd9749606f2da174e709d391bfcc6ad6d8bea6b",
+      "observer": "agent_visual_review_not_human",
+      "separate_inner": "unobservable",
+      "low_open_neck": "absent",
+      "scope": "Shown inner is a separate garment. Standalone wearing comfort or suitability not verified.",
+      "human_outfit_approval": false
+    }
+  ]
+}

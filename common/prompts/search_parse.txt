@@ -1,0 +1,2 @@
+Interpret only the residual clothing query. Return JSON using the accompanying schema.
+Do not invent catalog attributes or overwrite rule-derived values. Unsupported terms remain unresolved.

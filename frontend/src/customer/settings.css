@@ -1,0 +1,40 @@
+/* Settings only: one aligned column; search and outfit layouts stay unchanged. */
+.pickwear .settings-card .question-grid{display:block;margin:22px 0 28px}
+.pickwear .settings-card .settings-row{display:grid;grid-template-columns:174px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid #eeeae3;align-items:start}
+.pickwear .settings-card .settings-row:last-child{border-bottom:0}
+.pickwear .settings-card .settings-row-label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px;line-height:1.5}
+.pickwear .settings-card .question-number{color:#7375a0;font-size:12px;font-variant-numeric:tabular-nums;min-width:20px}
+.pickwear .settings-card .settings-row-options{min-width:0}
+.pickwear .settings-card .settings-row .choices{align-items:center}
+.pickwear .settings-card .settings-row button{font-size:13px;min-height:44px;padding:10px 14px}
+.pickwear .settings-card .settings-row small{line-height:1.7}
+.pickwear .settings-card .criteria-editor{padding-top:26px}
+.pickwear .settings-card .criteria-editor>h2{font-size:22px}
+.pickwear .settings-card .ratio-order{font-size:12px;color:#656773;padding:4px 2px}
+.pickwear .settings-card .ratio-presets button{min-width:86px;font-variant-numeric:tabular-nums}
+.pickwear .settings-card .criteria-current{margin:4px 0 18px;padding:14px 16px;background:#f5f4f9;border-radius:10px;font-size:12px}
+.pickwear .settings-card .criteria-current>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pickwear .settings-card .criteria-current small{margin:0}
+.pickwear .settings-card .criteria-current ul{display:flex;gap:6px 18px;flex-wrap:wrap;list-style:none;padding:0;margin:8px 0 0}
+.pickwear .settings-card .criteria-current li{overflow-wrap:anywhere}
+.pickwear .settings-card .criteria-current b{margin-left:5px;font-variant-numeric:tabular-nums}
+.pickwear .settings-card .persona-range b{overflow-wrap:anywhere;text-align:right;max-width:60%}
+.pickwear .settings-card .type-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px}
+.pickwear .settings-card .type-cards button{text-align:left;white-space:normal;display:block;padding:14px;line-height:1.5}
+.pickwear .settings-card .type-cards small{display:block;color:inherit;font-size:12px;margin:7px 0 0;opacity:.9}
+.pickwear .settings-card .type-scope{font-size:12px;line-height:1.8;color:#555968;margin:0 0 20px}
+@media(max-width:760px){
+  .pickwear .settings-card .question-grid{margin:18px 0 24px}
+  .pickwear .settings-card .settings-row{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0}
+  .pickwear .settings-card .settings-row-label{min-height:0;font-size:15px}
+  .pickwear .settings-card .settings-row .choices{gap:8px}
+  .pickwear .settings-card .settings-row button{padding:10px 12px}
+  .pickwear .settings-card .criteria-editor>h2{font-size:21px}
+  .pickwear .settings-card .ratio-presets button{min-width:80px}
+  .pickwear .settings-card .ratio-order{width:100%;padding:0}
+  .pickwear .settings-card .criteria-current{padding:13px}
+  .pickwear .settings-card .type-cards{grid-template-columns:1fr;width:100%}
+}
+
+.style-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.style-options button{text-align:left;min-height:92px;padding:14px}.style-options strong,.style-options small{display:block}.style-options small{font-size:12px;line-height:1.55;margin-top:6px}.style-options button[aria-pressed=true] small{color:#eeeefe}@media(max-width:600px){.style-options{grid-template-columns:1fr}.style-options button{min-height:74px}}
+.pickwear .settings-card .style-options button{display:block;white-space:normal;word-break:keep-all;width:100%;line-height:1.5}.pickwear .settings-card .style-options button strong{display:block;min-width:0;white-space:nowrap}.pickwear .settings-card .style-options button small{display:block;color:inherit}

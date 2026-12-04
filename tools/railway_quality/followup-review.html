@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>상품·코디 후보 확인</title>
+<style>
+body{font:15px/1.6 system-ui,sans-serif;color:#242635;background:#f5f4f1;max-width:1150px;margin:auto;padding:24px}h1{font-size:27px}h2{font-size:20px}button,input,textarea{font:inherit}button{min-height:44px;padding:10px 16px;border:1px solid #aaa;border-radius:8px;background:white;cursor:pointer}button[aria-pressed=true],#final{color:white;background:#383b84}button:disabled{opacity:.45;cursor:not-allowed}.choices,.actions{display:flex;gap:8px;flex-wrap:wrap}.actions{position:static;margin:12px 0}article{border:1px solid #ddd;background:white;padding:20px;border-radius:14px;margin:24px 0}.card{display:grid;grid-template-columns:250px 1fr;gap:22px}img{width:100%;height:260px;object-fit:contain;background:#f3f3f3}.outfits{display:grid;grid-template-columns:1fr 1fr;gap:18px}.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.items img{height:160px}.items p{font-size:12px;overflow-wrap:anywhere}.banner{padding:14px;background:#e9eaf5;border-radius:9px}.status{font-weight:600;color:#383b84}textarea{width:100%;box-sizing:border-box;min-height:64px;margin-top:12px}summary{cursor:pointer;padding:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}input{min-height:40px;max-width:100%;box-sizing:border-box}small{color:#616777}#message{min-height:24px}details img{max-width:250px}
+@media(max-width:600px){body{padding:14px}.card,.outfits{grid-template-columns:1fr}.card img{height:240px}.items img{height:120px}.choices button{flex:1}article{padding:14px}}
+</style>
+<h1>상품 6개 · 코디 3개 확인</h1><p>약 5~10분 · 기존 발행 9개는 재검수하지 않습니다.</p>
+<p class="banner">미선택은 승인되지 않으며, <b>자동 보류는 ‘괜찮음’이어도 발행에서 제외됩니다.</b></p>
+<label>검수자 별칭 <input id="reviewer" autocomplete="off"></label>
+<div class="actions"><button id="partial">선택한 판단 부분 저장</button><button id="final">9개 판단 최종 제출</button></div>
+<details><summary>JSON 가져오기 · 저장/제출 방식</summary><input id="import" type="file" accept="application/json,.json" aria-label="판단 JSON 가져오기"><p><small>선택은 이 브라우저에 임시 보관합니다. 파일로 열 때 저장이 제한될 수 있으므로 JSON도 내려받아 보관하세요. 내려받기 시작과 실제 디스크 저장 완료는 다릅니다. 서버로 자동 제출하거나 라벨을 발행하지 않습니다. 코디는 상품 사진 모음이며 실제 착장·가상 착용 사진이 아닙니다.</small></p></details>
+<p id="status" class="status" role="status"></p><p id="message" role="status"></p>
+<div id="cards"></div><details id="pack"><summary>다팩·포장 이미지와 가격 처리 확인</summary></details>
+<details><summary>여름·겨울 비교 · 원시 계산 · 검수 버전</summary><pre id="detail"></pre></details>
+<script>const data=__DATA__;const dataHash='__HASH__';__JS__</script></html>

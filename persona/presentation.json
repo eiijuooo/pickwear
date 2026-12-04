@@ -1,0 +1,8 @@
+{
+  "trendsetter": {"name": "트렌드형", "description": "오버핏·카고/워크·윈드브레이커·레더 재킷 속성을 반영해요."},
+  "practical": {"name": "실용형", "description": "기본 색상·3계절 이상 태그·레귤러핏 속성을 반영해요."},
+  "value": {"name": "가성비형", "description": "같은 품목의 낮은 가격대·30% 이상 할인에 점수를 더해요."},
+  "basic": {"name": "기본템 선호형", "description": "기본 품목 분류·베이직이나 무지 같은 상품명에 점수를 더해요."},
+  "quality": {"name": "소재·가격 선호형", "description": "같은 품목의 높은 가격대·울, 캐시미어 등 등록 소재를 반영해요."},
+  "color_point": {"name": "컬러 포인트형", "description": "포인트 색상·보조색이 등록된 상품에 점수를 더해요."}
+}

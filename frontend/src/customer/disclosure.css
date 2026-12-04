@@ -1,0 +1,44 @@
+/* Disclosure-only presentation: no hidden warnings, sticky overlays or score logic. */
+.pickwear .compact-conditions{font-size:14px;margin-bottom:8px}
+.pickwear .style-result-main{gap:10px}
+.pickwear .style-result-main p{line-height:1.5}
+.pickwear .style-result details{margin:0}
+.pickwear .style-result details>summary{min-height:44px;padding:10px 0}
+.pickwear .product-info .product-details{padding:0;margin-top:2px}
+.pickwear .product-details summary,
+.pickwear .compare-panel summary,
+.pickwear .conditions summary,
+.pickwear .outfit-applied-style summary,
+.pickwear .saved-detail summary,
+.pickwear .technical>summary{font-size:14px;min-height:44px;padding:10px 0;line-height:1.5}
+.pickwear .product-details[open]{padding-bottom:8px}
+.pickwear .product-details p,.pickwear .product-details small,
+.pickwear .product-details .price-date,.pickwear .product-details button,
+.pickwear .outfit-applied-style p,.pickwear .outfit-applied-style small,
+.pickwear .conditions p,.pickwear .style-result small,
+.pickwear .saved-detail details p,.pickwear .compare-panel details p{font-size:14px;line-height:1.6}
+.pickwear .product-details p,.pickwear .outfit-applied-style p{overflow-wrap:anywhere}
+.pickwear .recommendation-reason{border-top:1px solid var(--border);padding:0}
+.pickwear .product-info>h3{font-size:14px}
+.pickwear .seller-link{font-size:14px;min-height:44px;display:flex;align-items:center;padding:6px 0}
+.pickwear .purchase-note,.pickwear .season-evidence,
+.pickwear .season-note,.pickwear .notice,.pickwear .error,
+.pickwear .wish-error,.pickwear .missing-top,
+.pickwear .outfit-before-save .season-guidance{font-size:14px;line-height:1.6}
+.pickwear .outfit-applied-style{margin-top:12px}
+.pickwear .outfit-applied-style>p{margin-bottom:0}
+.pickwear .outfit-before-save:empty{display:none}
+.pickwear .product-details summary:focus-visible,
+.pickwear .conditions summary:focus-visible,
+.pickwear .outfit-applied-style summary:focus-visible{outline:3px solid #7377bb;outline-offset:2px;border-radius:4px}
+.pickwear .saved-detail>header h2{min-width:0;overflow-wrap:anywhere}
+.pickwear .saved-detail>header>span{flex-shrink:0;font-size:14px;white-space:nowrap}
+@media(max-width:760px){
+ .pickwear .style-result-main button{font-size:14px}
+ .pickwear .product-grid .product-info{gap:6px}
+ .pickwear .outfit-products .product-info>small{font-size:14px}
+ .pickwear .outfit-products .product-info>.product-details{grid-column:1/-1}
+ .pickwear .saved-detail>header{align-items:flex-start;flex-wrap:wrap}
+}
+.pickwear .saved-detail>details{margin:8px 0;padding:0}
+.pickwear .saved-detail>.notice{font-size:14px;line-height:1.6}

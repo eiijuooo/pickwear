@@ -1,0 +1,437 @@
+{
+ "version": "style-v2-20261130-candidate",
+ "status": "isolated_development",
+ "catalog_version": "v20261125-0215",
+ "contract_version": "visible-features-v4",
+ "review_version": "style-review-v2",
+ "prompt_version": "style-observation-v2",
+ "recommended": [
+  "casual",
+  "street",
+  "minimal",
+  "classic",
+  "workwear",
+  "sporty",
+  "romantic"
+ ],
+ "selection": {
+  "default": [],
+  "maximum": 2,
+  "combination": "OR, maximum direct evidence; no manual ratios",
+  "audiences": [
+   "men",
+   "women",
+   "unisex"
+  ]
+ },
+ "scoring": {
+  "minimum_families": 2,
+  "strong_degree_families": 3,
+  "max_degree": 3,
+  "label_threshold": 2,
+  "cross_style_normalization": false,
+  "source": "present image or corroborated image+catalog only; catalog-only cannot add score",
+  "neutral_bonus": 0,
+  "counter_policy": "subtract conflicting families, not blanket degree1",
+  "minimal_gate": [
+   "concealed_closure",
+   "continuous_panel"
+  ],
+  "ranking_bonus_candidates": [
+   0,
+   0.02,
+   0.04,
+   0.08
+  ],
+  "ranking_bonus": 0.02
+ },
+ "states": [
+  "style_evidence",
+  "neutral_basic",
+  "outside_supported",
+  "undeterminable"
+ ],
+ "features": {
+  "sweat_structure": {
+   "family": "garment_structure",
+   "description": "관찰되는 스웨트/후디 몸판·소매 구조"
+  },
+  "tshirt_structure": {
+   "family": "garment_structure",
+   "description": "관찰되는 티셔츠의 단순한 몸판·목선"
+  },
+  "denim_structure": {
+   "family": "garment_structure",
+   "description": "보이는 데님형 요크·스티치·5포켓 구조; 소재 단정 금지"
+  },
+  "shirt_structure": {
+   "family": "garment_structure",
+   "description": "칼라·앞여밈이 보이는 셔츠 구조"
+  },
+  "plain_surface": {
+   "family": "decoration",
+   "description": "대상 옷의 보이는 영역에 지배적 장식이 없음; 가려진 면은 단정 금지"
+  },
+  "regular_outline": {
+   "family": "silhouette",
+   "description": "과장되지 않은 직선 또는 일반 윤곽"
+  },
+  "oversized_outline": {
+   "family": "silhouette",
+   "description": "이미지에 분명한 큰 통·벌룬·드롭숄더 비례; 등록 over만으로 판정 금지"
+  },
+  "rib_trim": {
+   "family": "trim",
+   "description": "목·소매·밑단의 리브 마감"
+  },
+  "washed_surface": {
+   "family": "surface",
+   "description": "눈에 보이는 불균일한 색·워싱 효과; 공정/연대 추정 금지"
+  },
+  "large_graphic": {
+   "family": "decoration",
+   "description": "옷에서 지배적인 크기의 그림·타이포; 작은 로고 제외"
+  },
+  "utility_pockets": {
+   "family": "pockets",
+   "description": "뚜렷한 외부 패치·카고 포켓 배치"
+  },
+  "cargo_pockets": {
+   "family": "pockets",
+   "description": "돌출된 옆 포켓; utility_pockets와 같은 근거로 중복 계산 금지"
+  },
+  "reinforced_seams": {
+   "family": "construction",
+   "description": "실제로 보이는 이중 무릎·덧댐·강조된 보강 봉제"
+  },
+  "straight_work_cut": {
+   "family": "silhouette",
+   "description": "패치 포켓과 함께 관찰되는 직선 작업복형 패널/재단; 목적 보장 아님"
+  },
+  "concealed_closure": {
+   "family": "closure",
+   "description": "이미지에서 확인되는 숨김 여밈"
+  },
+  "continuous_panel": {
+   "family": "construction",
+   "description": "장식 없이 이어지는 큰 면과 정돈된 패널 구성"
+  },
+  "lapel_tailoring": {
+   "family": "garment_structure",
+   "description": "실제로 보이는 재킷·코트 라펠/테일러링"
+  },
+  "pressed_line": {
+   "family": "construction",
+   "description": "이미지에서 보이는 바지의 정돈된 앞 주름선·허리 재단"
+  },
+  "cable_pattern": {
+   "family": "surface",
+   "description": "눈에 보이는 케이블 조직"
+  },
+  "argyle_pattern": {
+   "family": "surface",
+   "description": "눈에 보이는 아가일 무늬"
+  },
+  "varsity_trim": {
+   "family": "trim",
+   "description": "배색 줄 리브와 스타디움 재킷의 마감"
+  },
+  "college_emblem": {
+   "family": "decoration",
+   "description": "학교풍 글자/문장 장식; 실제 소속·연혁 추정 금지"
+  },
+  "heritage_detail": {
+   "family": "construction",
+   "description": "관찰 가능한 빈티지 재현형 봉제·포켓·요크 조합; 연대/출시일 아님"
+  },
+  "sport_stripes": {
+   "family": "decoration",
+   "description": "소매/옆선에 이어지는 트랙형 배색선"
+  },
+  "zip_standcollar": {
+   "family": "garment_structure",
+   "description": "스탠드 칼라와 지퍼 여밈의 트랙형 구조"
+  },
+  "elastic_hem": {
+   "family": "trim",
+   "description": "눈에 보이는 밴딩/조임 밑단"
+  },
+  "adjustable_hood": {
+   "family": "garment_structure",
+   "description": "얼굴 주변을 감싸는 후드 구조; 방풍 성능 추정 금지"
+  },
+  "drawcord_detail": {
+   "family": "closure",
+   "description": "후드/밑단에 보이는 스트링·스토퍼"
+  },
+  "shell_panels": {
+   "family": "construction",
+   "description": "아웃도어형 절개·지퍼 포켓·겹침 패널; 방수/보온 보장 아님"
+  },
+  "lace_detail": {
+   "family": "decoration",
+   "description": "이미지에 보이는 레이스 장식"
+  },
+  "ruffle_detail": {
+   "family": "trim",
+   "description": "이미지에 보이는 프릴·러플"
+  },
+  "gathered_volume": {
+   "family": "construction",
+   "description": "셔링·퍼프·주름으로 만든 부피"
+  },
+  "bow_detail": {
+   "family": "closure",
+   "description": "보이는 리본 장식/묶음"
+  },
+  "soft_drape": {
+   "family": "silhouette",
+   "description": "이미지에서 보이는 흐르는 주름·드레이프; 촉감 추정 금지"
+  },
+  "playful_pattern": {
+   "family": "decoration",
+   "description": "작은 반복 장식/동화적 모티프; 나이·성별 판단 아님"
+  },
+  "rounded_collar": {
+   "family": "garment_structure",
+   "description": "둥근 칼라 등 장식적 목선"
+  },
+  "retro_flare": {
+   "family": "silhouette",
+   "description": "눈에 보이는 뚜렷한 플레어 비례; 제조 연대 추정 금지"
+  },
+  "retro_pattern": {
+   "family": "decoration",
+   "description": "시대풍 기하 무늬·복고 배색 조합; 상품명 vintage만은 제외"
+  },
+  "loose_layer": {
+   "family": "silhouette",
+   "description": "몸에 붙지 않는 흐르는 여러 겹의 구성"
+  },
+  "visible_slub": {
+   "family": "surface",
+   "description": "눈에 보이는 불균일한 결; 천연 섬유/친환경성 추정 금지"
+  },
+  "asymmetric_structure": {
+   "family": "construction",
+   "description": "비대칭 절개·여밈·겹침 구조"
+  },
+  "sculptural_drape": {
+   "family": "silhouette",
+   "description": "관찰 가능한 구조적 드레이프·변형 비례"
+  },
+  "stage_ornament": {
+   "family": "decoration",
+   "description": "지배적인 무대·의례풍 과장 장식; 용도 단정 금지"
+  }
+ },
+ "styles": [
+  {
+   "key": "casual",
+   "name": "캐주얼",
+   "description": "스웨트·데님 등의 일상적인 구조와 일반적인 비례를 찾아요.",
+   "strong": [
+    "sweat_structure",
+    "tshirt_structure",
+    "denim_structure"
+   ],
+   "support": [
+    "regular_outline",
+    "rib_trim",
+    "washed_surface",
+    "plain_surface"
+   ],
+   "counter": [
+    "stage_ornament"
+   ],
+   "examples": [
+    "4294836",
+    "1337094"
+   ],
+   "boundary": "기본 티셔츠 품목 하나만으로 부여하지 않음. 중립과 겹칠 때 일반 구조+독립 특징 필요.",
+   "recommendation": "추가 검수 후 채택 후보"
+  },
+  {
+   "key": "street",
+   "name": "스트릿",
+   "description": "큰 그래픽·강조된 비례·유틸리티 디테일이 함께 보이는 옷을 찾아요.",
+   "strong": [
+    "large_graphic",
+    "oversized_outline",
+    "utility_pockets",
+    "cargo_pockets"
+   ],
+   "support": [
+    "rib_trim",
+    "washed_surface",
+    "reinforced_seams"
+   ],
+   "counter": [
+    "lapel_tailoring"
+   ],
+   "examples": [
+    "6064496",
+    "5898903"
+   ],
+   "boundary": "검정·후디·큰 통 하나로 확정하지 않음. 포켓 하나를 두 번 세지 않음.",
+   "recommendation": "추가 검수 후 채택 후보"
+  },
+  {
+   "key": "minimal",
+   "name": "미니멀",
+   "description": "장식을 줄인 면과 여밈, 간결한 윤곽을 찾아요.",
+   "strong": [
+    "concealed_closure",
+    "continuous_panel"
+   ],
+   "support": [
+    "plain_surface",
+    "regular_outline"
+   ],
+   "counter": [
+    "large_graphic",
+    "lace_detail",
+    "ruffle_detail",
+    "utility_pockets"
+   ],
+   "examples": [
+    "3487594",
+    "1149329"
+   ],
+   "boundary": "무지/검정만이면 중립. 클래식 재단을 요구하지 않으며 무지 니트=자동 미니멀 아님.",
+   "recommendation": "엄격한 중립 경계로 추가 검수 후 채택 후보"
+  },
+  {
+   "key": "classic",
+   "name": "클래식",
+   "description": "라펠·칼라·주름선 등 정돈된 재단 구조를 찾아요.",
+   "strong": [
+    "lapel_tailoring",
+    "pressed_line"
+   ],
+   "support": [
+    "shirt_structure",
+    "regular_outline",
+    "plain_surface"
+   ],
+   "counter": [
+    "large_graphic",
+    "asymmetric_structure",
+    "stage_ornament"
+   ],
+   "examples": [
+    "865862",
+    "1108007",
+    "1149329"
+   ],
+   "boundary": "면접 적합성·비싼 가격과 다름. 미니멀과 독립, 동시 라벨 가능.",
+   "recommendation": "단정함이라는 넓은 표현 대신 한정된 재단 기준 채택 후보"
+  },
+  {
+   "key": "workwear",
+   "name": "워크웨어",
+   "description": "패치 포켓·보강 봉제·직선 패널 등 작업복에서 온 디테일을 찾아요.",
+   "strong": [
+    "utility_pockets",
+    "cargo_pockets",
+    "reinforced_seams"
+   ],
+   "support": [
+    "straight_work_cut",
+    "denim_structure",
+    "heritage_detail"
+   ],
+   "counter": [
+    "lace_detail",
+    "ruffle_detail"
+   ],
+   "examples": [
+    "5339819",
+    "2383020",
+    "1584704"
+   ],
+   "boundary": "실제 작업/군용 성능 보장 아님. 포켓+직선 재단은 별도 관찰이 필요.",
+   "recommendation": "추가 검수 후 채택 후보"
+  },
+  {
+   "key": "sporty",
+   "name": "스포티",
+   "description": "트랙 배색선·지퍼 칼라·밴딩 등 운동복형 디자인을 찾아요.",
+   "strong": [
+    "sport_stripes",
+    "zip_standcollar"
+   ],
+   "support": [
+    "elastic_hem",
+    "rib_trim",
+    "regular_outline"
+   ],
+   "counter": [
+    "lapel_tailoring",
+    "stage_ornament"
+   ],
+   "examples": [
+    "2183513",
+    "4294836",
+    "4661069"
+   ],
+   "boundary": "반바지 하나/작은 로고/브랜드는 부족. 운동 성능·착용감 미판정.",
+   "recommendation": "추가 검수 후 채택 후보"
+  },
+  {
+   "key": "romantic",
+   "name": "로맨틱",
+   "description": "레이스·러플·셔링 등 부드러운 장식과 윤곽을 찾아요.",
+   "strong": [
+    "lace_detail",
+    "ruffle_detail",
+    "bow_detail"
+   ],
+   "support": [
+    "gathered_volume",
+    "soft_drape",
+    "rounded_collar"
+   ],
+   "counter": [
+    "reinforced_seams",
+    "utility_pockets"
+   ],
+   "examples": [
+    "4761289",
+    "5933939",
+    "4731308"
+   ],
+   "boundary": "리본 하나로 확정하지 않음. 걸리시의 발랄한 연출과 동의어 아님; 성별 제한 없음.",
+   "recommendation": "상의 중심 추가 검수 후 채택 후보; 하의/아우터 근거 부족 표시"
+  }
+ ],
+ "prohibited_inference": [
+  "가격·브랜드·모델 외모·배경으로 스타일 결정",
+  "이미지에서 소재 품질·보온·착용감·스포츠 성능·군용 목적 추정",
+  "고정 상품 성별 추정",
+  "교체 전 상품을 교체 후 구성에 포함"
+ ],
+ "new_mode": {
+  "name": "style_v2_proposed",
+  "legacy": "preserved but no fit/color/persona/manual-weight application",
+  "settings": [
+   "individual_id",
+   "target_audience",
+   "styles"
+  ],
+  "audience_semantics": {
+   "men": [
+    "men",
+    "unisex"
+   ],
+   "women": [
+    "women",
+    "unisex"
+   ],
+   "unisex": [
+    "unisex"
+   ]
+  }
+ },
+ "known_limit": "직접 특징 규칙은 검토안이며 전문가 정답이 아님. 유사 스타일의 보류·충돌은 사람 검수 전 자동 발행 불가. 고객 앱은 이 JSON을 읽지 않음."
+}

@@ -1,0 +1,2 @@
+# Preserve checkpoint bytes; do not silently normalize recovered source files.
+* -text

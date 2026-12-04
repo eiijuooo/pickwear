@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>390px 디자인 비교</title>
+<style>body{margin:0;background:#e8eeeb;color:#233a32;font:14px system-ui,sans-serif}header{padding:16px;text-align:center}a{color:inherit;display:inline-block;margin:5px;padding:8px 12px;border:1px solid #c4d3ca;border-radius:8px;text-decoration:none}a[aria-current]{background:#35564a;color:white}p{margin:8px}iframe{display:block;box-sizing:content-box;width:390px;height:844px;margin:0 auto 24px;border:1px solid #bacac2;box-shadow:0 4px 18px #243d3020;background:white}small{color:#52665e}</style>
+</head><body><header><strong>390px 브라우저 폭 비교</strong><p>내부 화면을 스크롤하며 검색·카드·코디를 확인하세요.</p>
+<nav><a href="?variant=a">A 상품 먼저</a><a href="?variant=b">B 조건 한눈에</a><a href="?variant=c">C 취향 비교</a></nav>
+<small>검수 응답 재생 미리보기 · 실물 휴대폰 검수 아님</small></header><iframe title="390px 미리보기"></iframe>
+<script type="module">const p=new URLSearchParams(location.search),v=['a','b','c'].includes(p.get('variant'))?p.get('variant'):'a';document.querySelector('iframe').src='/?variant='+v;document.querySelector('a[href="?variant='+v+'"]').setAttribute('aria-current','page');</script>
+</body></html>
