@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import shutil
 from pathlib import Path
 import signal
 import socket
@@ -13,7 +14,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / 'tmp/mac-recovery-20261208'
 PYTHON = RUNTIME / 'venv/bin/python'
-NODE = Path('/Users/ga-eun/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node')
+NODE = Path(shutil.which('node') or 'node')
 PORTS = {'search': 8002, 'rec': 8003, 'gateway': 8000, 'frontend': 5173}
 START_SECONDS = 45
 POLL_SECONDS = 0.25

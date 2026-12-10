@@ -60,3 +60,6 @@ Thumbs.db
 pickwear-burgundy-handoff/
 
 pickwear-login-home-handoff/
+
+# Private historical authorization documents
+data/approvals/

@@ -8,6 +8,7 @@ from api_gateway.outfit_scores import slot,season_overlap,set_components,item_sc
 from api_gateway.outfit_season import active,priority,set_priority,guidance
 from api_gateway import outfit_completion as completion
 from api_gateway.outfit_style_selection import prefer_swap
+from api_gateway.outfit_swap_style import order as order_swap
 from api_gateway.outfit_item_context import item_context
 from api_gateway import outfit_top_requirement as top_requirement
 
@@ -160,7 +161,8 @@ def swap_outfit(items,pools,params,parsed=None,modes=None,similarities=None,harm
         parts=set_components(rows,items,params['budget'],parsed,modes,matrix,harmony_lambda)
         allowed.append({**public_item(item,row,parts,season=params.get('season')),'delta_price':item['price']-items[replaced[0]]['price'],'delta_set_score':parts['set_score']-current_parts['set_score']})
     allowed.sort(key=lambda r:(-priority(items[r['item_id']],params,modes),-r['set_score'],r['item_id']))
-    allowed,style_selection=prefer_swap(allowed,items,params,priority,modes)
+    selector=prefer_swap if params.get('_outfit_policy')=='complete-style-v2' else order_swap
+    allowed,style_selection=selector(allowed,items,params,priority,modes)
     context=guidance(items,pools,{**params,'_top_cap':params['budget']-kept_total,'_season_exclude':list(excluded)},modes,eligible) if params['swap_slot']=='top' else None
     explicit=top_requirement.context(items,pools,{**params,'_top_cap':params['budget']-kept_total,'_season_exclude':list(excluded)},modes,eligible) if params['swap_slot']=='top' else None
     return {'current_set_components':current_parts,'score_delta_basis':'same current swap pool and similarity matrix; not a new scoring formula','swap_slot':params['swap_slot'],'alternatives':allowed[:params.get('limit',6)],'empty_reason':None if allowed else explicit['status'] if explicit else 'budget' if budget_blocked else 'no_candidates',**({'season_context':context} if context else {}),**({'style_selection':style_selection} if style_selection else {}),**({'top_requirement_context':explicit} if explicit else {})}

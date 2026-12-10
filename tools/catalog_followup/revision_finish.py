@@ -13,7 +13,7 @@ from .revision_candidate import DATA,ARTIFACTS,CATALOG_VERSION
 from .finish import GIT
 
 CHANGED = ('common/style_artifact.py','common/style_observation_admission.py','common/style_reobservation_source.py')
-REQUEST = '/Users/ga-eun/.codex/attachments/c910b18e-4f46-4c4b-b902-b38b62bbc5e2/붙여넣은 텍스트.txt'
+REQUEST = str(ROOT / 'data/approvals/catalog-input-revision.txt')
 
 
 def main():

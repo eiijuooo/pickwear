@@ -20,7 +20,7 @@
 - `4311929` 요가 곰 그래픽, `2359698` Running Fever 그래픽 티, `5774848` 일반 데님, `3579885` 패션 트랙 팬츠는 유지했다. 브랜드·리브·밴딩·브라운 색으로 제외하지 않았다.
 - `1685307`은 3팩 전체 19,900원으로 검색에 남고, 단품 고정·코디·교체·라벨에서 제외된다.
 
-[전체 판정](../output/catalog-maintenance-20261209-r4/decisions.jsonl), [정제 요약](../output/catalog-maintenance-20261209-r4/eligibility-summary.json), [경계 사진](../output/catalog-maintenance-20261209-r4/eligibility-boundaries.jpg). 사진 대조는 에이전트 검토이며 사람 검수로 집계하지 않았다.
+전체 판정（별도 보관: `../output/catalog-maintenance-20261209-r4/decisions.jsonl`）, 정제 요약（별도 보관: `../output/catalog-maintenance-20261209-r4/eligibility-summary.json`）, 경계 사진（별도 보관: `../output/catalog-maintenance-20261209-r4/eligibility-boundaries.jpg`）. 사진 대조는 에이전트 검토이며 사람 검수로 집계하지 않았다.
 
 ## 2. 남은 전체 관찰 처리
 
@@ -48,7 +48,7 @@
 
 후보 적재는 **8,249개 기존 관찰 + 203개 이전 후보 + 201개 새 후보 = 8,653개**다. 단품 9,614개 중 남은 961개는 보류 750·실패 16·미시도 195로 모두 대사된다. 새 후보 201개 중 활성 6스타일의 직접 근거는 191개이며 미니멀만 근거가 있는 4개는 미니멀 활성화 근거로 사용하지 않았다.
 
-[상품별 원장 대사](../output/catalog-maintenance-20261209-r4/expanded-reconciliation.json), [남은 961개 사유](../output/catalog-maintenance-20261209-r4/remaining-reasons.json), [시각 대조](../output/catalog-maintenance-20261209-r4/representative-observations.jpg). 전수 분류 성공이나 운영 발행 완료는 아니다.
+상품별 원장 대사（별도 보관: `../output/catalog-maintenance-20261209-r4/expanded-reconciliation.json`）, 남은 961개 사유（별도 보관: `../output/catalog-maintenance-20261209-r4/remaining-reasons.json`）, 시각 대조（별도 보관: `../output/catalog-maintenance-20261209-r4/representative-observations.jpg`）. 전수 분류 성공이나 운영 발행 완료는 아니다.
 
 ## 3. 호출·비용·속도
 
@@ -60,7 +60,7 @@
 - AI Studio 표시 한도 RPM 4,000·TPM 4,000,000·RPD 150,000을 확인했다. 표시 최대 15분 지연 가능성을 기록했다. 실행기는 countTokens 포함 120 HTTP/분·입력 400,000토큰/분으로 운영 공유 여유를 두었고, 고정 5초 대기는 사용하지 않았다.
 - 고객 검색 원장은 작업 전후 **임베딩 26/103·생성 28/34**, 이 작업의 고객 검색 공급자 호출은 0이다. 라벨 생성 967회와 혼동하지 않는다.
 
-[비용·결과 요약](../output/catalog-maintenance-20261209-r4/label-summary.json), [범위 변경 원장](../output/catalog-maintenance-20261209-r4/scope-amendment.json). 원응답·사용량은 검증 전에 저장했다. 최종 실행 소스는 지문과 함께 보관했다. 초기 스키마 실패 실행의 원장 helper 한 파일은 당시 지문만 남고 정확한 파일 사본은 회수하지 못했다. 최종 실행·질문·검증 계약과 원응답 추적에는 영향이 없으며, 초기 소스 사본까지 모두 복구했다고 표시하지 않는다.
+비용·결과 요약（별도 보관: `../output/catalog-maintenance-20261209-r4/label-summary.json`）, 범위 변경 원장（별도 보관: `../output/catalog-maintenance-20261209-r4/scope-amendment.json`）. 원응답·사용량은 검증 전에 저장했다. 최종 실행 소스는 지문과 함께 보관했다. 초기 스키마 실패 실행의 원장 helper 한 파일은 당시 지문만 남고 정확한 파일 사본은 회수하지 못했다. 최종 실행·질문·검증 계약과 원응답 추적에는 영향이 없으며, 초기 소스 사본까지 모두 복구했다고 표시하지 않는다.
 
 ## 4. 과거 전수 가격 갱신을 추적한 결과
 
@@ -72,7 +72,7 @@
 
 해결에 필요한 자료는 **해당 ID들의 자동 조회를 허용하는 판매처 사전 허락** 또는 **현재 시각·상품 ID·옵션·판매 단위·가격 유형·판매 상태·출처가 있는 이용 권한이 확인된 전체 피드/CSV**다. 새 계약·결제·문의 제출은 하지 않았다. 원천 확보 전에는 전수 가격 완료 시각을 산정할 수 없다.
 
-[정확한 경로·제한과 필요한 자료](../output/catalog-maintenance-20261209-r4/price-access/README.md), [9,705개 실제 처리 상태](../output/catalog-maintenance-20261209-r4/price-access/per-product-status.json).
+정확한 경로·제한과 필요한 자료（별도 보관: `../output/catalog-maintenance-20261209-r4/price-access/README.md`）, 9,705개 실제 처리 상태（별도 보관: `../output/catalog-maintenance-20261209-r4/price-access/per-product-status.json`）.
 
 ## 5. 검수한 코드·후보 범위
 
@@ -85,7 +85,7 @@
 - 첫 ASGI 실행의 저장 422는 검수 요청의 재시도 키가 최소 16자 미만이었던 문제다. 첫 실패 파일을 보존하고 검수 요청만 수정했다. 앱 저장 오류로 기록하지 않았다.
 - 프런트 126개 파일 지문 동일. 빌드·문구·폰트·화면·배포 변경 0. 기존 미커밋 프런트 작업도 그대로다. 로컬 실행 서비스·Docker·Redis·MinIO·운영 포인터를 변경하지 않았다.
 
-[검수 요약](../output/catalog-maintenance-20261209-r4/verification-summary.json), [첫 실패](../output/catalog-maintenance-20261209-r4/changed-path-asgi.json), [같은 흐름 재검수](../output/catalog-maintenance-20261209-r4/changed-path-asgi-recheck.json).
+검수 요약（별도 보관: `../output/catalog-maintenance-20261209-r4/verification-summary.json`）, 첫 실패（별도 보관: `../output/catalog-maintenance-20261209-r4/changed-path-asgi.json`）, 같은 흐름 재검수（별도 보관: `../output/catalog-maintenance-20261209-r4/changed-path-asgi-recheck.json`）.
 
 ## 6. 지원·태현의 격리 후보 계산
 
@@ -130,4 +130,4 @@
 | search | ac01bba9-e67e-43e9-9f31-f918d3a1a860 | sha256:e760defea1ba8ccddc0fe58060476aadd12bae4166840e185f2de930fd1ccf23 |
 | rec | a2dc02ec-f635-407a-861d-158d2b6eea6a | sha256:86abe7ea1c66b72ed3698c540e24b4ad95c10261af329dcf6d979cc904a49a26 |
 
-원설정·소스·카탈로그·artifact 해시와 실행하지 않은 항목은 [배포 후보 manifest](../output/catalog-maintenance-20261209-r4/deployment-manifest.json), 전체 수치는 [최종 JSON](../output/catalog-maintenance-20261209-r4/final-summary.json)에 보관했다. 이전 보고서·후보·최초 실패·과거 사람 판단을 수정하지 않았다.
+원설정·소스·카탈로그·artifact 해시와 실행하지 않은 항목은 배포 후보 manifest（별도 보관: `../output/catalog-maintenance-20261209-r4/deployment-manifest.json`）, 전체 수치는 최종 JSON（별도 보관: `../output/catalog-maintenance-20261209-r4/final-summary.json`）에 보관했다. 이전 보고서·후보·최초 실패·과거 사람 판단을 수정하지 않았다.

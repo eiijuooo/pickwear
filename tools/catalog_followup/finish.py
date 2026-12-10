@@ -16,7 +16,7 @@ RUNTIME_CHANGED=(
  'common/style_artifact.py','common/style_observation_admission.py','common/style_overlay.py',
  'common/style_reobservation_source.py','rec_models/candidate_service.py',
  'rec_models/recommend_service.py','rec_models/style_service.py','search_engine/filters.py')
-GIT='/Users/ga-eun/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback/git'
+GIT='git'
 
 
 def main():

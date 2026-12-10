@@ -1,3 +1,4 @@
+import {limitNotice} from './searchLimitNotice';
 import type { Meta, SearchResponse } from './types';
 
 const WORDS: Record<string, string> = {
@@ -27,7 +28,8 @@ export function photoFailureReason(meta?: Partial<Meta>) {
 }
 export function photoFailureMessage(meta?: Partial<Meta>) {
   const reason = photoFailureReason(meta);
-  if (reason === 'ai_call_limit') return '사진 검색 이용 한도에 도달했어요. 사진을 빼고 검색어로 계속 찾을 수 있어요.';
+  if (reason === 'ai_call_limit' || reason === 'ai_limit_configuration_invalid') return limitNotice(meta);
+  if (reason === 'quota') return '사진 분석 공급자의 사용 제한에 걸렸어요. 다시 이용 가능한 시점은 아직 확인되지 않았어요. 입력은 유지돼요.';
   if (reason === 'provider_transport_or_server')
     return '사진 분석 서비스 연결이 불안정해요. 사진을 빼고 검색어로 계속 찾을 수 있어요.';
   if (['permission', 'key_authentication', 'ai_not_configured'].includes(reason))
@@ -40,6 +42,11 @@ export function photoFailureMessage(meta?: Partial<Meta>) {
 export function searchGuidance(result: SearchResponse) {
   const q6 = result.trace.find(t => t.stage === 'Q6');
   const conditions = object(q6?.conditions), parsed = result.parsed_query || {};
+  const coverage = object(q6?.customer_guidance);
+  const coverageKnown = coverage.version === 'query-coverage-v1';
+  const strings=(v:unknown)=>Array.isArray(v)?v.filter((s):s is string=>typeof s==='string'&&!!s.trim()):[];
+  const unconfirmed=strings(coverage.unconfirmed_phrases);
+  const semantic=strings(coverage.semantic_phrases);
   const q3 = result.trace.find(t => t.stage === 'Q3');
   const q4 = result.trace.find(t => t.stage === 'Q4');
   const q5 = result.trace.find(t => t.stage === 'Q5');
@@ -57,19 +64,27 @@ export function searchGuidance(result: SearchResponse) {
   if(Array.isArray(conditions.conflicts))conditions.conflicts.map(object).forEach(c=>{
     if(c.reason==='color_inclusion_exclusion_conflict')unsupported.push(`${conditionWords(c.colors)} 포함과 제외가 겹쳐 결과를 보여줄 수 없어요. 색 조건을 하나로 정해 주세요.`);
   });
+  if(coverageKnown&&Array.isArray(coverage.unsupported_requirements)) coverage.unsupported_requirements.map(object).forEach(row=>{
+    if(typeof row.expression==='string')unsupported.push(`‘${row.expression}’ 중 ${strings(row.requirements).join('·')}은 확인하지 못했어요. 판매처에서 직접 확인해 주세요.`);
+  });
   const aiApplied = object(conditions.ai_applied);
   const reviewedColors=conditions.color_basis==='registered_main_and_reviewed_item_family';
   const scopeNotes=reviewedColors&&(object(conditions.filters).colors||object(conditions.filters).excluded_colors)
     ? ['색 조건은 등록 색상과 일부 상품에서 확인한 색상계열로 판단해요. 사진의 모든 배색을 뜻하지 않아요.'] : [];
   const interpretedFilters = conditionList(aiApplied.filters), interpretedRanking = conditionList(aiApplied.ranking);
   const remainingExpressions = Array.isArray(q3?.unresolved) ? q3.unresolved.filter((v): v is string => typeof v === 'string' && !!v.trim()) : null;
+  const legacyExpressions=remainingExpressions||(unresolved&&typeof parsed.residual==='string'?[parsed.residual.trim()]:[]);
+  const safeLegacy=legacyExpressions.filter(v=>typeof parsed.raw!=='string'||parsed.raw.includes(v));
+  const inputLimits=object(q4?.input_limits);
+  const inputLimitNotes=Object.entries(inputLimits).filter(([key])=>!vectorInputs.includes(key)).map(([key])=>limitNotice(result,key));
   return {
     known: !!q6?.conditions,
     filters: conditionList(conditions.filters,reviewedColors), ranking: conditionList(conditions.ranking,reviewedColors),
     ignored: conditionList(conditions.ignored), relaxed: conditionWords(q6?.relaxed),
-    unsupported, scopeNotes,
+    unsupported, scopeNotes, inputLimitNotes,
     preferred: conditionWords(parsed.preferred_terms), avoid: conditionWords(parsed.avoid_terms),
-    residual: remainingExpressions !== null ? remainingExpressions.join(' / ') : unresolved && typeof parsed.residual === 'string' ? parsed.residual.trim() : '',
+    coverageKnown, semantic, unconfirmed,
+    residual: coverageKnown ? unconfirmed.join(' / ') : safeLegacy.join(' / '),
     interpretedFilters, interpretedRanking,
     interpretationApplied: [...interpretedFilters.map(x=>`${x} (필수 조건)`), ...interpretedRanking.map(x=>`${x} (순위 반영)`)].join(' · '),
     textVectorUsed: vectorInputs.includes('text'),
@@ -77,6 +92,6 @@ export function searchGuidance(result: SearchResponse) {
       ? !vectorInputs.includes('image') : result.search_mode === 'keyword' && q4?.in === 2 && q4.status === 'fallback',
     partialInput: vectorInputs.includes('image') && Array.isArray(q4?.input_types) && q4.input_types.includes('text') && !vectorInputs.includes('text')
       ? '사진과 확인된 문장 조건으로 찾았어요. 문장 전체의 의미 비교는 적용하지 못했어요.' : '',
-    fallback: fallback ? timeout ? '검색어 해석이 늦어, 확인된 조건으로 결과를 찾았어요.' : '검색어의 추가 해석 없이 확인된 조건으로 결과를 찾았어요.' : '',
+    fallback: coverageKnown ? '' : fallback ? timeout ? '검색어 해석이 늦어, 확인된 조건으로 결과를 찾았어요.' : '검색어의 추가 해석 없이 확인된 조건으로 결과를 찾았어요.' : '',
   };
 }

@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import tarfile
@@ -11,7 +12,9 @@ import venv
 
 WORK = Path(__file__).resolve().parents[2]
 RUNTIME = WORK / 'tmp/mac-recovery-20261208'
-NODE = '/Users/ga-eun/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node'
+NODE = shutil.which('node')
+if not NODE:
+    raise RuntimeError('Install Node.js and put node on PATH before setup.')
 NPM_VERSION = '11.6.2'
 os.umask(0o077)
 MARKER = RUNTIME / '.pickwear-recovery-runtime'

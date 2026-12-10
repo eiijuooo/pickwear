@@ -293,7 +293,7 @@ export function requestIdentity(s: State) {
     : s.controls.query || s.controls.image ? queryPayload(s) : recommendPayload(s)]);
 }
 export function outfitContext(s: State) {
-  return JSON.stringify([s.board?.request_id, s.board?.catalog_version, s.activeSet, outfitPayload(s),
+  return JSON.stringify([s.board?.request_id, s.board?.catalog_version, s.board?.swap_policy_version, s.activeSet, outfitPayload(s),
     s.preferenceRevision, s.board?.sets[s.activeSet]?.map(i => i.item_id)]);
 }
 

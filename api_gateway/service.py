@@ -8,6 +8,7 @@ from time import perf_counter
 from starlette.concurrency import run_in_threadpool
 from common.pipeline import Pipeline,MILLISECONDS
 from common import ai_gateway
+from common.photo_search_policy import applies as photo_request, PHOTO_SEARCH_SECONDS
 from common.schema import RecommendRequest
 from common.style_policy import StyleStore, enabled, MODE
 from api_gateway import style_profiles
@@ -118,9 +119,10 @@ class GatewayService:
             work.degraded.add("redis");work.pipe.trace[-1].update(status="skipped",note="not_confirmed")
     async def internal(self,which,path,payload,work):
         start=perf_counter()
+        seconds = (PHOTO_SEARCH_SECONDS if path == '/search' and photo_request(payload) else SEARCH_TIMEOUT) if which == 'search' else REC_TIMEOUT
         try:
             result=await self.client.call(self.search_url if which=="search" else self.rec_url,path,payload,
-                self.catalog.version,work.request_id,SEARCH_TIMEOUT if which=="search" else REC_TIMEOUT,
+                self.catalog.version,work.request_id,seconds,
                 ai_allowed=which=="search" and ai_gateway.configuration().get("AI_DISABLED","1")!="1",
                 redis_unavailable='redis' in work.degraded)
             work.pipe.trace.append({"stage":which,"source":"store","status":"executed","in":1,"out":1,
@@ -186,6 +188,13 @@ class GatewayService:
 
         if payload.get('target_audience')=='all':payload['target_audience']=None
         _,image=await work.step("upload_validation","검색 입력 검증","rule",lambda:validate_request(payload))
+        input_kind='hybrid' if image is not None and payload.get('query','').strip() else 'image' if image is not None else 'text'
+        try:
+            await run_in_threadpool(self.state.increment,'metrics:search_attempt:'+input_kind)
+            work.pipe.trace[-1]['search_attempt_counted']=True
+        except StateUnavailable:
+            work.pipe.trace[-1]['search_attempt_counted']=False
+        work.pipe.trace[-1]['input_kind']=input_kind
         upload_id=None
         if image is not None:
             try:upload_id=await work.step("upload","업로드 저장","store",lambda:self.images.upload(image))

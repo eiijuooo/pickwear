@@ -50,7 +50,7 @@ it('distinguishes rank-only color/category from hard filters and preserves resid
   expect(ui.getByText(/검색어 해석이 늦어/)).toBeTruthy();
 });
 it('shows applied AI rank signal and keeps relative-photo expression unresolved',()=>{
-  const ui=render(<SearchGuidance result={{...result,parsed_query:{...result.parsed_query,fit:'over',sources:{fit:'llm'}},
+  const ui=render(<SearchGuidance result={{...result,parsed_query:{...result.parsed_query,raw:'사진보다 기장이 짧게',fit:'over',sources:{fit:'llm'}},
     trace:[{stage:'Q3',status:'executed',unresolved:['사진보다 기장이 짧게']},
       {stage:'Q6',conditions:{filters:{price_max:100000},ranking:{fit:'over'},ignored:{},
         ai_applied:{filters:{},ranking:{fit:'over'}}}}]}}/>);

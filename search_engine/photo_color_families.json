@@ -1,0 +1,234 @@
+{
+  "version": "photo-color-v2-candidate-20261210",
+  "bonus": 0.02,
+  "embedding_input": "original",
+  "families": {
+    "green": {
+      "label": "그린 계열",
+      "aliases": [
+        "green",
+        "그린",
+        "녹색",
+        "초록",
+        "khaki",
+        "카키",
+        "olive",
+        "올리브",
+        "moss",
+        "모스"
+      ]
+    },
+    "navy": {
+      "label": "네이비 계열",
+      "aliases": [
+        "navy",
+        "네이비",
+        "남색",
+        "indigo",
+        "인디고",
+        "dark blue",
+        "darkblue",
+        "다크블루",
+        "다크 블루"
+      ]
+    },
+    "charcoal": {
+      "label": "차콜 계열",
+      "aliases": [
+        "charcoal",
+        "차콜",
+        "dark gray",
+        "dark grey",
+        "darkgray",
+        "darkgrey",
+        "다크그레이",
+        "다크 그레이"
+      ]
+    },
+    "gray": {
+      "label": "그레이 계열",
+      "aliases": [
+        "gray",
+        "grey",
+        "그레이",
+        "회색",
+        "멜란지"
+      ]
+    },
+    "black": {
+      "label": "블랙 계열",
+      "aliases": [
+        "black",
+        "블랙",
+        "검정",
+        "검은색"
+      ]
+    },
+    "white": {
+      "label": "화이트 계열",
+      "aliases": [
+        "white",
+        "화이트",
+        "흰색",
+        "ivory",
+        "아이보리",
+        "cream",
+        "크림"
+      ]
+    },
+    "blue": {
+      "label": "블루 계열",
+      "aliases": [
+        "blue",
+        "블루",
+        "파랑",
+        "파란색",
+        "하늘색",
+        "sky"
+      ]
+    },
+    "beige": {
+      "label": "베이지 계열",
+      "aliases": [
+        "beige",
+        "베이지",
+        "oatmeal",
+        "오트밀",
+        "sand",
+        "샌드"
+      ]
+    },
+    "brown": {
+      "label": "브라운 계열",
+      "aliases": [
+        "brown",
+        "브라운",
+        "갈색",
+        "camel",
+        "카멜",
+        "chocolate",
+        "초콜릿"
+      ]
+    },
+    "red": {
+      "label": "레드 계열",
+      "aliases": [
+        "red",
+        "레드",
+        "빨강",
+        "빨간색",
+        "wine",
+        "와인",
+        "burgundy",
+        "버건디"
+      ]
+    },
+    "pink": {
+      "label": "핑크 계열",
+      "aliases": [
+        "pink",
+        "핑크",
+        "분홍",
+        "분홍색"
+      ]
+    },
+    "purple": {
+      "label": "퍼플 계열",
+      "aliases": [
+        "purple",
+        "퍼플",
+        "보라",
+        "보라색",
+        "lavender",
+        "라벤더"
+      ]
+    },
+    "yellow": {
+      "label": "옐로 계열",
+      "aliases": [
+        "yellow",
+        "옐로",
+        "옐로우",
+        "노랑",
+        "노란색",
+        "mustard",
+        "머스타드"
+      ]
+    },
+    "orange": {
+      "label": "오렌지 계열",
+      "aliases": [
+        "orange",
+        "오렌지",
+        "주황",
+        "주황색"
+      ]
+    }
+  },
+  "image": {
+    "analysis_max_edge": 192,
+    "white_min": 230,
+    "white_chroma_max": 22,
+    "border_white_min": 0.9,
+    "foreground_min_fraction": 0.08,
+    "main_component_min_share": 0.72,
+    "dominant_family_min_share": 0.65,
+    "skin_max_share": 0.06,
+    "crop_margin_fraction": 0.02,
+    "neutral_saturation_max": 0.16,
+    "black_value_max": 0.18,
+    "charcoal_value_max": 0.43,
+    "white_value_min": 0.86,
+    "navy_value_max": 0.52,
+    "hue_ranges": [
+      [
+        "red",
+        0,
+        15
+      ],
+      [
+        "orange",
+        15,
+        40
+      ],
+      [
+        "yellow",
+        40,
+        70
+      ],
+      [
+        "green",
+        70,
+        175
+      ],
+      [
+        "blue",
+        175,
+        260
+      ],
+      [
+        "purple",
+        260,
+        325
+      ],
+      [
+        "pink",
+        325,
+        345
+      ],
+      [
+        "red",
+        345,
+        361
+      ]
+    ]
+  },
+  "semantic": {
+    "candidate_limit": 600,
+    "exact_color_bonus": 0.08,
+    "family_color_bonus": 0.035,
+    "neckline_bonus": 0.03,
+    "neck_conflict_color_factor": 0.0,
+    "unknown_neck_color_factor": 0.5
+  }
+}

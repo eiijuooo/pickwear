@@ -1,3 +1,4 @@
+import {SwapStyleNote,SwapStyleBadge} from './SwapStyleNote';
 import {DevInfo} from '../DevInfo';
 import {useEffect,useRef,useState} from 'react';
 import {OutfitAmount} from './OutfitAmount';
@@ -57,7 +58,7 @@ export function OutfitPanel({app,outfit,back,complete,openCloset}:{app:ReturnTyp
       disabled={s.busy||changed||outfit.recoveryRequired||!app.s.preferencesReady}
       onChange={value=>{outfit.setTopRequirement(value);setDraft(c=>({...c,top_requirement:value}));app.dispatch({type:'controls',value:{top_requirement:value}});}}
       onAlternatives={()=>{swapButton.current=document.activeElement instanceof HTMLButtonElement?document.activeElement:null;void outfit.swap('top');}}/></TopConditionPanel></div>
-    {s.swap&&<section ref={alternatives} tabIndex={-1} aria-label="다음 교체 대안" className="swap-alternatives"><header className="section-heading"><h3>다음 교체 대안 · {SLOTS[s.swap.swap_slot]}</h3><button onClick={closeAlternatives}>대안 닫기</button></header>{!s.swap.alternatives.length&&<p>{emptySwap}</p>}<div className="alternative-grid">{s.swap.alternatives.map(item=><Product key={item.item_id} item={item} app={app} reference={s.swap!.request_id}><p>교체 후 {money(item.set_total_price!)}<br/>차액 {item.delta_price!>0?'+':''}{money(item.delta_price!)}</p><button className="primary" disabled={s.busy||rows.some(r=>r.item_id===item.item_id)} onClick={()=>outfit.replace(item)}>{rows.some(r=>r.item_id===item.item_id)?'현재 적용된 상품':'이 옷으로 교체'}</button></Product>)}</div><button disabled={s.busy||!s.swap.alternatives.length} onClick={()=>void outfit.swap(s.swap!.swap_slot)}>다른 대안 더 보기</button></section>}
+    {s.swap&&<section ref={alternatives} tabIndex={-1} aria-label="다음 교체 대안" className="swap-alternatives"><header className="section-heading"><h3>다음 교체 대안 · {SLOTS[s.swap.swap_slot]}</h3><button onClick={closeAlternatives}>대안 닫기</button></header><SwapStyleNote response={s.swap}/>{!s.swap.alternatives.length&&<p>{emptySwap}</p>}<div className="alternative-grid">{s.swap.alternatives.map(item=><Product key={item.item_id} item={item} app={app} reference={s.swap!.request_id}><SwapStyleBadge item={item}/><p>교체 후 {money(item.set_total_price!)}<br/>차액 {item.delta_price!>0?'+':''}{money(item.delta_price!)}</p><button className="primary" disabled={s.busy||rows.some(r=>r.item_id===item.item_id)} onClick={()=>outfit.replace(item)}>{rows.some(r=>r.item_id===item.item_id)?'현재 적용된 상품':'이 옷으로 교체'}</button></Product>)}</div><button disabled={s.busy||!s.swap.alternatives.length} onClick={()=>void outfit.swap(s.swap!.swap_slot)}>다른 대안 더 보기</button></section>}
     <div ref={review} tabIndex={-1} className="outfit-review" aria-label="변경 결과·경고·저장">
     {outfit.feedback&&<SwapChange value={outfit.feedback} rows={rows}/>}
     <div className="outfit-before-save">

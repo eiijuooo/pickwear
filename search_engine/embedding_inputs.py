@@ -6,7 +6,7 @@ from search_engine.retrieval import normalize_query
 
 FAILURES = (ai_gateway.AIUnavailable, ai_gateway.AIInvalidOutput,
             ValueError, TimeoutError, OSError)
-PUBLIC_FAILURES = frozenset(('ai_call_limit', 'ai_disabled', 'ai_not_configured',
+PUBLIC_FAILURES = frozenset(('ai_call_limit', 'ai_limit_configuration_invalid', 'ai_disabled', 'ai_not_configured',
     'redis_limit_unavailable', 'deadline_exhausted', 'provider_busy', 'timeout',
     'permission', 'key_authentication', 'quota', 'output_schema',
     'model_contract_mismatch', 'ai_not_allowed', 'provider_transport_or_server'))

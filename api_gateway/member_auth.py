@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 from api_gateway.member_store import MemberStore, MemberError, SESSION_SECONDS
 from api_gateway import member_client
+from common.ai_policy import CURRENT
 
 COOKIE = '__Host-pickwear_session'
 MAX_CREDENTIAL_BODY = 2048
@@ -67,6 +68,8 @@ async def bind_user(service, request, user, mutation=False):
     if member:
         if user != member['id']:
             raise MemberError(403, 'account_changed')
+        policy=CURRENT.get()
+        if policy is not None:policy.member_id=member['id']
         return member['id']
     if user and await run_in_threadpool(service.members.exists, user):
         raise MemberError(401, 'session_expired')

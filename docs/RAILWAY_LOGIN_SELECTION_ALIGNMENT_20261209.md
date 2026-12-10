@@ -10,8 +10,8 @@
 - backend 배포·설정·볼륨·health 모두 전후 동일. 카탈로그 `v20261209-0224`, AI 신규 호출 0.
 - 기존 미커밋 작업과 이전 배포 기록 보존. 운영 회원 로그인·DB 검수는 재실행하지 않음.
 
-[PC 변경 전](../output/login-home-selection-20261209/production-before-1440.jpg) · [PC 변경 후](../output/login-home-selection-20261209/production-after-1440.jpg) · [모바일 변경 후](../output/login-home-selection-20261209/production-after-390.jpg)
+PC 변경 전（별도 보관: `../output/login-home-selection-20261209/production-before-1440.jpg`） · PC 변경 후（별도 보관: `../output/login-home-selection-20261209/production-after-1440.jpg`） · 모바일 변경 후（별도 보관: `../output/login-home-selection-20261209/production-after-390.jpg`）
 
-[운영 manifest](../output/login-home-selection-20261209/release-manifest.json) · [브라우저 검수](../output/login-home-selection-20261209/production-browser.json)
+운영 manifest（별도 보관: `../output/login-home-selection-20261209/release-manifest.json`） · 브라우저 검수（별도 보관: `../output/login-home-selection-20261209/production-browser.json`）
 
 복귀: frontend의 직전 배포 `9a3fc19a-40d8-4e71-853a-a7278cc74339`(소스 `58bc86d922cf811ca5fd6585ef81865801c44960`, 이미지 `sha256:2faf26ebcefbb45f5b8b0283757e1a2f1732f12eb2e15fb166187b9bf2ff4079`)를 이전 이미지로 재배포한다. `tmp/mac-recovery-20261208/venv/bin/python tools/login_home_v3/selection_release.py rollback`을 사용할 수 있다. 이번에는 복귀하지 않았다.

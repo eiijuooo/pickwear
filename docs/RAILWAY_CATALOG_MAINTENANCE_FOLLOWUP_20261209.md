@@ -20,7 +20,7 @@
 
 프로젝트의 AGENTS 10·SPEC 3.4a, 판매처의 자동 수집 조건, 이전 자동 승인 거부를 별개로 기록했다. **이전 1015441 자동 조회 거부를 다른 도구나 접속 방식으로 재시도하지 않았다.**
 
-필요 자료는 일반가·정가·쿠폰/회원가·옵션 추가금·팩 판매 단위·품절/종료·실제 확인 시각·출처를 구분한 CSV/JSON 또는 해당 조회가 허용된 API 접근이다. [전수 요청 목록과 인계 안내](../output/catalog-maintenance-20261208-r3/price-access/README.md), [9,762개 요청 JSON](../output/catalog-maintenance-20261208-r3/price-access/all-product-request.json), [필수 반환 필드](../output/catalog-maintenance-20261208-r3/price-access/required-return-fields.json)를 준비했다. 자료 제공자는 실패·미확인도 행으로 반환해야 한다. 비밀번호·개인 정보는 필요 없다. 자료 수급 전에는 전수 완료 시각을 산정할 수 없다.
+필요 자료는 일반가·정가·쿠폰/회원가·옵션 추가금·팩 판매 단위·품절/종료·실제 확인 시각·출처를 구분한 CSV/JSON 또는 해당 조회가 허용된 API 접근이다. 전수 요청 목록과 인계 안내（별도 보관: `../output/catalog-maintenance-20261208-r3/price-access/README.md`）, 9,762개 요청 JSON（별도 보관: `../output/catalog-maintenance-20261208-r3/price-access/all-product-request.json`）, 필수 반환 필드（별도 보관: `../output/catalog-maintenance-20261208-r3/price-access/required-return-fields.json`）를 준비했다. 자료 제공자는 실패·미확인도 행으로 반환해야 한다. 비밀번호·개인 정보는 필요 없다. 자료 수급 전에는 전수 완료 시각을 산정할 수 없다.
 
 ## 2. 입력 보완과 실제 추가 관찰
 
@@ -72,7 +72,7 @@
 
 변경 경로의 고유 테스트 27개 통과. 후보 검사 12개 통과: 원래 가격/벡터/속성 파일 동일, 기존 라벨·138개 후보 동일, 보류 미적재, r2/.02 유지, 쿠폰가 보호, 품절 차단, 팩 가격/코디 제한, 운영에서 미발행 후보 거부 등이다. 기존 ASGI 97개 근거는 재사용했다. 이는 실제 앱 코드+임시 SQLite+메모리 Redis+저장 응답 재생 검수이며 실제 원격 새 배포 검수가 아니다.
 
-실제 SearchEngine·StyleStore를 AI_DISABLED 키워드 대체 모드로 점검했다. `스웨트 팬츠`, `검정 바지 6만원 이하`의 동일 후보에서 선택 없음/스트릿/캐주얼을 비교한 6조건은 상위 5개가 같았다. 신규 직접 근거 상품이 해당 후보에 없었으므로 가산 효과가 없었다. 상품명 검색으로 4896303·5273664·5983424를 실제 반환받았을 때는 스트릿 가산 **0.013333…**가 각각 적용됐다. 세 상품 모두 기본 1위여서 순위는 유지됐다. 이 결과는 점수 연결 근거이고 검색 정확도·구매 의향 개선 증거가 아니다. [비교 JSON](../output/catalog-maintenance-20261208-r3/search-score-comparison.json), [직접 근거 상품 검수](../output/catalog-maintenance-20261208-r3/targeted-score-checks.json).
+실제 SearchEngine·StyleStore를 AI_DISABLED 키워드 대체 모드로 점검했다. `스웨트 팬츠`, `검정 바지 6만원 이하`의 동일 후보에서 선택 없음/스트릿/캐주얼을 비교한 6조건은 상위 5개가 같았다. 신규 직접 근거 상품이 해당 후보에 없었으므로 가산 효과가 없었다. 상품명 검색으로 4896303·5273664·5983424를 실제 반환받았을 때는 스트릿 가산 **0.013333…**가 각각 적용됐다. 세 상품 모두 기본 1위여서 순위는 유지됐다. 이 결과는 점수 연결 근거이고 검색 정확도·구매 의향 개선 증거가 아니다. 비교 JSON（별도 보관: `../output/catalog-maintenance-20261208-r3/search-score-comparison.json`）, 직접 근거 상품 검수（별도 보관: `../output/catalog-maintenance-20261208-r3/targeted-score-checks.json`）.
 
 로컬 검수 JSON에 날짜 객체를 그대로 내보낸 첫 오류는 별도 보존하고 명시 필드만 내보내 해결했다. API 오류로 기록하지 않았다. 이전 Redis·저장·ASGI 최초 실패 기록은 삭제하거나 같은 원인으로 합치지 않았다.
 
@@ -112,4 +112,4 @@
 
 이번에는 새 운영 배포가 없으므로 지원·태현의 새 가격 시연, 실제 HTTPS 저장/독립 브라우저 복원, 배포 후 회귀를 완료로 기록하지 않았다. 기존 영상의 값도 새 결과에 맞춰 억지로 사용하지 않았다. 전체 스타일 정확도·착용 만족도·미확인 판매 상태는 별도 미검증이다.
 
-산출물: [최종 요약](../output/catalog-maintenance-20261208-r3/final-summary.json), [배포 후보 manifest](../output/catalog-maintenance-20261208-r3/deployment-manifest.json), [상품별 라벨 대사](../output/catalog-maintenance-20261208-r3/reconciliation.json), [관찰 원응답과 보류](../output/catalog-maintenance-20261208-r3/semantic-review.json), [검수 요약](../output/catalog-maintenance-20261208-r3/verification-summary.json).
+산출물: 최종 요약（별도 보관: `../output/catalog-maintenance-20261208-r3/final-summary.json`）, 배포 후보 manifest（별도 보관: `../output/catalog-maintenance-20261208-r3/deployment-manifest.json`）, 상품별 라벨 대사（별도 보관: `../output/catalog-maintenance-20261208-r3/reconciliation.json`）, 관찰 원응답과 보류（별도 보관: `../output/catalog-maintenance-20261208-r3/semantic-review.json`）, 검수 요약（별도 보관: `../output/catalog-maintenance-20261208-r3/verification-summary.json`）.

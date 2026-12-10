@@ -11,3 +11,6 @@
 .personal-evidence{margin:12px 0;font-size:13px;color:var(--pw-muted)}
 .personal-evidence p{margin:4px 0;line-height:1.5}
 @media(max-width:600px){.search-guidance,.result-preferences{padding:10px 12px;border-radius:var(--pw-r-card)}.result-preferences{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}.result-preferences>button{padding:9px;font-size:14px}.result-preferences small{font-size:13px}.result-preferences .applied-ratios{font-size:13px}.condition-lines{display:block}}
+.photo-conditions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 12px; font-size: 14px; }
+.photo-conditions .condition-chip { padding: 4px 9px; border: 1px solid var(--pw-line); border-radius: var(--pw-r-pill); }
+.photo-conditions p { flex-basis: 100%; margin: 0; font-size: 13px; }

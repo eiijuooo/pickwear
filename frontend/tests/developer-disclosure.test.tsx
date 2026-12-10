@@ -29,7 +29,7 @@ it('keeps a customer fallback warning without exposing diagnostic data',()=>{
 it('renders unresolved response expressions as escaped text and keeps photo fallback visible',()=>{
  const expression='<img src=x onerror=alert(1)>';
  render(<Conditions result={{...meta,parsed_query:{},trace:[{stage:'Q3',unresolved:['와이드',expression]},{stage:'Q4',input_types:['image','text'],vector_inputs:['text']},{stage:'Q5',source:'index'},{stage:'Q6',conditions:{filters:{colors:['black'],price_max:60000}}}]} as any}/>);
- expect(screen.getByText(/‘와이드’,.*필터 조건으로 적용하지 못했어요/)).toBeTruthy();
+ expect(screen.getByText(/‘와이드’는 별도 조건으로 확인하지 못했어요/)).toBeTruthy();
  expect(screen.getByText(/사진은 이번 결과에 반영되지 않았어요/)).toBeTruthy();
  expect(document.querySelector('img')).toBeNull();
  expect(screen.getByText(/적용 조건 · 필수/).textContent).toContain('60,000');

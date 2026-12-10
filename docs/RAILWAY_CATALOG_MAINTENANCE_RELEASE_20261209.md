@@ -67,9 +67,9 @@ rec/gateway는 라벨 8,747개를 적재한다. search는 조건·벡터 후보 
 
 SQLite 무결성 정상. 기존 계정6개·저장 코디15개·상품 저장9개가 모두 변경/누락0으로 보존됐다. 검수 후 코디17개·상품 저장11개이며 기존 자료를 덮어쓰지 않았다. 이번 작업에서 같은 볼륨의 별도 강제 재기동 시험은 추가하지 않았다.
 
-![지원 코디1 저장 상세](../output/catalog-maintenance-20261209-r5/browser/jiwon-saved.jpg)
+!지원 코디1 저장 상세（별도 보관: `../output/catalog-maintenance-20261209-r5/browser/jiwon-saved.jpg`）
 
-![태현 코디2 저장 상세](../output/catalog-maintenance-20261209-r5/browser/taehyun-saved.jpg)
+!태현 코디2 저장 상세（별도 보관: `../output/catalog-maintenance-20261209-r5/browser/taehyun-saved.jpg`）
 
 ## 4. 호출·비용·발표 캐시
 

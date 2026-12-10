@@ -50,9 +50,9 @@
 
 실제 무신사 이용약관(2026-10-28 시행)11.2.9와 robots 기본 차단을 확인했다. 프로젝트 내부 규칙 예외로 외부 제한을 해제할 수 없으므로 전수 자동 조회는0건이다. 허용된 피드·판매처 동의가 없어 처리량·완료 ETA를 산출할 근거도 없다.
 
-1015441의 후속 상품 페이지 접근은 자동 승인 검토에서 거부됐다. 목적지는 무신사, 범위는 공개 가격/판매 상태 단일 조회였으며, 외부 자동 수집 제한 및 사용자 조건 위반이 사유였다. 재시도·우회 없음. [거부 기록](../output/catalog-maintenance-20261208-r2/additional-price-evidence/auto-review-rejection.json).
+1015441의 후속 상품 페이지 접근은 자동 승인 검토에서 거부됐다. 목적지는 무신사, 범위는 공개 가격/판매 상태 단일 조회였으며, 외부 자동 수집 제한 및 사용자 조건 위반이 사유였다. 재시도·우회 없음. 거부 기록（별도 보관: `../output/catalog-maintenance-20261208-r2/additional-price-evidence/auto-review-rejection.json`）.
 
-전체 현황: [CSV](../output/catalog-maintenance-20261208-r2/price-status-final.csv), 확인된7개 입력: `combined-price-evidence/observations.json`, 후보 변경 계획: `combined-price-change-plan.json`. 아직 운영 가격에는 반영하지 않았다.
+전체 현황: CSV（별도 보관: `../output/catalog-maintenance-20261208-r2/price-status-final.csv`）, 확인된7개 입력: `combined-price-evidence/observations.json`, 후보 변경 계획: `combined-price-change-plan.json`. 아직 운영 가격에는 반영하지 않았다.
 
 ## 4. 승인된 추가 Gemini 관찰의 결과
 
@@ -77,7 +77,7 @@
 
 별도 출처 연결 결함도 수정했다. 최초 v7 실행 바인딩에는 서비스 소비에 필요한 `contract_version`·이미지/정책/대상 힌트 식별 필드가 부족했다. **원응답을 수정하지 않고** 승인 큐·실행 정책·원응답 텍스트/해시를 담은 검증 가능한 별도 envelope를 만들었다. 런타임은 연결 기록과 원응답이 다르면 거부한다. 이는 원관찰 보정이나 발행 승인이 아니다.
 
-상세: [실행 요약](../output/catalog-maintenance-20261208-r2/supplemental-observation/final-summary.json), `reconciliation.json`, `semantic-review.json`, `input-gate.json`, `receipts/`, `execution.sqlite3`. 미시도224와 애초 자료 부족960을 합친1,184개에는 신규 호출을 하지 않았다. 여기에 내용 보류51개를 더한1,235개가 새 후보의 미발행 단품이다.
+상세: 실행 요약（별도 보관: `../output/catalog-maintenance-20261208-r2/supplemental-observation/final-summary.json`）, `reconciliation.json`, `semantic-review.json`, `input-gate.json`, `receipts/`, `execution.sqlite3`. 미시도224와 애초 자료 부족960을 합친1,184개에는 신규 호출을 하지 않았다. 여기에 내용 보류51개를 더한1,235개가 새 후보의 미발행 단품이다.
 
 ## 5. 실제 수정·검수 범위
 
@@ -109,7 +109,7 @@
 
 ## 7. 배포 묶음과 정확한 복귀
 
-[배포 후보 manifest](../output/catalog-maintenance-20261208-r2/deployment-manifest.json), [검증 요약](../output/catalog-maintenance-20261208-r2/verification-summary.json), [소스 목록](../output/catalog-maintenance-20261208-r2/backend-source-inventory.json).
+배포 후보 manifest（별도 보관: `../output/catalog-maintenance-20261208-r2/deployment-manifest.json`）, 검증 요약（별도 보관: `../output/catalog-maintenance-20261208-r2/verification-summary.json`）, 소스 목록（별도 보관: `../output/catalog-maintenance-20261208-r2/backend-source-inventory.json`）.
 
 - 후보 카탈로그 v20261208-2330, 9,762행/벡터9,745개. 벡터17개 없는 상품은 임의 생성하지 않았다.
 - 기존 라벨8,297개 유지 + 미발행 후보138개 = 격리 적재8,435개. 남은 단품1,235개 미발행. 검색 전용 다팩92개는 스타일 라벨 대상에서 제외.

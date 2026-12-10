@@ -59,7 +59,7 @@ def main():
     save(folder/'revision-manifest.json',{'original_queue_sha256':sha(OUT/'reobservation-proposal/queue.jsonl'),
         'original_plan_sha256':sha(OUT/'reobservation-proposal/plan.json'),
         'original_approval_sha256':sha(OUT/'reobservation-proposal/approval.json'),
-        'continuation_instruction_sha256':sha(Path('/Users/ga-eun/.codex/attachments/c910b18e-4f46-4c4b-b902-b38b62bbc5e2/붙여넣은 텍스트.txt')),
+        'continuation_instruction_sha256':sha(Path(str(ROOT / 'data/approvals/catalog-input-revision.txt'))),
         'revision_queue_sha256':sha(folder/'revision-queue.jsonl'),'decisions_sha256':sha(folder/'decisions.json'),
         'contract':contract.VERSION,'validation':contract.VALIDATION_VERSION,
         'policy_unchanged':True,'original_image_bytes_unchanged':True,

@@ -149,6 +149,9 @@ def create_app(service=None):
         path=request.url.path
         if payload.get('user_id'):
             payload['user_id']=await member_auth.bind_user(svc,request,payload['user_id'],mutation=True)
+        if getattr(svc,'members',None) and not payload.get('user_id') and path in ('/api/search','/api/personalized-search'):
+            member=await member_auth.current(svc,request,required=member_auth.COOKIE in request.cookies,mutation=member_auth.COOKIE in request.cookies)
+            if member:request.state.ai_policy.member_id=member['id']
         if getattr(svc,'members',None) and path in ('/api/onboarding','/api/onboarding/select') and await run_in_threadpool(svc.members.exists,payload.get('user_id','')):
             raise member_auth.MemberError(409,'account_style_settings_required')
         try:

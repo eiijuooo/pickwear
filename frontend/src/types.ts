@@ -18,6 +18,7 @@ export interface Trace {
   [key: string]: unknown;
 }
 export interface Meta {
+  swap_policy_version?:string;
   style_coverage?: StyleCoverage;
   applied_style?: StyleContext;
   applied_persona_scores?: Record<string, number>;
@@ -65,6 +66,15 @@ export interface Item {
   [key: string]: unknown;
 }
 export interface SearchResponse extends Meta {
+  photo_conditions?: {
+    policy_version:string;policy_sha256:string;family_label:string|null;
+    status:'estimated'|'uncertain';ranking_status:string;applied:boolean;
+    category:{value:string|null;status:string};matched_candidates:number;
+    category_source?:'text'|'photo'|'absent';text_categories?:string[];
+    neckline?:{value:string|null;label?:string|null;status:string};
+    primary_color_label?:string|null;reason?:string|null;
+    color_filter_applied:false;category_filter_applied:boolean;bonus:number;
+  };
   similarity_results?: Item[];
   personalized_results?: Item[];
   recommendations?: Item[];
@@ -94,6 +104,7 @@ export interface OutfitSeasonContext {
   missing_top_sets: number;
 }
 export interface SwapResponse extends Meta {
+  style_selection?:{policy:string;reason:string;direct_count:number;candidate_count:number;applied:boolean};
   top_requirement_context?:TopRequirementContext;
   top_requirement?:TopRequirement|null;
   outfit_policy_revision?:string;

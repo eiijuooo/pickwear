@@ -1,104 +1,119 @@
 {
-  "checked_at_kst": "2026-12-10T16:40:04.818423+09:00",
-  "source_base": "77da544560109aba1c9cb1cca9236613aef6720d",
-  "includes_existing_uncommitted_work": true,
+  "checked_at_kst": "2026-12-11T04:38:31.547653+09:00",
+  "source_head": "0e9aa1a713dd8d9f4af8f910ca530f3632c255b1",
+  "operating_source": "5a656bb8a01dd83604aef2b1045df6b283a00af6",
   "submission_only": true,
-  "backend_tests": {
-    "tests_run": 145,
-    "passed": 143,
-    "failures": 0,
-    "errors": 0,
-    "skipped": [
-      {
-        "test": "unittest.case.FunctionTestCase (test_isolated_candidate_rejected_in_production_and_labels_preserved)",
-        "reason": "build full-catalog isolated derivative first"
-      },
-      {
-        "test": "test_both_configs_pass_real_nginx_syntax_check (tests.test_railway_public_entry.PublicEntryTests.test_both_configs_pass_real_nginx_syntax_check)",
-        "reason": "Archived Windows nginx cannot run on this OS; native nginx -t required"
-      }
-    ],
-    "private_evidence_replay_tests": 6,
-    "fixture_path_override_only": true,
-    "new_provider_calls": 0,
-    "operating_connections": 0
-  },
-  "backend_commands": [
-    "python",
-    "-m",
-    "unittest",
-    "tests.test_catalog_eligibility",
-    "tests.test_catalog_exercise_scope",
-    "tests.test_catalog_observation_screening",
-    "tests.test_catalog_reobservation",
-    "tests.test_catalog_stages",
-    "tests.test_expanded_observation_ledger",
-    "tests.test_mac_preview",
-    "tests.test_observation_input_revision",
-    "tests.test_outfit",
-    "tests.test_price_eligibility_rebase",
-    "tests.test_price_label_lineage",
-    "tests.test_railway_platform",
-    "tests.test_railway_public_entry",
-    "tests.test_request_boundary",
-    "tests.test_search_core",
-    "tests.test_search_parser",
-    "tests.test_style_delta",
-    "tests.test_style_expanded_source",
-    "tests.test_style_recovery",
-    "tests.test_style_reobservation_revision",
-    "tests.test_style_reobservation_source",
-    "tests.test_style_visible_scope",
-    "tests.test_visible_admission_guard"
-  ],
-  "frontend": {
-    "suites": 42,
-    "passed": 224,
+  "backend": {
+    "passed": 100,
     "failed": 0,
-    "checks": [
-      {
+    "command": [
+      "<workspace>/tmp/mac-recovery-20261208/venv/bin/python",
+      "-m",
+      "unittest",
+      "tests.test_final_demo_limits",
+      "tests.test_photo_attributes",
+      "tests.test_photo_color",
+      "tests.test_photo_experiment_budget",
+      "tests.test_photo_search_budget",
+      "tests.test_query_coverage",
+      "tests.test_railway_platform",
+      "tests.test_swap_direct_evidence",
+      "tests.test_mac_preview",
+      "tests.test_search_core",
+      "tests.test_search_parser",
+      "tests.test_outfit",
+      "tests.test_request_boundary"
+    ],
+    "mode": "unit tests, mocked provider and test adapters; not operating Redis/HTTPS"
+  },
+  "frontend": {
+    "suites": 44,
+    "passed": 238,
+    "failed": 0,
+    "checks": {
+      "backend": {
+        "name": "backend",
+        "exit_code": 0,
+        "seconds": 2.55,
+        "command": [
+          "<workspace>/tmp/mac-recovery-20261208/venv/bin/python",
+          "-m",
+          "unittest",
+          "tests.test_final_demo_limits",
+          "tests.test_photo_attributes",
+          "tests.test_photo_color",
+          "tests.test_photo_experiment_budget",
+          "tests.test_photo_search_budget",
+          "tests.test_query_coverage",
+          "tests.test_railway_platform",
+          "tests.test_swap_direct_evidence",
+          "tests.test_mac_preview",
+          "tests.test_search_core",
+          "tests.test_search_parser",
+          "tests.test_outfit",
+          "tests.test_request_boundary"
+        ]
+      },
+      "frontend-tests": {
         "name": "frontend-tests",
         "exit_code": 0,
-        "flags": {}
+        "seconds": 15.14,
+        "command": [
+          "node",
+          "./frontend/node_modules/vitest/vitest.mjs",
+          "run"
+        ]
       },
-      {
+      "frontend-typecheck": {
         "name": "frontend-typecheck",
         "exit_code": 0,
-        "flags": {}
+        "seconds": 2.48,
+        "command": [
+          "node",
+          "./frontend/node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ]
       },
-      {
+      "frontend-build": {
         "name": "frontend-build",
         "exit_code": 0,
-        "flags": {
-          "VITE_STYLE_V2": "1",
-          "VITE_ACCOUNT_AUTH": "1"
-        }
+        "seconds": 0.81,
+        "command": [
+          "node",
+          "./frontend/node_modules/vite/bin/vite.js",
+          "build"
+        ]
       }
-    ],
-    "assets": {
-      "assets/index-DvqL9E5J.js": "37a47838bec6e15a4d94080541d508d38589d24dade5d97c6aa96c99c8493efa",
-      "assets/index-Dpose-DA.css": "70157b42775e5a6098ab2b7f04677305351578a8605149b4a12f493c2dcbb727"
     },
-    "bundle_names_match_last_recorded_operating_release": true,
+    "flags": {
+      "VITE_STYLE_V2": "1",
+      "VITE_ACCOUNT_AUTH": "1"
+    },
+    "assets": {
+      "index-vPy6njkV.js": "d0b3b4ad3d11a5445bd66be3b1f10c0f5da544f724a9f07158fbeabfd4d6c833",
+      "index-CP2wD9WX.css": "ead2fb9bf5dc6dd6b0408364182614f6d29c49e8847a06f93f8a60678e28d428"
+    },
+    "matches_recorded_operating_assets": true,
     "lint": "No lint script configured"
+  },
+  "initial_failure": "Missing parent output directory in legacy helper import; mkdir(parents=True) fixed in submission only.",
+  "original_worktree_preserved": true,
+  "operating_changed": false,
+  "new_provider_calls": 0,
+  "evidence_source_sha256": {
+    "docs/RAILWAY_FINAL_DEMO_READINESS_RELEASE_20261210.md": "e81e75cfb6786dea8b7c0d076e7603371bf59c0b47b66d731d9adad26b8a8bfc",
+    "docs/RAILWAY_PHOTO_COLOR_RELEASE_20261210.md": "6bb8e4e84fa4059027c16c9249ac3dc3464ecfba4aed0a465458c0bd18c7af1f",
+    "docs/PHOTO_GREEN_LIVE_FOLLOWUP_20261210.md": "be48789d81e9511415001a248366d9ac8ed7b8878c74e80fd96bb54ea9a7792d",
+    "output/photo-color-release-20261210/release-manifest.json": "03b22902603aa2c1aaa64defa45aab99ad38c2722fe507fdd13c19962fe6a926",
+    "output/photo-green-followup-20261210/summary.json": "b414bf9fc12e5f88614a6a4df3353342363546da45e79661032484a94d5ad724"
   },
   "scan": {
     "prohibited_files": 0,
-    "credential_findings": 0,
-    "pattern_matches_reviewed": 17,
-    "fit_find_filenames": 0
-  },
-  "packaging_fix": "Legacy helper creates its missing temporary parent directories; no customer/runtime behavior changed.",
-  "initial_checks": [
-    "Restored dependency folder lacked macOS Rollup binary; existing project dependencies were used without installation.",
-    "Legacy import required missing temporary parent folders; corrected in submission copy.",
-    "Six observation replay tests require excluded private evidence; reran packaged test code against existing read-only evidence without copying it."
-  ],
-  "not_retested": [
-    "Operating HTTPS/Redis/SQLite and AI provider calls",
-    "Full catalog integration artifact test",
-    "Native nginx -t during this Git update"
-  ],
-  "operating_changed": false,
-  "new_provider_calls": 0
+    "credential_pattern_findings": 0,
+    "personal_absolute_paths": 0,
+    "old_project_filenames": 0,
+    "source_attribution_references_preserved": 2,
+    "docx_text_files_checked": 2,
+    "unused_files_removed": 12
+  }
 }

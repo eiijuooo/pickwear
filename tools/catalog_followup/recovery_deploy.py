@@ -16,7 +16,7 @@ NEW_PREFIX='/app/release-data/catalog-maintenance-r5/'
 STAGE=ROOT/'tmp/catalog-maintenance-20261209-r5/approved-backend'
 NEW_SOURCE=('common/style_artifact.py','common/style_target_observation.py','common/style_garment_contract.py',
     'common/style_evidence_contract.py','common/style_feature_notes.py','common/style_recovery_source.py')
-GIT='/Users/ga-eun/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback/git'
+GIT='git'
 
 
 def protected(rows,volumes):

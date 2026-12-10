@@ -4,6 +4,8 @@ import time
 import httpx
 import json
 from time import perf_counter
+from common.ai_policy import CURRENT
+from common import ai_identity
 
 SEARCH_TIMEOUT=3.0
 REC_TIMEOUT=2.0
@@ -30,6 +32,9 @@ class InternalClient:
             if remaining<=0:break
             try:
                 headers={"X-Request-ID":request_id,"X-Deadline-Unix":str(deadline),"X-AI-Allow":"1" if attempt==0 and ai_allowed else "0"}
+                policy=CURRENT.get()
+                if path=='/search' and policy is not None:
+                    headers.update(ai_identity.headers(policy.member_id,request_id,str(deadline)))
                 if redis_unavailable:headers['X-Redis-Unavailable']='1'
                 started=perf_counter()
                 encoded=json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()

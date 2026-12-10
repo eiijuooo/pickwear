@@ -11,7 +11,7 @@ from .audit import ROOT,OUT,read,save,sha
 from .expanded_audit import DEST as PRIOR,LEDGER
 
 DEST=ROOT/'output/catalog-maintenance-20261209-r5'
-REQUEST=__import__('pathlib').Path('/Users/ga-eun/.codex/attachments/9c73cf63-b29d-4f83-9378-3675f8e23dee/붙여넣은 텍스트.txt')
+REQUEST=__import__('pathlib').Path(str(ROOT / 'data/approvals/catalog-recovery-request.txt'))
 LIMITS={'max_additional_generation_attempts':961,'max_generation_attempts':2210,
     'max_count_token_requests':2213,'max_usd':6,'max_embeddings':0,'automatic_generation_retries':0,
     'workers_initial':4,'workers_max':8,'http_requests_per_minute':120,'input_tokens_per_minute':400000}

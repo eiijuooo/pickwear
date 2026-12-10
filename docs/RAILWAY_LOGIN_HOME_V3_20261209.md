@@ -15,7 +15,7 @@
 - 참고 `pickwear-login-home-handoff/`는 Git에서 제외했다. 기존 자료·제출 산출물은 수정하지 않았다.
 - 새 라이브러리 설치·신규 AI 호출 0. 운영 이미지 API의 지정 사진 7장만 각 1회 수신했다.
 
-[운영 manifest](../output/login-home-v3-20261209/release-manifest.json) · [전송 파일과 SHA256](../output/login-home-v3-20261209/transfer-inventory.json)
+운영 manifest（별도 보관: `../output/login-home-v3-20261209/release-manifest.json`） · 전송 파일과 SHA256（별도 보관: `../output/login-home-v3-20261209/transfer-inventory.json`）
 
 ## 구현과 시안 차이
 
@@ -29,21 +29,21 @@
 - 예시 이미지 7장 모두 API에서 받은 **250×300 WEBP 원본 바이트**를 보존했다. 실제 형식과 확장자를 맞췄다. Vite는 작은 2장을 번들에 포함하고 5장은 해시가 있는 정적 파일로 제공한다.
 - 기존 버건디 토큰을 재사용하고 로그인 단계선 전용 토큰 하나만 추가했다. 다른 화면에 사용되는 토큰 값은 바꾸지 않았다. 새 컴포넌트 CSS의 hex·`!important`는 0개다.
 
-[이미지 출처·원본 해시](../output/login-home-v3-20261209/example-images.json)
+이미지 출처·원본 해시（별도 보관: `../output/login-home-v3-20261209/example-images.json`）
 
 ## 전후 캡처
 
-[시안·변경 전·변경 후 비교 화면](../output/login-home-v3-20261209/index.html)
+시안·변경 전·변경 후 비교 화면（별도 보관: `../output/login-home-v3-20261209/index.html`）
 
 | 화면 | 변경 전 | 변경 후 |
 |---|---|---|
-| 로그인 PC 1440 | [보기](../output/login-home-v3-20261209/captures/before-login-1440.jpg) | [보기](../output/login-home-v3-20261209/captures/after-login-1440.jpg) |
-| 로그인 모바일 390 | [보기](../output/login-home-v3-20261209/captures/before-login-390.jpg) | [보기](../output/login-home-v3-20261209/captures/after-login-390.jpg) |
-| 홈 PC 1440 | [보기](../output/login-home-v3-20261209/captures/before-home-1440.jpg) | [보기](../output/login-home-v3-20261209/captures/after-home-1440.jpg) |
-| 홈 모바일 390 | [보기](../output/login-home-v3-20261209/captures/before-home-390.jpg) | [보기](../output/login-home-v3-20261209/captures/after-home-390.jpg) |
+| 로그인 PC 1440 | 보기（별도 보관: `../output/login-home-v3-20261209/captures/before-login-1440.jpg`） | 보기（별도 보관: `../output/login-home-v3-20261209/captures/after-login-1440.jpg`） |
+| 로그인 모바일 390 | 보기（별도 보관: `../output/login-home-v3-20261209/captures/before-login-390.jpg`） | 보기（별도 보관: `../output/login-home-v3-20261209/captures/after-login-390.jpg`） |
+| 홈 PC 1440 | 보기（별도 보관: `../output/login-home-v3-20261209/captures/before-home-1440.jpg`） | 보기（별도 보관: `../output/login-home-v3-20261209/captures/after-home-1440.jpg`） |
+| 홈 모바일 390 | 보기（별도 보관: `../output/login-home-v3-20261209/captures/before-home-390.jpg`） | 보기（별도 보관: `../output/login-home-v3-20261209/captures/after-home-390.jpg`） |
 
 각 캡처의 `-first.jpg`는 첫 화면이다. 설정·검색 결과의 전후도 같은 경로에 보존했다.
-운영 실제 화면: [PC](../output/login-home-v3-20261209/captures/production-login-1440.jpg) · [모바일](../output/login-home-v3-20261209/captures/production-login-390.jpg)
+운영 실제 화면: PC（별도 보관: `../output/login-home-v3-20261209/captures/production-login-1440.jpg`） · 모바일（별도 보관: `../output/login-home-v3-20261209/captures/production-login-390.jpg`）
 
 로컬은 실제 React/Vite 코드 + 저장된 예제 API 응답 재생이다. 실제 회원 인증·SQLite/Redis 검수가 아니다. 계정 표시는 마스킹했다. 운영 캡처는 비로그인 공개 화면이다. 실물 휴대폰 확인은 하지 않았다.
 
@@ -53,7 +53,7 @@
 
 ```text
 cd frontend
-NODE=/Users/ga-eun/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node
+NODE=node
 $NODE node_modules/typescript/bin/tsc --noEmit
 $NODE node_modules/vitest/vitest.mjs run
 VITE_ACCOUNT_AUTH=1 VITE_STYLE_V2=1 $NODE node_modules/vite/bin/vite.js build
@@ -67,7 +67,7 @@ VITE_ACCOUNT_AUTH=1 VITE_STYLE_V2=1 $NODE node_modules/vite/bin/vite.js build
 - 기존 설정·검색 결과의 헤더/카드/그리드 위치와 크기가 전후 동일. 다른 기능 소스는 변경하지 않았으며 기존 회귀 테스트를 재사용했다.
 - 첫 비교 때 브라우저 도구의 창 크기가 이전 탭에 적용되지 않았다. 그 기록은 `browser-qa-initial.json`으로 남기고, 동일 탭에서 실제 innerWidth를 확인해 다시 비교했다. 이를 앱 결함으로 집계하지 않았다.
 
-[테스트 로그](../output/login-home-v3-20261209/tests.log) · [빌드 로그](../output/login-home-v3-20261209/build.log) · [동일 커밋 빌드](../output/login-home-v3-20261209/stage-build-comparison.json) · [기능 요청 대조](../output/login-home-v3-20261209/entry-flow.json)
+테스트 로그（별도 보관: `../output/login-home-v3-20261209/tests.log`） · 빌드 로그（별도 보관: `../output/login-home-v3-20261209/build.log`） · 동일 커밋 빌드（별도 보관: `../output/login-home-v3-20261209/stage-build-comparison.json`） · 기능 요청 대조（별도 보관: `../output/login-home-v3-20261209/entry-flow.json`）
 
 | 검사 | 결과 |
 |---|---|
@@ -106,7 +106,7 @@ VITE_ACCOUNT_AUTH=1 VITE_STYLE_V2=1 $NODE node_modules/vite/bin/vite.js build
 - `/readyz` 200, `/api/account/me` 비로그인 200, 보호된 상품/코디 저장 경로는 401, 관리자 경계 유지.
 - 신규 회원 로그인·실제 저장/복원 전체 흐름은 운영에서 재실행하지 않았다. 기존 인증 코드를 바꾸지 않았고 로컬 응답 재생과 테스트 결과를 운영 인증 성공으로 확대하지 않는다.
 
-[운영 브라우저 검수](../output/login-home-v3-20261209/production-browser.json)
+운영 브라우저 검수（별도 보관: `../output/login-home-v3-20261209/production-browser.json`）
 
 사람이 로그인해서 확인할 항목: 홈의 세 카드와 기존 메뉴, 탐색 시작→사용자 설정, 저장한 상품·내 코디 이동, 로그아웃. 새 가입이 필요하면 기존 가입/검증 안내를 확인한다. 비밀번호를 채팅에 전달할 필요 없다.
 

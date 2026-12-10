@@ -1,12 +1,14 @@
 import type { SearchResponse } from './types';
 import type { State } from './state';
 import { searchGuidance } from './searchGuidance';
+import {PhotoConditions} from './PhotoConditions';
 
 export function SearchGuidance({ result }: { result: SearchResponse }) {
   if (!result.parsed_query) return null;
   const g = searchGuidance(result);
   return <section className="search-guidance" aria-label="이번 검색에 사용한 조건">
     <strong>이번 검색에 사용한 조건</strong>
+    <PhotoConditions result={result}/>
     {g.unsupported.map(text => <p key={text}>{text}</p>)}
     {g.scopeNotes.map(text => <p key={text}>{text}</p>)}
     {g.fallback && <p>{g.fallback}</p>}

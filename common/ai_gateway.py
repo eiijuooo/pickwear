@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from functools import lru_cache
 import hashlib
+import base64
 import io
 import json
 import os
@@ -31,20 +32,13 @@ IMAGE_MAX_EDGE = 768
 JPEG_QUALITY = 90
 INPUT_PROTOCOL = "target-v1-pillow-exif-rgb-jpeg768-q90-v1"
 THINKING_LEVEL='MINIMAL'
+PHOTO_MAX_OUTPUT_TOKENS=2048
+PHOTO_TEMPERATURE=0
 PROMPTS = Path(__file__).resolve().parent / "prompts"
 EXECUTOR = ThreadPoolExecutor(max_workers=MAX_WORKERS, thread_name_prefix="ai-provider")
 SLOTS = BoundedSemaphore(MAX_WORKERS)
 PROVIDER_TIMING = local()
-RESERVE_LUA = """
-local r=tonumber(redis.call('GET',KEYS[1]) or '0')
-local d=tonumber(redis.call('GET',KEYS[2]) or '0')
-if r>=tonumber(ARGV[1]) or d>=tonumber(ARGV[2]) then return 0 end
-if #KEYS>3 and tonumber(redis.call('GET',KEYS[4]) or '0')>=tonumber(ARGV[4]) then return 0 end
-redis.call('INCR',KEYS[1]);redis.call('EXPIRE',KEYS[1],ARGV[3])
-redis.call('INCR',KEYS[2]);redis.call('EXPIRE',KEYS[2],ARGV[3])
-if #KEYS>3 then redis.call('INCR',KEYS[4]) end
-redis.call('INCR',KEYS[3]);return 1
-"""
+from common.ai_limits import PHOTO_KEYS, RESERVE_LUA, LimitConfigurationError, reserve
 RELEASE_LUA="for _,k in ipairs(KEYS) do redis.call('DECR',k) end;return 1"
 
 class AIUnavailable(RuntimeError): pass
@@ -67,7 +61,7 @@ def key_status(value):
 def configuration():
     values = dotenv_values(Path(__file__).resolve().parents[1] / ".env")
     keys = ("AI_DISABLED", "LLM_PROVIDER", "QUERY_EMBEDDING_MODEL", "GENERATION_MODEL", "GENERATION_THINKING_LEVEL", "EMBEDDING_DIM", "AI_DAILY_LIMIT",
-            "AI_RUN_ID","AI_RUN_GENERATION_LIMIT","AI_RUN_EMBEDDING_LIMIT")
+            "AI_RUN_ID","AI_RUN_GENERATION_LIMIT","AI_RUN_EMBEDDING_LIMIT", *PHOTO_KEYS)
     return {**values, **{k: os.environ[k] for k in keys if k in os.environ}}
 
 def public_configuration():
@@ -180,8 +174,14 @@ class Gateway:
                     config=types.EmbedContentConfig(output_dimensionality=DIMENSION,http_options=options))
                 value=response.embeddings[0].values
             else:
-                response = client.models.generate_content(model=model, contents=payload,
+                contents=payload
+                if kind=='generate_photo':
+                    photo=json.loads(payload)
+                    contents=[photo['prompt'],types.Part.from_bytes(
+                        data=base64.b64decode(photo['image_base64']),mime_type='image/jpeg')]
+                response = client.models.generate_content(model=model, contents=contents,
                     config=types.GenerateContentConfig(http_options=options,response_mime_type="application/json", response_json_schema=schema,
+                        **({'max_output_tokens':PHOTO_MAX_OUTPUT_TOKENS,'temperature':PHOTO_TEMPERATURE} if kind=='generate_photo' else {}),
                         thinking_config=types.ThinkingConfig(thinking_level=self.config.get('GENERATION_THINKING_LEVEL',THINKING_LEVEL),include_thoughts=False)))
                 timing['provider_response_received']=True
                 timing['provider_completed_ms']=(perf_counter()-prepared)*1000
@@ -202,6 +202,7 @@ class Gateway:
                 'started_at':datetime.now(timezone.utc).isoformat(),
                 'remaining_at_start_seconds':policy.remaining(), 'provider_response_received':False}
         policy.records.append(record)
+        self.metric(point,kind+"_attempt")
         try:return self._invoke(point,kind,payload,schema,validator,record)
         except AIUnavailable as error:
             record.setdefault('reason',str(error))
@@ -243,36 +244,37 @@ class Gateway:
                 try:value = validator(cached['value'] if point!='A3' else cached)
                 finally:record['validation_ms']=(perf_counter()-validation_started)*1000
                 if point!='A3':record['cached_metadata']=cached.get('metadata')
-                record["status"] = "cache"; self.metric(point,"cache"); return value
+                record["status"] = "cache"
+                self.metric(point,"cache"); self.metric(point,kind+"_cache")
+                return value
         except StateUnavailable:
             record["reason"] = "redis_limit_unavailable"; raise AIUnavailable("redis_limit_unavailable") from None
         except AIInvalidOutput: self.metric(point,"invalid_cache")
-        timeout = min(EMBED_TIMEOUT if point == "A3" else GEN_TIMEOUT, policy.remaining())
+        from common.photo_search_policy import PHOTO_GENERATION_SECONDS
+        maximum = PHOTO_GENERATION_SECONDS if kind == 'generate_photo' else GEN_TIMEOUT
+        timeout = min(EMBED_TIMEOUT if point == "A3" else maximum, policy.remaining())
         if timeout <= 0: raise AIUnavailable("deadline_exhausted")
         if not SLOTS.acquire(blocking=False): raise AIUnavailable("provider_busy")
         submitted = False
         try:
-            day = datetime.now(timezone.utc).strftime("%Y%m%d")
-            ledger_keys=[f"ai:request:{policy.request_id}:calls", f"ai:daily:{day}", f"metrics:ai_calls:{point}"]
-            ledger_args=[policy.max_calls, int(self.config.get("AI_DAILY_LIMIT",2000)), DAILY_SECONDS]
-            if self.config.get('AI_RUN_ID'):
-                kind_limit='EMBEDDING' if point=='A3' else 'GENERATION'
-                ledger_keys.append(f"ai:run:{self.config['AI_RUN_ID']}:{kind_limit.lower()}")
-                ledger_args.append(int(self.config.get(f'AI_RUN_{kind_limit}_LIMIT',0)))
             timing={}
             def execute():
                 PROVIDER_TIMING.value=timing
                 try:
                     remaining=min(timeout,policy.remaining())
                     if remaining<=0:raise AIUnavailable('deadline_exhausted')
-                    permitted=self.state.eval(RESERVE_LUA,ledger_keys,ledger_args)
-                    if not permitted:raise AIUnavailable('ai_call_limit')
+                    try:ledger_keys=reserve(self.state,policy,self.config,point,kind,record)
+                    except LimitConfigurationError:
+                        record.update(limit_scope='configuration',limit_blockers=[{'scope':'configuration','reset_at':None}],reset_at=None)
+                        raise AIUnavailable('ai_limit_configuration_invalid') from None
+                    if ledger_keys is None:raise AIUnavailable('ai_call_limit')
                     remaining=min(remaining,policy.remaining())
                     if remaining<=0:
                         self.state.eval(RELEASE_LUA,ledger_keys,[])
                         raise AIUnavailable('deadline_exhausted')
                     record.update(provider_calls=1,status='provider',timeout_seconds=remaining,
                                   remaining_before_provider_seconds=policy.remaining())
+                    self.metric(point,kind+'_provider')
                     emit(policy,self.config,record,'attempt_started')
                     return self.provider_call(kind,model,payload,schema,remaining)
                 finally:
@@ -327,6 +329,15 @@ class Gateway:
             return value
         return self.invoke(point,"generate",prompt,schema,validate)
     def complete_json(self,prompt,schema): return self.generate("A4",prompt,schema)
+    def observe_photo(self,body,prompt,schema):
+        """Candidate A4 image observation; existing request/run/daily limits apply."""
+        Draft202012Validator.check_schema(schema)
+        payload=json.dumps({'prompt':prompt,'image_base64':base64.b64encode(image_input(body)).decode()},sort_keys=True)
+        def validate(value):
+            try:Draft202012Validator(schema).validate(value)
+            except SchemaError:raise AIInvalidOutput('photo_observation_schema_mismatch') from None
+            return value
+        return self.invoke('A4','generate_photo',payload,schema,validate)
     def complete_list(self,prompt,n,max_len,output_validator=None):
         schema=json.loads((PROMPTS/"explain.schema.json").read_text(encoding="utf-8"))
         schema.update(minItems=n,maxItems=n)
@@ -342,4 +353,5 @@ def instance(): return Gateway()
 def embed_text(text): return instance().embed_text(text)
 def embed_image(body): return instance().embed_image(body)
 def complete_json(prompt,schema): return instance().complete_json(prompt,schema)
+def observe_photo(body,prompt,schema): return instance().observe_photo(body,prompt,schema)
 def complete_list(prompt,n,max_len,output_validator=None): return instance().complete_list(prompt,n,max_len,output_validator)

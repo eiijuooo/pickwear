@@ -14,6 +14,8 @@ from common.catalog import Catalog
 from common.http_json import json_response
 from common.ai_gateway import configuration,public_configuration,prepare_sdk,close_clients
 from common.ai_policy import search_policy, request_policy
+from common.photo_search_policy import applies as photo_request
+from common.ai_identity import verified
 from common.redis_state import RedisState
 from search_engine.intent_cache import IntentCache
 from common.pipeline import Pipeline, MILLISECONDS
@@ -92,6 +94,9 @@ def create_app(engine=None):
                                  "ai_integration": "gateway_contract_M4", "external_ai_calls": 0 if current and current.ai_disabled else None,
                                  "model_and_version_verified": current.catalog.model_verified if current else False,
                                  'ai_configuration':public_configuration(),
+                                 'photo_color_policy':{'enabled':bool(current and current.photo_color_config),
+                                     'version':current.photo_color_config['version'] if current and current.photo_color_config else None,
+                                     'sha256':current.photo_color_config['sha256'] if current and current.photo_color_config else None},
                                  "trace": pipeline.trace}, 200 if current else 503)
 
     @app.post("/search")
@@ -102,7 +107,9 @@ def create_app(engine=None):
             data = await payload(request)
             deadline = request.headers.get("X-Deadline-Unix")
             policy = search_policy(request.headers.get("X-Request-ID",request.state.request_id),
-                float(deadline) if deadline else None, request.headers.get("X-AI-Allow","1") == "1")
+                float(deadline) if deadline else None, request.headers.get("X-AI-Allow","1") == "1",
+                photo=photo_request(data))
+            policy.member_id=verified(request.headers)
             with request_policy(policy):
                 result = await run_in_threadpool(app.state.engine.search, data)
             return respond(request, result)

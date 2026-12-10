@@ -1,0 +1,104 @@
+{
+  "checked_at_kst": "2026-12-10T16:40:04.818423+09:00",
+  "source_base": "77da544560109aba1c9cb1cca9236613aef6720d",
+  "includes_existing_uncommitted_work": true,
+  "submission_only": true,
+  "backend_tests": {
+    "tests_run": 145,
+    "passed": 143,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [
+      {
+        "test": "unittest.case.FunctionTestCase (test_isolated_candidate_rejected_in_production_and_labels_preserved)",
+        "reason": "build full-catalog isolated derivative first"
+      },
+      {
+        "test": "test_both_configs_pass_real_nginx_syntax_check (tests.test_railway_public_entry.PublicEntryTests.test_both_configs_pass_real_nginx_syntax_check)",
+        "reason": "Archived Windows nginx cannot run on this OS; native nginx -t required"
+      }
+    ],
+    "private_evidence_replay_tests": 6,
+    "fixture_path_override_only": true,
+    "new_provider_calls": 0,
+    "operating_connections": 0
+  },
+  "backend_commands": [
+    "python",
+    "-m",
+    "unittest",
+    "tests.test_catalog_eligibility",
+    "tests.test_catalog_exercise_scope",
+    "tests.test_catalog_observation_screening",
+    "tests.test_catalog_reobservation",
+    "tests.test_catalog_stages",
+    "tests.test_expanded_observation_ledger",
+    "tests.test_mac_preview",
+    "tests.test_observation_input_revision",
+    "tests.test_outfit",
+    "tests.test_price_eligibility_rebase",
+    "tests.test_price_label_lineage",
+    "tests.test_railway_platform",
+    "tests.test_railway_public_entry",
+    "tests.test_request_boundary",
+    "tests.test_search_core",
+    "tests.test_search_parser",
+    "tests.test_style_delta",
+    "tests.test_style_expanded_source",
+    "tests.test_style_recovery",
+    "tests.test_style_reobservation_revision",
+    "tests.test_style_reobservation_source",
+    "tests.test_style_visible_scope",
+    "tests.test_visible_admission_guard"
+  ],
+  "frontend": {
+    "suites": 42,
+    "passed": 224,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "frontend-tests",
+        "exit_code": 0,
+        "flags": {}
+      },
+      {
+        "name": "frontend-typecheck",
+        "exit_code": 0,
+        "flags": {}
+      },
+      {
+        "name": "frontend-build",
+        "exit_code": 0,
+        "flags": {
+          "VITE_STYLE_V2": "1",
+          "VITE_ACCOUNT_AUTH": "1"
+        }
+      }
+    ],
+    "assets": {
+      "assets/index-DvqL9E5J.js": "37a47838bec6e15a4d94080541d508d38589d24dade5d97c6aa96c99c8493efa",
+      "assets/index-Dpose-DA.css": "70157b42775e5a6098ab2b7f04677305351578a8605149b4a12f493c2dcbb727"
+    },
+    "bundle_names_match_last_recorded_operating_release": true,
+    "lint": "No lint script configured"
+  },
+  "scan": {
+    "prohibited_files": 0,
+    "credential_findings": 0,
+    "pattern_matches_reviewed": 17,
+    "fit_find_filenames": 0
+  },
+  "packaging_fix": "Legacy helper creates its missing temporary parent directories; no customer/runtime behavior changed.",
+  "initial_checks": [
+    "Restored dependency folder lacked macOS Rollup binary; existing project dependencies were used without installation.",
+    "Legacy import required missing temporary parent folders; corrected in submission copy.",
+    "Six observation replay tests require excluded private evidence; reran packaged test code against existing read-only evidence without copying it."
+  ],
+  "not_retested": [
+    "Operating HTTPS/Redis/SQLite and AI provider calls",
+    "Full catalog integration artifact test",
+    "Native nginx -t during this Git update"
+  ],
+  "operating_changed": false,
+  "new_provider_calls": 0
+}

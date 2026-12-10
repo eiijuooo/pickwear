@@ -18,7 +18,10 @@ def load(name, relative):
 def test_settings_project_only_allowlist_and_remove_secret_environment():
     runtime = load('railway_runtime', 'infra/railway/runtime.py')
     environment = {'ADMIN_TOKEN': 'test-only-token', 'APP_NAME': 'demo',
-                   'UNRELATED_TOKEN': 'not-projected', 'AI_DISABLED': '1'}
+                   'UNRELATED_TOKEN': 'not-projected', 'AI_DISABLED': '1',
+                   'AI_MEMBER_HOP_SECRET': 'isolated-test-private-hop',
+                   'AI_PHOTO_MEMBER_DAILY_LIMIT': '1000', 'AI_PHOTO_SERVICE_DAILY_LIMIT': '5000',
+                   'AI_PHOTO_DEMO_MEMBER_IDS': '', 'AI_PHOTO_DEMO_UNTIL': ''}
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / '.env'
         runtime.settings_file(environment, path)
@@ -26,6 +29,11 @@ def test_settings_project_only_allowlist_and_remove_secret_environment():
         assert 'UNRELATED_TOKEN' not in path.read_text()
         assert 'ADMIN_TOKEN' not in environment
         assert environment['SETTINGS_FILE'] == str(path)
+        assert 'AI_MEMBER_HOP_SECRET' not in environment
+        assert 'AI_MEMBER_HOP_SECRET="isolated-test-private-hop"' in path.read_text()
+        for key in ('AI_PHOTO_MEMBER_DAILY_LIMIT','AI_PHOTO_SERVICE_DAILY_LIMIT','AI_PHOTO_DEMO_MEMBER_IDS','AI_PHOTO_DEMO_UNTIL'):
+            assert key+'=' in path.read_text()
+        assert path.stat().st_mode & 0o777 == 0o600
 
 
 def test_runtime_port_and_no_automatic_simulation():

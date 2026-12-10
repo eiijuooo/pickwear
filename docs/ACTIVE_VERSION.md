@@ -1,21 +1,22 @@
-# 현재 버전 — 2026-12-10 제출 업데이트
+# 현재 버전 — 2026-12-11 최종 제출 점검
 
-12월 9일의 배포·검수 기록을 기준으로 정리했습니다. 이 Git 업데이트에서는 운영 접속·배포·가격 갱신·AI 호출을 하지 않았습니다.
+아래 운영 기준은 12월 10일 배포 및 23:28 KST 그린 니트 검수 기록에서 확인했습니다. 이번 Git 제출 작업은 저장된 자료를 대조한 것이며 운영에 새로 접속하거나 배포하지 않았습니다.
 
 | 구분 | 마지막 확인된 운영 기준 |
 |---|---|
 | 고객 주소 | https://frontend-production-4a46f225.up.railway.app/ |
-| frontend 소스 | `77da544560109aba1c9cb1cca9236613aef6720d` |
-| frontend 배포 ID | `86887c18-afcc-4d36-98ac-4526cc1cea5c` |
-| JS / CSS | `index-DvqL9E5J.js` / `index-Dpose-DA.css` |
-| frontend 이미지 | `sha256:19c844df84fc4b658ed3ab5061c91d4c63f3eddd8731534f8778db60cdd90c17` |
-| backend 전송 소스 묶음 SHA-256 | `01fb867319567661ac7360c5bf2af8daa0d1c34844e8c2316d83b9a6af68d151` |
-| gateway 배포 ID | `572a74cd-f7eb-45ae-b372-c7917b2f2bd2` |
-| gateway 이미지 | `sha256:83dea811f27cbd01659d0a1d869982d4c38c756b031f331ceee6b3596a440fe5` |
-| search 배포 ID | `1926d5d3-337f-48bc-880d-5d87bddba736` |
-| search 이미지 | `sha256:b5719a49a0f5329b55e1b40c59821a2f251ec92eb6386473574bdefddf11be55` |
-| rec 배포 ID | `40d90867-99cb-4c4f-84d4-6aa67f8f7c72` |
+| gateway / search / frontend 소스 | `5a656bb8a01dd83604aef2b1045df6b283a00af6` |
+| frontend 배포 ID | `a2900cdd-5b66-4ce1-b606-54c48e536f4e` |
+| JS / CSS | `index-vPy6njkV.js` / `index-CP2wD9WX.css` |
+| frontend 이미지 | `sha256:9812b16db32b1a84dc72dfa7afa4b319a61b02a4453be00c8ef18eb8309d011a` |
+| gateway 배포 ID | `06f5469e-b4be-4717-8e89-731b5f799f1d` |
+| gateway 이미지 | `sha256:9cbc7b6001443c0382731b34730c1e8dc8afd0a5ab2683f0e4487cc8ff41462a` |
+| search 배포 ID | `77260afb-474f-40b8-bec9-47098e215b09` |
+| search 이미지 | `sha256:1c925cd1e48202a02cc07247efdccd10ea51e01169b8f8795b72bbc0ac82759a` |
+| rec 배포 ID | `40d90867-99cb-4c4f-84d4-6aa67f8f7c72` — 이번 변경 없음 |
 | rec 이미지 | `sha256:6544be12fe862d3369db2c4d946ea06b5d47e3154213dc579cbd079aff952f04` |
+| 사진 보정 | `PHOTO_COLOR_RERANK=on`; 문장 명시 조건 우선·색 계열은 가산 |
+| 사진 / 일반 문장 요청 제한 | 최대 12초·공급자 4회 / 최대 3초·공급자 3회; 자동 재시도 없음 |
 | 카탈로그 | `v20261209-0224` |
 | 서비스 상품 / 단품 / 팩 | 9,705 / 9,614 / 91 |
 | 벡터 / 미보유 | 9,691 / 14 |
@@ -28,12 +29,12 @@
 
 ## 제출 소스와 운영 코드의 구분
 
-제출 스냅샷은 개발 HEAD `77da544…`와 당시 미커밋 소스 변경을 함께 수록합니다. 실행 파일별 SHA-256은 루트 `submission-manifest.json`에 있습니다. 개발 이력을 강제로 병합하거나 원래 checkout의 작업을 삭제하지 않았습니다.
+제출 소스는 개발 기록 `0e9aa1a713dd8d9f4af8f910ca530f3632c255b1`에서 확정된 코드로 갱신했습니다. 이 기록에는 운영 앱 커밋 `5a656bb…`가 포함됩니다. 실행 소스와 프런트 빌드가 저장된 배포 기록에 맞는지 검사했습니다. 파일별 해시는 루트 `submission-manifest.json`에 있습니다.
 
-`infra/railway/frontend.conf.template`의 IPv4 resolver 보완과 관련 검사는 제출 소스에 포함했지만, 마지막 운영 검수 기록상 아직 배포하지 않았습니다. 이 Git 업데이트를 해당 수정의 운영 반영으로 해석하지 않습니다. 카키 검색의 일시적 실패 원인도 이 수정으로 확정하지 않았습니다.
+원래 개발 폴더에 남아 있는 미커밋 Q8 시간 계측·문장 안내 변경과 발표 제작 도구는 이번 제출에 포함하지 않았습니다. 개인 PC 경로 제거와 검수 도구 출력 디렉터리 생성 보완은 제출본의 휴대성을 위한 수정이며 고객 정책 변경이 아닙니다.
 
-제출 전용 정리로 과거 검수 도구의 임시 출력 디렉터리를 부모 폴더와 함께 만들도록 보완했습니다. 고객 기능이나 추천 정책을 바꾼 것은 아닙니다.
+기존 frontend IPv4 resolver 보완은 12월 10일 프런트 배포 소스에 포함되었습니다. 카키 검색의 과거 일시 실패 원인이 이 변경으로 확정됐다는 의미는 아닙니다.
 
-`VITE_STYLE_V2`는 현재 스타일 설정 UI 빌드 플래그이며, 비활성 코디 선택 정책 `complete-style-v2`와 별개입니다. 상세 SPEC·과거 보고서는 작성 당시 상태를 보존합니다.
+`VITE_STYLE_V2`는 현재 스타일 설정 UI 빌드 플래그입니다. 비활성 코디 선택 정책 `complete-style-v2`와 별개입니다. 12월 9일 DOCX는 작성 당시 자료로 보존하며 이후 변경은 이 문서와 [최신 검수](VERIFICATION.md), [제출 점검](SUBMISSION_AUDIT_20261211.md)을 함께 봅니다.
 
-근거: [카탈로그 운영 반영](RAILWAY_CATALOG_MAINTENANCE_RELEASE_20261209.md), [로그인·홈](RAILWAY_LOGIN_HOME_V3_20261209.md), [선택 안내 정렬](RAILWAY_LOGIN_SELECTION_ALIGNMENT_20261209.md), [카키 검색 진단](RAILWAY_SEARCH_KHAKI_DIAGNOSTIC_20261209.md), [제출 문서 근거](submission/20261209/submission-evidence.json).
+운영 근거의 요약·원본 파일 해시는 [최근 운영 확인 근거](LATEST_RELEASE_EVIDENCE.md)에 있습니다. 원본 회원 자료·공급자 원응답·개인 캡처는 업로드하지 않습니다.

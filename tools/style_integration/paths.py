@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'output/style-integration-20261130'
 PRIOR = ROOT / 'output/style-revision-20261130'
-OUT.mkdir(exist_ok=True)
+OUT.mkdir(parents=True, exist_ok=True)
 
 def read(path): return json.loads(path.read_text(encoding='utf8'))
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()

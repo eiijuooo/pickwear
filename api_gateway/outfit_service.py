@@ -1,9 +1,10 @@
 """O1 integration only; all outfit internal requests explicitly deny AI."""
 import os
+import copy
 from time import perf_counter
 from common.schema import ParsedQuery,RecommendRequest
 from common.style_policy import MODE
-from api_gateway import style_profiles
+from api_gateway import style_profiles, outfit_swap_style, outfit_swap_pool
 from common.redis_state import StateUnavailable
 from common.ai_policy import AIPolicy,request_policy
 from common.ai_gateway import configuration
@@ -123,7 +124,7 @@ async def budget_set(service,params,work):
         'season':params.get('season'),'budget':params['budget'],'anchor_item_id':anchor,
         'include_outer':params.get('include_outer','auto'),
         'season_policy_version':POLICY_VERSION,'outfit_policy_version':params['_outfit_policy'],
-        'outfit_policy_revision':params['_outfit_policy_revision'],'top_requirement':params.get('top_requirement'),
+        'outfit_policy_revision':params['_outfit_policy_revision'],'swap_policy_version':outfit_swap_style.VERSION,'top_requirement':params.get('top_requirement'),
         'top_requirement_policy_version':top_requirement.VERSION,'source_candidates':candidates,'parsed_query':parsed,'pools':pools,
         'style_context':service.styles.context(features['preferences'],features['feature_version']) if source==MODE else None}
     cache_key='cache:outfit_pool:'+params['user_id']+(':'+work.request_id if source==MODE else '')
@@ -133,7 +134,7 @@ async def budget_set(service,params,work):
         result['applied_style']=service.styles.context(features['preferences'],features['feature_version'])
         for row in [r for rows in result.get('sets',[]) for r in rows]+result.get('alternatives',[]):
             row['style_evidence']=service.styles.evidence(row['item_id'],params['style_ids'])
-    return {**result,'persona_source':source,'applied_persona_scores':features['persona_scores'],
+    return {**result,'swap_policy_version':outfit_swap_style.VERSION,'persona_source':source,'applied_persona_scores':features['persona_scores'],
             'feature_version':features['feature_version'],'ai':{'provider_calls':0,'count_source':'outfit_deny_policy'}}
 
 async def swap(service,params,work):
@@ -156,6 +157,7 @@ async def swap(service,params,work):
     valid=valid and (not active(params,service.modes) or snapshot.get('season_policy_version')==POLICY_VERSION)
     valid=valid and snapshot.get('outfit_policy_version',LEGACY_VERSION)==params['_outfit_policy']
     valid=valid and snapshot.get('outfit_policy_revision',snapshot.get('outfit_policy_version',LEGACY_VERSION))==params['_outfit_policy_revision']
+    valid=valid and snapshot.get('swap_policy_version')==outfit_swap_style.VERSION
     valid=valid and snapshot.get('top_requirement_policy_version',top_requirement.VERSION)==top_requirement.VERSION
     if source==MODE and snapshot and snapshot.get('style_context')!=service.styles.context(features['preferences'],features['feature_version']):valid=False
     work.pipe.trace.append({'stage':'outfit_pool_context','source':'cache','status':'hit' if valid else 'miss',
@@ -170,7 +172,7 @@ async def swap(service,params,work):
         kept=[service.catalog.items[k] for k in params['item_ids'] if k in service.catalog.items and slot(service.catalog.items[k])!='top']
         scoped.update(_top_cap=params['budget']-sum(i['price'] for i in kept),
                       _season_exclude=params['item_ids']+params.get('exclude_item_ids',[]))
-    if valid:pools=snapshot['pools'];parsed=snapshot['parsed_query']
+    if valid:pools=copy.deepcopy(snapshot['pools']);parsed=snapshot['parsed_query']
     else:
         candidates,parsed=await collect(service,params,features,work)
         rows=[{'item_id':r['item_id'],'raw':float(r.get('score',0)),'role':'anchor'} for r in candidates if eligible(service.catalog.items[r['item_id']],params,service.modes)]
@@ -197,6 +199,9 @@ async def swap(service,params,work):
             pools['top'].sort(key=lambda r:(-priority(items[r['item_id']],params,service.modes),-r['item_score'],r['item_id']))
             return pools
         pools=await work.step('O_season_pool','남은 예산의 계절 상의 보충','rule',seasonal_pool,out=lambda p:len(p['top']))
+    pools,style_pool=await work.step('O_style_swap_pool','선택 스타일 교체 후보 확인','rule',
+        lambda:outfit_swap_pool.supplement(service,pools,params,parsed,snapshot or {}))
+    work.pipe.trace[-1].update(style_pool)
     matrix=await cross(service,params['item_ids']+[r['item_id'] for r in pools.get(params['swap_slot'],[])],work)
     try:result=await work.step('O5','슬롯 교체','rule',lambda:swap_outfit(service.catalog.items,pools,params,parsed,service.modes,matrix,harmony_weight()),len(pools.get(params['swap_slot'],[])),lambda r:len(r['alternatives']))
     except OutfitError as error:raise GatewayError(400,str(error)) from None
@@ -204,7 +209,8 @@ async def swap(service,params,work):
         result['applied_style']=service.styles.context(features['preferences'],features['feature_version'])
         for row in [r for rows in result.get('sets',[]) for r in rows]+result.get('alternatives',[]):
             row['style_evidence']=service.styles.evidence(row['item_id'],params['style_ids'])
-    return {**result,'outfit_policy_version':params['_outfit_policy'],'outfit_policy_revision':params['_outfit_policy_revision'],
+            if params.get('style_ids'):row['swap_style_kind']=outfit_swap_style.candidate_kind(row['style_evidence'])
+    return {**result,'swap_policy_version':outfit_swap_style.VERSION,'outfit_policy_version':params['_outfit_policy'],'outfit_policy_revision':params['_outfit_policy_revision'],
             'top_requirement':params.get('top_requirement'),'top_requirement_policy_version':top_requirement.VERSION,
             'persona_source':source,'applied_persona_scores':features['persona_scores'],
             'feature_version':features['feature_version'],'ai':{'provider_calls':0,'count_source':'outfit_deny_policy'}}

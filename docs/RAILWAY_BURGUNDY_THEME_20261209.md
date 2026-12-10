@@ -17,7 +17,7 @@
 
 ## 전후 화면과 검수 자료
 
-[전후 캡처 비교 입구](../output/burgundy-theme-20261209/index.html)
+전후 캡처 비교 입구（별도 보관: `../output/burgundy-theme-20261209/index.html`）
 
 16장면 × 4폭 × 전후 = 128개 조합의 첫 화면/전체 화면 캡처. 로그인 오류와 개발자 보기 별도 캡처 포함.
 `captures/{before|after}-{scene}-{1440|1024|390|320}-{first|full}.jpg`
@@ -31,7 +31,7 @@
 - 운영 캡처: `captures/production-after-login-{폭}-{first|full}.jpg`. 새 탭에서 공개 로그인 화면을 확인했다.
 - 운영 로그인 상태 복원으로 홈 화면 표시 및 로그아웃은 확인했다. 신규 로그인·검색·저장 전체 경로는 사람 확인 대상으로 남긴다.
 
-[화면 검수 JSON](../output/burgundy-theme-20261209/browser-qa.json) · [기능 대조](../output/burgundy-theme-20261209/interaction-qa.json) · [운영 브라우저](../output/burgundy-theme-20261209/production-browser.json) · [운영 폰트](../output/burgundy-theme-20261209/production-fonts.json)
+화면 검수 JSON（별도 보관: `../output/burgundy-theme-20261209/browser-qa.json`） · 기능 대조（별도 보관: `../output/burgundy-theme-20261209/interaction-qa.json`） · 운영 브라우저（별도 보관: `../output/burgundy-theme-20261209/production-browser.json`） · 운영 폰트（별도 보관: `../output/burgundy-theme-20261209/production-fonts.json`）
 
 ## ID별 상태
 
@@ -79,14 +79,14 @@
 | X6 | 완료 | 운영 브라우저 제목은 기존 APP_NAME 기반 맞춤 의류 탐색. |
 | X7 | 완료 | 작은 글씨·실제 폰트 로딩 확인. |
 
-색 교체표 236행의 위치·최종 토큰·대체 이유는 [color-audit.json](../output/burgundy-theme-20261209/color-audit.json)에 보존했다. 02 지침과 03 표가 겹치는 경우 선택 타일·포커스·그림자 지침을 우선했다. 예: 선택 글자는 soft 바탕에서 읽히는 accent, 하트는 그림자 없음, 포커스는 focus 토큰.
+색 교체표 236행의 위치·최종 토큰·대체 이유는 color-audit.json（별도 보관: `../output/burgundy-theme-20261209/color-audit.json`）에 보존했다. 02 지침과 03 표가 겹치는 경우 선택 타일·포커스·그림자 지침을 우선했다. 예: 선택 글자는 soft 바탕에서 읽히는 accent, 하트는 그림자 없음, 포커스는 focus 토큰.
 
 ## 검사 명령과 결과
 
 로컬 `npm` 실행 파일이 없어 package.json의 build 단계와 같은 명령을 설치된 Node로 각각 실행했다. 새 의존성 설치 없음.
 
 ```text
-NODE=/Users/ga-eun/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node
+NODE=node
 cd frontend
 $NODE node_modules/typescript/bin/tsc --noEmit
 $NODE node_modules/vitest/vitest.mjs run
@@ -102,7 +102,7 @@ VITE_ACCOUNT_AUTH=1 VITE_STYLE_V2=1 $NODE node_modules/vite/bin/vite.js build
 - 4개 폭에서 가로 넘침·깨진 이미지·44px 미만 버튼 없음. 캡처의 계정 가림용 0px 텍스트는 앱이 아닌 검수 도구 값이다.
 - 키보드: Tab 이동에서 포커스 `3px #236B81`, offset 4px 확인. 기존 모달 포커스·Esc 동작은 기존 회귀 테스트 재사용.
 
-[테스트 로그](../output/burgundy-theme-20261209/tests-verified.log) · [빌드 로그](../output/burgundy-theme-20261209/build-final.log) · [정확한 커밋 빌드](../output/burgundy-theme-20261209/stage-build-comparison.json) · [hex 잔존](../output/burgundy-theme-20261209/hex-residual.txt)
+테스트 로그（별도 보관: `../output/burgundy-theme-20261209/tests-verified.log`） · 빌드 로그（별도 보관: `../output/burgundy-theme-20261209/build-final.log`） · 정확한 커밋 빌드（별도 보관: `../output/burgundy-theme-20261209/stage-build-comparison.json`） · hex 잔존（별도 보관: `../output/burgundy-theme-20261209/hex-residual.txt`）
 
 ## 기능 회귀와 미확인 범위
 
@@ -144,7 +144,7 @@ VITE_ACCOUNT_AUTH=1 VITE_STYLE_V2=1 $NODE node_modules/vite/bin/vite.js build
 - **복귀:** Railway frontend의 위 배포를 `usePreviousImageTag:true`로 재배포한다. 환경변수·백엔드·회원 자료는 변경하지 않는다.
 - 현재 묶음의 도구: `tmp/mac-recovery-20261208/venv/bin/python tools/burgundy_theme/release.py rollback`. 보호 값이 달라졌으면 자동 중단한다. 복귀 자체는 실행하지 않았다.
 
-[배포 manifest](../output/burgundy-theme-20261209/release-manifest.json) · [배포 전 기준](../output/burgundy-theme-20261209/predeploy.json) · [전송 파일/해시](../output/burgundy-theme-20261209/transfer-inventory.json)
+배포 manifest（별도 보관: `../output/burgundy-theme-20261209/release-manifest.json`） · 배포 전 기준（별도 보관: `../output/burgundy-theme-20261209/predeploy.json`） · 전송 파일/해시（별도 보관: `../output/burgundy-theme-20261209/transfer-inventory.json`）
 
 ## 단계별 커밋
 

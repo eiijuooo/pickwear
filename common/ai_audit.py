@@ -7,7 +7,7 @@ FIELDS=('point','kind','status','provider_calls','requested_model','response_mod
         'started_at','finished_at',
         'reason','failure_category','timeout_seconds','remaining_before_provider_seconds',
         'wait_ms','provider_ms','provider_timing','validation_ms','usage','elapsed_ms',
-        'error_phase','provider_error','remaining_at_start_seconds','cache_lookup_ms','provider_response_received')
+        'limit_scope','limit_blockers','reset_at','daily_basis','error_phase','provider_error','remaining_at_start_seconds','cache_lookup_ms','provider_response_received')
 
 def emit(policy,config,record,event='completed'):
     row={k:record[k] for k in FIELDS if k in record}
