@@ -1,0 +1,25 @@
+.pickwear .customer-header{min-height:var(--pw-header-h);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--pw-s6);border-bottom:1px solid var(--pw-line);margin-bottom:var(--pw-s8);padding:var(--pw-s3) 0}
+.pickwear .logo,.pickwear .wordmark{font-family:var(--pw-font-display);font-weight:400;font-size:40px;line-height:1;letter-spacing:.015em;-webkit-text-stroke:.015em currentColor;color:var(--pw-ink)}
+.pickwear button.logo{border:0;background:transparent;padding:0;justify-self:start;border-radius:0}
+.pickwear .logo span,.pickwear .wordmark span{color:var(--pw-accent)}
+.pickwear .customer-header nav{display:flex;justify-content:flex-end;gap:var(--pw-s3);min-width:0}
+.pickwear .customer-header nav button{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:14px;min-height:44px;padding:10px 4px;white-space:nowrap}
+.pickwear .customer-header nav button[aria-current=page]{color:var(--pw-accent);border-bottom-color:var(--pw-accent);font-weight:600}
+.pickwear .header-account{display:flex;align-items:center;gap:var(--pw-s2);font-size:13px;color:var(--pw-muted);min-width:0}
+.pickwear .header-account>span{max-width:160px;overflow-wrap:anywhere}
+.pickwear .header-account b{font-weight:500}
+.pickwear .header-account button{border:0;background:transparent;min-height:44px;padding:8px 0;font-size:13px;text-decoration:underline;text-underline-offset:4px;flex-shrink:0}
+.pickwear .header-error{grid-column:1/-1;margin:0}
+.pickwear .customer-footer{display:flex;align-items:center;justify-content:space-between;gap:var(--pw-s6);padding:var(--pw-s6) 0;margin-top:var(--pw-s12);border-top:1px solid var(--pw-line);color:var(--pw-muted);font-size:13px}
+.pickwear .customer-footer .wordmark{font-size:22px}
+@media(max-width:1100px){.pickwear .customer-header{gap:var(--pw-s4)}.pickwear .customer-header nav{gap:var(--pw-s2)}}
+@media(max-width:700px){
+ .pickwear .customer-header{grid-template-columns:auto minmax(0,1fr);gap:0 var(--pw-s4);padding:0;margin-bottom:var(--pw-s6)}
+ .pickwear .logo{font-size:32px}
+ .pickwear .customer-header>.logo,.pickwear .header-account{min-height:var(--pw-header-h)}
+ .pickwear .header-account{grid-column:2;grid-row:1;justify-content:flex-end}
+ .pickwear .header-account>span{max-width:128px}
+ .pickwear .customer-header nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:var(--pw-s2);overflow-x:auto;padding-bottom:var(--pw-s2)}
+ .pickwear .customer-header nav button{font-size:14px;padding:8px 0}
+ .pickwear .customer-footer{align-items:flex-start;flex-direction:column;gap:var(--pw-s3)}
+}

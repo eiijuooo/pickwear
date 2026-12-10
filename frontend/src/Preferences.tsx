@@ -75,7 +75,7 @@ export function Preferences({ app }: { app: App }) {
           </button>
         </div>
         <div className="drawer-content">
-        <section className="persona-summary" aria-label="취향 요약"><div className="ratio-strip">{s.personas.map(p=><span key={p.key} title={`${p.name} ${s.ratios[p.key]||0}%`} style={{width:`${s.ratios[p.key]||0}%`,background:p.color||"#29574c"}}/>)}</div><strong>{personaSummary(s.personas,s.ratios)}</strong><p>비율이 높은 유형에 맞는 옷이 위로 올라와요.</p></section>
+        <section className="persona-summary" aria-label="취향 요약"><div className="ratio-strip">{s.personas.map(p=><span key={p.key} title={`${p.name} ${s.ratios[p.key]||0}%`} style={{width:`${s.ratios[p.key]||0}%`,background:"var(--pw-accent-mid)"}}/>)}</div><strong>{personaSummary(s.personas,s.ratios)}</strong><p>비율이 높은 유형에 맞는 옷이 위로 올라와요.</p></section>
         <h3>질문에 답하기</h3>
         <label>
           쇼핑 대상

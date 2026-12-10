@@ -97,7 +97,7 @@ def harmony_weight():
 
 async def budget_set(service,params,work):
     from common.catalog_eligibility import blocked
-    removal = blocked(service.catalog, params.get('anchor_item_id'))
+    removal = blocked(service.catalog, params.get('anchor_item_id'), 'anchor')
     if removal:
         raise GatewayError(409, 'catalog_item_ineligible', {'item_eligibility': removal, 'reselect_required': True})
     params=policy_params(params)
@@ -138,7 +138,7 @@ async def budget_set(service,params,work):
 
 async def swap(service,params,work):
     from common.catalog_eligibility import blocked, cached_ids
-    removed = [blocked(service.catalog, key) for key in params['item_ids'] if blocked(service.catalog, key)]
+    removed = [blocked(service.catalog, key, 'swap') for key in params['item_ids'] if blocked(service.catalog, key, 'swap')]
     if removed:
         raise GatewayError(409, 'catalog_item_ineligible', {'item_eligibility': removed, 'reselect_required': True})
     params=policy_params(params)
@@ -149,7 +149,7 @@ async def swap(service,params,work):
     cache_key='cache:outfit_pool:'+params['user_id']+(':'+params['outfit_request_id'] if source==MODE else '')
     try:snapshot=await work.step('outfit_cache','슬롯 풀 조회','cache',lambda:service.state.get(cache_key))
     except StateUnavailable:work.degraded.add('redis');work.pipe.trace[-1].update(status='fallback')
-    if snapshot and any(blocked(service.catalog, key) for key in cached_ids(snapshot)):
+    if snapshot and any(blocked(service.catalog, key, 'swap') for key in cached_ids(snapshot.get('pools', {}))):
         snapshot = None
     valid=snapshot and snapshot.get('catalog_version')==service.catalog.version and snapshot.get('feature_version')==features['feature_version'] and snapshot.get('target_audience')==params['target_audience'] and snapshot.get('season')==params.get('season')
     valid=valid and snapshot.get('budget')==params['budget'] and (not snapshot.get('anchor_item_id') or snapshot['anchor_item_id'] in params['item_ids'])

@@ -1,0 +1,72 @@
+{
+  "prepared_at_kst": "2026-12-09T19:22:51.692783+09:00",
+  "repository": "https://github.com/eiijuooo/pickwear",
+  "evidence_mode": "existing source and saved verification records; no new operational actions",
+  "frontend": {
+    "source": "77da544560109aba1c9cb1cca9236613aef6720d",
+    "deployment": "86887c18-afcc-4d36-98ac-4526cc1cea5c",
+    "image": "sha256:19c844df84fc4b658ed3ab5061c91d4c63f3eddd8731534f8778db60cdd90c17",
+    "assets": {
+      "/assets/index-DvqL9E5J.js": "37a47838bec6e15a4d94080541d508d38589d24dade5d97c6aa96c99c8493efa",
+      "/assets/index-Dpose-DA.css": "70157b42775e5a6098ab2b7f04677305351578a8605149b4a12f493c2dcbb727"
+    }
+  },
+  "backend": {
+    "source_bundle_sha256": "01fb867319567661ac7360c5bf2af8daa0d1c34844e8c2316d83b9a6af68d151",
+    "catalog": "v20261209-0224",
+    "label_sha256": "b5f21b33ddaeef3bfd22d44abb81227a4e1374bf711499fbcc5a528cf9c78d81",
+    "images": {
+      "rec-models": {
+        "deployment": "40d90867-99cb-4c4f-84d4-6aa67f8f7c72",
+        "image": "sha256:6544be12fe862d3369db2c4d946ea06b5d47e3154213dc579cbd079aff952f04",
+        "status": "SUCCESS"
+      },
+      "search-engine": {
+        "deployment": "1926d5d3-337f-48bc-880d-5d87bddba736",
+        "image": "sha256:b5719a49a0f5329b55e1b40c59821a2f251ec92eb6386473574bdefddf11be55",
+        "status": "SUCCESS"
+      },
+      "api-gateway": {
+        "deployment": "572a74cd-f7eb-45ae-b372-c7917b2f2bd2",
+        "image": "sha256:83dea811f27cbd01659d0a1d869982d4c38c756b031f331ceee6b3596a440fe5",
+        "status": "SUCCESS"
+      }
+    }
+  },
+  "source_sha256": {
+    "AGENTS.md": "ee303289e9c929e6414e8d93ee5e368df933766f600d94a64b0bcf8ef5d2a766",
+    "SPEC.md": "0e9cedf55a4a342c420603e04c36a41ddf1218dfd4f27e339b71f1a1844167ed",
+    "api_gateway/app.py": "fd22e7bf137b455dc8ce93f6e2ffdcbd51ed371684922233d0eb1aec0d3c1d01",
+    "api_gateway/member_auth.py": "04e6af2271ddfc053dfb097382d718a3e8440c520570d1b23a62023788e00655",
+    "api_gateway/member_store.py": "6bdf005a67c5773c74b10516beccf12b6921647b24aeb9c59b000646976358b3",
+    "api_gateway/member_client.py": "59d07c43048f71c779fb0a94e6e85eb187955dff0a3ab894b636a16d9bee2e4e",
+    "api_gateway/closet.py": "7d37bd1fda6f8dc314b421749f3ca4d9f4fe06a12b4af609b62a2fa841babf00",
+    "api_gateway/wishlist.py": "4e0d08ccddd6eaf443c9ee83eed511416fdd3ce2ef0c917e0c00c149c155fa86",
+    "api_gateway/style_profiles.py": "45555c719dc78536f2ab02903ac4f61f2cff1df288ea43f448dbeec365c6f4f1",
+    "api_gateway/style_search.py": "5d3160d018b18a1f732af167b20a5495035dc87b26cbae89288af9ede01f3589",
+    "api_gateway/outfit.py": "b2b3f684af4cde384945e6f1e38b36f964173a123ce3b293f646e76a1a9134c7",
+    "api_gateway/outfit_service.py": "e795dbe950e96275c883aa1dc5bd13e675dc3e8616c4a300c5091f42419e4841",
+    "api_gateway/outfit_completion.py": "3d16175f6eb7edc363e8f531ba8c3ebb25b05213bc450a0aad84bd24cb39b02e",
+    "api_gateway/outfit_scores.py": "bb69aefcefa22cac1fdec9a28db0b4ef773812dd48e1805721116c59ed832d4f",
+    "common/schema.py": "1c096fc8a66f030659e307cdc729af84218a0543a43d5b08374311f837ca9854",
+    "common/style_schema.py": "2031ce4e0a4ccc4bfa97d8751ce84538f8040e4030cc4a9e3a2d2639240938ef",
+    "common/outfit_schema.py": "7e1b257808ab4eed55d5a06d3f84a28e816c5ce9defb294f39a0722288ce1a15",
+    "common/style_policy.py": "f502019330575134731cbbe3b1ac49eff19a5add1499043770285096524a11b0",
+    "common/style_selection.py": "dbc7204fcb2acde0ac3fbf34ee7b92d3a642a3f21d0616858deab597ceef1304",
+    "persona/style_registry.json": "336a11f58bb599b83e41a69a2b92fe36d48452732892b7238d3bc74d82a81575",
+    "search_engine/engine.py": "bc1c3986d133b3a7acc3ffb0468413d94500c6591b230e24d893fe2193af1a34",
+    "search_engine/retrieval.py": "43465905241b1c4a0bd1e9a68469e066b382ceb17461919534ff9f85ce43b40e",
+    "search_engine/embedding_inputs.py": "fdc384e2329bb070a699a50aa9ba99e2f4fda78082ccb6a229c207e4ca674cc5",
+    "search_engine/intent.py": "0d626881c975c1aaf281f288e26cc56532640045bef0d8b6ce3b6abcba164b61",
+    "search_engine/filters.py": "34b1c922e8dd5cd450ea8b0228cbaf7ed0c6832ded810b8adc75c0cb6d678198",
+    "data_pipeline/s7_index.py": "592a245207d0350223348d58f96445c19a95688b9ea9a08f9278efb7ba4d8979",
+    "frontend/src/api.ts": "cce8cb544a503424cf53dfebcb2ce26062a042a36606701fb4fae0c443b9339d",
+    "frontend/src/memberSession.ts": "816a1c671509551a1329ab16b1c89e2f5e5c1d4617d764a4a3959ddc49762526",
+    "frontend/package.json": "90de26a73e45c626013d78413a86659525dd754fe4f8d8e9a835c0ed5407d189",
+    "docs/RAILWAY_CATALOG_MAINTENANCE_RELEASE_20261209.md": "269b3f669b11997f7d14ac45ac2ab06efa2dd4e789f1baaac86f8d9198546609",
+    "docs/RAILWAY_FULL_LABEL_RELEASE_20261204.md": "308a80b914602aea357bc9ddb5090c0640e07bae3a638cdf59774e446cf0a167",
+    "docs/RAILWAY_LOGIN_HOME_V3_20261209.md": "3ec417fc39b8df8c604bc8b1f979b495cde6d2687a069f1db46d52169171ee9f",
+    "docs/RAILWAY_LOGIN_SELECTION_ALIGNMENT_20261209.md": "bc903fe9464a03e40c7953b109d0110dc4550c578d24896a2e56b26dbda8d450"
+  },
+  "privacy": "No credentials, member databases, session tokens or member IDs included."
+}

@@ -1,3 +1,4 @@
+import {MemberHeader} from '../src/customer/MemberHeader';
 import {afterEach,expect,it,vi} from 'vitest';
 import {render,screen,cleanup,fireEvent} from '@testing-library/react';
 import {SavedConditions} from '../src/customer/SavedConditions';
@@ -12,12 +13,12 @@ afterEach(()=>{cleanup();setMember();vi.restoreAllMocks();});
 const controls={budget:200000,season:'winter',include_outer:'auto',set_count:3,target_audience:'women',query:''};
 it('registration followed by logout returns to login, not another registration form',async()=>{
  vi.spyOn(globalThis,'fetch').mockImplementation(async url=>new Response(JSON.stringify(String(url).endsWith('/register')?{member:{id:'test',username:'new-user',csrf:'test'}}:{member:null})));
- render(<MemberGate><p>고객 화면</p></MemberGate>);
+ render(<MemberGate><MemberHeader memberMode current="home" home={vi.fn()} search={vi.fn()} closet={vi.fn()} wishlist={vi.fn()} settings={vi.fn()} board={vi.fn()}/><p>고객 화면</p></MemberGate>);
  fireEvent.click(await screen.findByRole('button',{name:'처음이라면 계정 만들기'}));
  fireEvent.change(screen.getByLabelText('아이디'),{target:{value:'new-user'}});
  fireEvent.change(screen.getByLabelText('비밀번호'),{target:{value:'test-password-only'}});
  fireEvent.click(screen.getByRole('button',{name:'가입하고 시작하기'}));
- fireEvent.click(await screen.findByRole('button',{name:'로그아웃 · 계정 전환'}));
+ fireEvent.click(await screen.findByRole('button',{name:'로그아웃'}));
  expect(await screen.findByRole('button',{name:/^로그인$/})).toBeTruthy();
  expect(screen.queryByRole('button',{name:'가입하고 시작하기'})).toBeNull();
 });

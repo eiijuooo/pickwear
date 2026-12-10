@@ -1,3 +1,4 @@
+import {developerInfoEnabled} from './DevInfo';
 import { displayLabel } from "./labels";
 import type { Meta } from "./types";
 import { Breakdown } from "./Card";
@@ -11,6 +12,7 @@ const sources: Record<string, string> = {
   skipped: "건너뜀",
 };
 export function TracePanel({ meta }: { meta?: Meta }) {
+  if(!developerInfoEnabled())return <ServiceNotice meta={meta}/>;
   return (
     <aside className="trace-panel">
       <details open>
@@ -80,4 +82,8 @@ export function TracePanel({ meta }: { meta?: Meta }) {
       </details>
     </aside>
   );
+}
+export function ServiceNotice({meta}:{meta?:Meta}) {
+  return meta?.degraded?.some(code=>!['ai_interpretation','ai_embedding'].includes(code))
+    ?<p className="notice" role="status">일부 연결이 불안정해 가능한 정보로 결과를 표시했어요.</p>:null;
 }

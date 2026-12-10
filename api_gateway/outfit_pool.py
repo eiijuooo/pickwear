@@ -5,6 +5,7 @@ from api_gateway.outfit_scores import slot,item_score,RAW_FALLBACK
 from api_gateway.outfit_season import active,assessment,priority,top_allowance,STRONG,SUITABLE
 from api_gateway.outfit_completion import enabled as complete_enabled,role as garment_role
 from api_gateway import outfit_top_requirement as top_requirement
+from common.catalog_stages import allowed
 
 POOL_MIN=3
 POOL_FILL=15
@@ -14,6 +15,7 @@ SLOTS=('top','bottom','outer')
 EXCLUDED_REASONS=frozenset(('bundle','category_mismatch'))
 
 def eligible(item,params,modes,price_limit=None):
+    if not allowed(item, 'outfit'):return False
     if not top_requirement.matches(item,params):return False
     if item.get('curation_status') not in ('approved','flagged'):return False
     if item.get('is_bundle') or EXCLUDED_REASONS.intersection(item.get('curation_reasons',[])):return False

@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {DevInfo} from '../DevInfo';
 import {api,imageUrl} from '../api';
 import {money,discountPercent,ScoreBars,Breakdown} from '../Card';
 import type {Item} from '../types';
@@ -31,9 +32,10 @@ export function Product({item,app,reference,onPick,selected,children,compact=fal
         <SeasonEvidence item={item}/>
         <details className="recommendation-reason"><summary>추천 이유</summary>
         {item.style_evidence&&<><p>{STYLE_STATES[item.style_evidence.status]} · 선택 스타일 직접 근거: {(item.style_evidence.matched_styles as string[]||[]).map(k=>app.s.styleOptions?.find(o=>o.key===k)?.name||k).join(' · ')||'확인된 근거 없음'}</p><small>이 값은 스타일 규칙의 근거이며 품질·만족 확률이 아니에요. {item.style_evidence.scope==='test_fixture_not_ai_quality'?'기능 검수용 고정 라벨':item.style_evidence.human_status==='reviewed'?'사람 검수 기록 있음':'사람 검수 미완료'}</small></>}
-        {typeof item.personal_components?.persona_norm==='number'&&<p>후보 내 취향 점수 {item.personal_components.persona_norm.toFixed(3)} · 서버 계산 상대값</p>}
+        <DevInfo>        {typeof item.personal_components?.persona_norm==='number'&&<p>후보 내 취향 점수 {item.personal_components.persona_norm.toFixed(3)} · 서버 계산 상대값</p>}
         <p>API 점수 {item.score??item.item_score??'미제공'}</p><ScoreBars values={item.score_components}/><ScoreBars values={item.rerank_components}/>
         <Breakdown value={{personal:item.personal_components,combined:item.combined_components,style:item.style_evidence,style_bonus:item.style_bonus,style_base:item.style_base_score,reason:item.reason||item.candidate_reason}}/>
+</DevInfo>
         <button disabled={pending} onClick={()=>void explain()}>이유 문장 보기</button>{reason&&<p role="status">{reason}</p>}
         </details>
       </details>

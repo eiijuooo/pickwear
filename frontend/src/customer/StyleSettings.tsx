@@ -1,3 +1,4 @@
+import {DevInfo} from '../DevInfo';
 import {useState} from 'react';
 import type {useApp} from '../useApp';
 import './settings.css';
@@ -31,11 +32,11 @@ export function StyleSettings({app,proceed}:{app:ReturnType<typeof useApp>&{retr
         {([['men','남성'],['women','여성'],['unisex','공용']] as const).map(([key,label])=><button key={key} aria-pressed={s.controls.target_audience===key} onClick={()=>app.preferences({target_audience:key})}>{s.controls.target_audience===key?'✓ ':''}{label}</button>)}
       </div><small>남성·여성에는 공용 상품도 포함해요. 공용은 공용으로 등록된 상품만 찾아요.</small></div></div>
       <div className="settings-row"><strong className="settings-row-label">03 스타일</strong><div className="settings-row-options"><div className="choices"><button aria-pressed={!s.styleDraft?.length} onClick={()=>app.patch({styleDraft:[],saveStatus:'변경 사항 저장 대기',preferenceRevision:s.preferenceRevision+1})}>지정 안 함</button></div>
-        <div className="style-options">{s.styleOptions?.filter(option=>option.selectable!==false).map(option=><button key={option.key} aria-pressed={s.styleDraft?.includes(option.key)} disabled={!s.styleDraft?.includes(option.key)&&(option.available===false||(s.styleDraft?.length||0)>=2)} onClick={()=>toggle(option.key)}><strong>{s.styleDraft?.includes(option.key)?'✓ ':''}{option.name}</strong><small>{option.available===false?'지원 준비 중 · 현재 라벨에 직접 근거 0개':option.description}</small></button>)}</div>
+        <div className="style-options">{s.styleOptions?.filter(option=>option.selectable!==false).map(option=><button key={option.key} aria-pressed={s.styleDraft?.includes(option.key)} disabled={!s.styleDraft?.includes(option.key)&&(option.available===false||(s.styleDraft?.length||0)>=2)} onClick={()=>toggle(option.key)}><strong>{s.styleDraft?.includes(option.key)?'✓ ':''}{option.name}</strong><small>{option.available===false?'지원 준비 중 · 현재 선택할 수 없어요':option.description}</small></button>)}</div>
         <InactiveStyles ids={s.styleDraft||[]} options={s.styleOptions} remove={toggle}/>
         <small>최대 2개 · 둘 중 하나에 맞는 상품을 우대해요.</small>
       </div></div>
-      <details><summary>적용 범위와 이전 설정</summary><p>두 스타일 선택은 혼합 코디나 균등한 노출을 뜻하지 않아요.</p><p>핏·색·상품 가격 상한은 상품 찾기의 검색어로 지정해 주세요. 코디 전체 예산은 코디 보드에서 정해요.</p><p>예전 유형 비율·관심도·가중치는 보존되며 이 모드에는 적용하지 않아요.</p><p>현재는 {s.style?.labeled_items}개 상품의 {s.style?.label_scope==='test_fixture_not_ai_quality'?'기능 검수용 고정 라벨':s.style?.label_scope==='ai_review_candidate_not_published'?'AI 관찰 후보 (발행·사람 검수 전)':'부분 발행 라벨'}만 연결돼요. 나머지는 아직 분류하지 않았거나 보류 중이며 일반 후보로 사용할 수 있어요. 이번 신규 선택은 6개 스타일이에요. 미니멀의 이전 설정·저장 코디는 보존하지만 현재 우대에는 적용하지 않아요.</p></details>
+      <details><summary>적용 범위와 이전 설정</summary><p>두 스타일 선택은 혼합 코디나 균등한 노출을 뜻하지 않아요.</p><p>핏·색·상품 가격 상한은 상품 찾기의 검색어로 지정해 주세요. 코디 전체 예산은 코디 보드에서 정해요.</p><p>예전 유형 비율·관심도·가중치는 보존되며 이 모드에는 적용하지 않아요.</p><DevInfo><p>현재는 {s.style?.labeled_items}개 상품의 {s.style?.label_scope==='test_fixture_not_ai_quality'?'기능 검수용 고정 라벨':s.style?.label_scope==='ai_review_candidate_not_published'?'AI 관찰 후보 (발행·사람 검수 전)':'부분 발행 라벨'}만 연결돼요. 나머지는 아직 분류하지 않았거나 보류 중이며 일반 후보로 사용할 수 있어요. 이번 신규 선택은 6개 스타일이에요. 미니멀의 이전 설정·저장 코디는 보존하지만 현재 우대에는 적용하지 않아요.</p></DevInfo><p>미분류 상품은 스타일이 없다는 뜻이 아니에요. 미니멀의 이전 설정·저장 코디는 보존하지만 현재 우대에는 적용하지 않아요.</p></details>
     </fieldset>
     <footer className="settings-footer"><div role="status">{s.saveStatus}</div><button className="primary" disabled={!s.preferencesReady||pending} onClick={async()=>{await app.save();proceed();}}>저장하고 상품 찾기 →</button></footer>
   </section>;

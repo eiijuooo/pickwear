@@ -56,3 +56,7 @@ release-data/
 *.bak
 .DS_Store
 Thumbs.db
+
+pickwear-burgundy-handoff/
+
+pickwear-login-home-handoff/

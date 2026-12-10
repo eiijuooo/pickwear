@@ -18,7 +18,7 @@ it('keeps product actions visible and moves classification, date and scores into
  expect(closedAncestor(screen.getByRole('button',{name:'이 옷으로 코디 →'}))).toBeNull();
  expect(closedAncestor(screen.getByText(/판정 보류 · 선택 스타일/))).not.toBeNull();
  expect(closedAncestor(screen.getByText(/가격 확인/))).not.toBeNull();
- expect(closedAncestor(screen.getByText('API 점수 0.72'))).not.toBeNull();
+ expect(screen.queryByText('API 점수 0.72')).toBeNull();
  expect(document.querySelectorAll('.product-info>.style-status')).toHaveLength(0);
  expect(screen.getByText('상품 정보').tagName).toBe('SUMMARY');
  expect(screen.getByText('추천 이유').tagName).toBe('SUMMARY');
@@ -35,7 +35,7 @@ it('keeps real unapplied conditions visible, but moves ordinary scope and succes
   {stage:'Q6',conditions:{filters:{colors:['black'],price_max:60000},color_basis:'registered_main_and_reviewed_item_family',ai_applied:{filters:{fit:'over'}},unsupported:[{reason:'color_scope_unresolved',expression:'검정 아닌 듯'}]}}
  ]} as any;
  render(<Conditions result={result}/>);
- for(const text of [/사진은 이번 결과에 반영되지/,/일부 표현은 별도 조건/,/색 조건은 확실하지/])expect(closedAncestor(screen.getByText(text))).toBeNull();
+ for(const text of [/사진은 이번 결과에 반영되지/,/‘통이 넉넉하게’는 필터 조건/,/색 조건은 확실하지/])expect(closedAncestor(screen.getByText(text))).toBeNull();
  expect(closedAncestor(screen.getByText(/색 조건은 등록 색상과/))).not.toBeNull();
  expect(closedAncestor(screen.getByText(/추가 해석을 반영했어요/))).not.toBeNull();
  expect(screen.getByText(/적용 조건 · 필수 60,000|적용 조건 · 필수 검정/).tagName).toBe('SUMMARY');
@@ -45,7 +45,7 @@ it('uses confirmed styles; no evidence remains a warning instead of a false appl
  render(<StyleResult style={{...style,style_ids:['street']}} result={result} order="personal" options={app.s.styleOptions} open={vi.fn()}/>);
  expect(screen.getByText('요청 스타일: 클래식')).toBeTruthy();
  expect(closedAncestor(screen.getByText(/스타일 가산이 없어요/))).toBeNull();
- expect(closedAncestor(screen.getByText(/8306\/9680/))).not.toBeNull();
+ expect(screen.queryByText(/8306\/9680/)).toBeNull();
 });
 it('does not turn anchor-only evidence into a whole-outfit guarantee and retains changed-settings notice',()=>{
  render(<OutfitStyleSummary style={style} rows={[{...item,slot:'bottom',locked:true,style_evidence:{support:1}},{...item,item_id:'top',slot:'top'}]} changed options={app.s.styleOptions}/>);

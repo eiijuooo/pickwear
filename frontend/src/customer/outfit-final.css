@@ -1,58 +1,58 @@
 /* Candidate composition-first layout; shared API/state and warning semantics. */
-.pickwear .submitted-photo{width:44px;height:54px;object-fit:contain;border-radius:5px;flex-shrink:0}
-.pickwear .next-outfit-conditions{margin:8px 0 12px;border:1px solid #e6e2da;padding:6px 12px;border-radius:10px;background:#faf9f6}
+.pickwear .submitted-photo{width:44px;height:54px;object-fit:contain;border-radius:var(--pw-r-card);flex-shrink:0}
+.pickwear .next-outfit-conditions{margin:8px 0 12px;border:1px solid var(--pw-line);padding:6px 12px;border-radius:var(--pw-r-card);background:var(--pw-surface-2)}
 .pickwear .next-outfit-conditions summary{min-height:44px;display:list-item}
 .pickwear .outfit-jumps{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
-.pickwear .outfit-jumps button{flex:1;font-size:13px}
+.pickwear .outfit-jumps button{flex:1;font-size:14px}
 .pickwear .outfit-review,.pickwear .swap-alternatives{scroll-margin-top:12px}
 .pickwear .swap-change-pictures{display:flex;align-items:center;gap:8px;margin-top:8px}
-.pickwear .swap-change-pictures figure{width:68px;flex-shrink:0;margin:0;text-align:center;font-size:12px}
+.pickwear .swap-change-pictures figure{width:68px;flex-shrink:0;margin:0;text-align:center;font-size:13px}
 .pickwear .swap-change-pictures .saved-image{width:68px;height:78px}
 .pickwear .swap-change-pictures img{width:100%;height:100%;object-fit:contain}
 .pickwear .swap-change-pictures>div{min-width:0;font-size:13px}
-.pickwear .outfit-review>.swap-feedback{margin:10px 0;padding:12px;border:1px solid #d3d0e6;border-radius:10px;background:#f6f5fc}
+.pickwear .outfit-review>.swap-feedback{margin:10px 0;padding:12px;border:1px solid var(--pw-accent-line);border-radius:var(--pw-r-card);background:var(--pw-accent-soft)}
 .pickwear .outfit-review>.swap-feedback details{padding:0}
 .pickwear.member-customer .outfit-overview{display:flex;gap:10px;margin:12px 0}
 .pickwear.member-customer .outfit-overview figure{flex:1;min-width:0;margin:0}
-.pickwear.member-customer .outfit-overview .saved-image{height:215px;border-radius:12px;background:#f7f6f2}
+.pickwear.member-customer .outfit-overview .saved-image{height:215px;border-radius:var(--pw-r-card);background:var(--pw-image)}
 .pickwear.member-customer .outfit-overview img{width:100%;height:100%;object-fit:contain}
 .pickwear.member-customer .outfit-overview figcaption{font-size:13px;padding:6px;text-align:center}
-.pickwear.member-customer .outfit-overview b{color:#383b84}
+.pickwear.member-customer .outfit-overview b{color:var(--pw-accent)}
 .pickwear .outfit-choices .set-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
-.pickwear.member-customer .outfit-choices .set-tabs button{display:block;flex:none;height:auto;white-space:normal;padding:8px;min-width:0;text-align:left;background:white;border:2px solid #dfded8;color:#26253a;border-radius:10px}
-.pickwear .outfit-choices .set-tabs button[aria-pressed=true]{border-color:#383b84;background:#f1f0fa}
+.pickwear.member-customer .outfit-choices .set-tabs button{display:block;flex:none;height:auto;white-space:normal;padding:8px;min-width:0;text-align:left;background:var(--pw-bg);border:2px solid var(--pw-line);color:var(--pw-ink);border-radius:var(--pw-r-control)}
+.pickwear .outfit-choices .set-tabs button[aria-pressed=true]{background:var(--pw-accent-soft);color:var(--pw-accent);border-color:var(--pw-accent);font-weight:600}
 .pickwear .set-pictures{display:flex;width:100%;gap:3px;margin-bottom:6px}
-.pickwear .set-pictures .saved-image{height:62px;flex:1;min-width:0;background:#f7f6f2;border-radius:4px}
+.pickwear .set-pictures .saved-image{height:62px;flex:1;min-width:0;background:var(--pw-image);border-radius:var(--pw-r-card)}
 .pickwear .set-pictures img{height:100%;width:100%;object-fit:contain}
-.pickwear .set-pictures .saved-image span{display:flex;height:100%;align-items:center;justify-content:center;font-size:10px;line-height:1.2;text-align:center}
-.pickwear .outfit-choices b,.pickwear .outfit-choices small{display:block;font-size:12px;line-height:1.5}
+.pickwear .set-pictures .saved-image span{display:flex;height:100%;align-items:center;justify-content:center;font-size:13px;line-height:1.2;text-align:center}
+.pickwear .outfit-choices b,.pickwear .outfit-choices small{display:block;font-size:13px;line-height:1.5}
 .pickwear .outfit-amount>p{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:0 0 6px}
-.pickwear .outfit-amount strong{font-size:20px}
+.pickwear .outfit-amount strong{font-size:17px}
 .pickwear .outfit-amount span{font-size:14px}
 .pickwear .outfit-amount>details>summary{min-height:44px;padding:10px 0;font-size:13px}
 .pickwear.member-customer .outfit-summary .fixed-summary{display:none}
 .pickwear.member-customer .save-outfit{padding-top:8px}
-.pickwear .complete-outfit{background:transparent!important;color:#383b84!important;border:1px solid #b8b7cc!important;font-size:13px}
+.pickwear .complete-outfit{font-size:13px;background:var(--pw-bg);color:var(--pw-accent);border:1px solid var(--pw-line-strong)}
 .pickwear .top-requirement{margin:10px 0}
 .pickwear .inactive-styles p{margin:4px 0}
-.pickwear .top-condition-panel{margin:8px 0;border:1px solid #dfded8;border-radius:10px;padding:0 12px}
+.pickwear .top-condition-panel{margin:8px 0;border:1px solid var(--pw-line);border-radius:var(--pw-r-panel);padding:0 12px}
 .pickwear .top-condition-panel>summary{min-height:44px;padding:12px 0;font-size:14px;font-weight:600}
-.pickwear .top-condition-panel>summary>span{float:right;color:#383b84;font-weight:400}
+.pickwear .top-condition-panel>summary>span{float:right;color:var(--pw-accent);font-weight:400}
 .pickwear .top-condition-panel .top-requirement{border:0;margin:0;padding:0 0 12px}
 .pickwear .outfit-summary .swap-feedback{padding:10px 12px;margin-bottom:10px}
 .pickwear .outfit-summary .swap-feedback p{margin:5px 0}
 @media(min-width:761px){
  .pickwear.member-customer .outfit-products,.pickwear.member-customer .outfit-products:has(>div:nth-child(2):last-child){grid-template-columns:1fr;gap:8px}
- .pickwear.member-customer .outfit-products>div{border-bottom:1px solid #e5e3dc;padding:6px 0}
+ .pickwear.member-customer .outfit-products>div{border-bottom:1px solid var(--pw-line);padding:6px 0}
  .pickwear.member-customer .outfit-products>div>h3{font-size:14px;margin:0 0 4px;min-height:0}
  .pickwear.member-customer .outfit-products>div>h3 small{display:inline;margin-left:8px}
  .pickwear.member-customer .outfit-products .product-image{display:none}
  .pickwear.member-customer .outfit-products .product-card{border:0;overflow:visible}
  .pickwear.member-customer .outfit-products .product-info{padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
- .pickwear.member-customer .outfit-products .product-info>h3{grid-column:1/-1;font-size:14px;min-height:0;margin:0}
+ .pickwear.member-customer .outfit-products .product-info>h3{grid-column:1/-1;font-size:15px;min-height:0;margin:0}
  .pickwear.member-customer .outfit-products .product-price strong{font-size:17px}
  .pickwear.member-customer .outfit-products .product-info>button{grid-column:2;grid-row:2/4;min-height:44px}
- .pickwear.member-customer .outfit-products .product-info>small{grid-column:1;font-size:12px}
+ .pickwear.member-customer .outfit-products .product-info>small{grid-column:1;font-size:13px}
  .pickwear.member-customer .outfit-products .product-info>.style-status{display:none}
  .pickwear.member-customer .outfit-products .product-details{grid-column:1/-1;padding:0;margin:0}
  .pickwear.member-customer .outfit-products .product-details summary{min-height:36px;font-size:13px;padding:8px 0}
@@ -62,10 +62,10 @@
  .pickwear .outfit-choices .set-tabs{gap:5px}
  .pickwear .outfit-choices .set-tabs button{padding:6px}
  .pickwear .set-pictures .saved-image{height:42px}
- .pickwear .outfit-amount strong{font-size:19px}
+ .pickwear .outfit-amount strong{font-size:17px}
  .pickwear.member-customer .outfit-summary{padding:12px}
  .pickwear .top-requirement .choices{gap:6px}
- .pickwear .top-requirement small{font-size:12px}
+ .pickwear .top-requirement small{font-size:13px}
  .pickwear .outfit-panel>.muted{display:none}
 }
 @media(max-width:380px){.pickwear.member-customer .outfit-overview .saved-image{height:124px}}

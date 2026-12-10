@@ -41,6 +41,15 @@ class DeltaTests(unittest.TestCase):
         self.assertEqual(store.labels['a'],old);self.assertEqual(store.labels['b']['human_status'],'unreviewed')
         self.assertFalse(store.artifact['publication_approved']);self.assertEqual(len(store.labels),2)
 
+    def test_unpublished_rebase_is_isolated_and_new_label_leaves_held(self):
+        self.base['scope']='catalog_rebase_candidate'
+        self.base['publication_policy']={'approved':False}
+        self.base['held']={'b':{'reason':'previously_unobserved'}}
+        store=self.run_load()
+        self.assertNotIn('b',store.artifact['held_item_ids'])
+        self.assertFalse(store.artifact['publication_approved'])
+        with self.assertRaisesRegex(ValueError,'unpublished'):self.run_load('production')
+
     def test_live_or_wrong_base_rejected(self):
         with self.assertRaisesRegex(ValueError,'isolated'):self.run_load('production')
         with self.assertRaisesRegex(ValueError,'base_mismatch'):self.run_load(wrong_base=True)

@@ -34,6 +34,8 @@ class PublicEntryTests(unittest.TestCase):
         self.assertNotEqual(self.select_auth({'SITE_AUTH_ENABLED':'false'}).returncode, 0)
 
     def test_both_configs_pass_real_nginx_syntax_check(self):
+        if os.name != 'nt':
+            self.skipTest('Archived Windows nginx cannot run on this OS; native nginx -t required')
         nginx = ROOT/'tmp/member-mobile-runtime/nginx-1.28.3/nginx.exe'
         if not nginx.exists():
             self.skipTest('Windows nginx is not installed; runtime nginx -t still required')

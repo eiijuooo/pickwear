@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 from railway_control import api, cli, inventory, PROJECT, ENVIRONMENT, WORKSPACE
 
 OUT = ROOT / 'tmp/railway-20261123/demo-final'
-OUT.mkdir(exist_ok=True)
+OUT.mkdir(parents=True, exist_ok=True)
 QUERY = '카키 바지 주말 산책'
 DESCRIPTION = '고요하면서 정돈된 인상을 전하고 싶어요'
 

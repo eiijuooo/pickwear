@@ -115,7 +115,7 @@ def current_status(service, record):
     for saved in record['snapshot']['items']:
         now = service.catalog.items.get(saved['item_id'])
         from common.catalog_eligibility import blocked
-        removal = blocked(service.catalog, saved['item_id'])
+        removal = blocked(service.catalog, saved['item_id'], 'outfit')
         changes.append({'item_id': saved['item_id'], 'catalog_present': bool(now),
                         'eligibility': removal,
                         'current_price': now.get('price') if now else None,

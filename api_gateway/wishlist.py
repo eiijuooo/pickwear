@@ -12,9 +12,12 @@ PRODUCT_FIELDS = SNAPSHOT_FIELDS + ('slot','color','fit','sleeve','thickness','s
 
 
 def admission(service,key):
-    reason=blocked(service.catalog,key)
+    reason=blocked(service.catalog,key,'search')
     item=service.catalog.items.get(key)
     if reason or not item:return reason
+    # Verified r4 admission is stage-aware; the legacy classifier would block packs again.
+    if item.get('service_eligibility'):
+        return None
     result=classify(item)
     return result if result['status']!='eligible' else None
 

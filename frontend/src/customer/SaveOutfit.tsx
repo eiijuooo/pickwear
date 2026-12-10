@@ -21,7 +21,7 @@ export function SaveOutfit({outfit,disabled,open}:{outfit:ReturnType<typeof useO
       <svg aria-hidden="true" viewBox="0 0 24 24" fill={saved?'currentColor':'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 3h10a2 2 0 0 1 2 2v16l-7-4-7 4V5a2 2 0 0 1 2-2Z"/></svg>
       {saved?'저장됨':busy?'저장 중…':error?'다시 저장':'코디 저장'}
     </button>
-    {saved&&<p role="status">내 코디에 저장했어요. <button onClick={open}>내 코디 보기 →</button></p>}
+    {saved&&<p className="save-status" role="status">내 코디에 저장했어요. <button onClick={open}>내 코디 보기 →</button></p>}
     {error&&<p role="alert" className="error">{error} 현재 상품 선택은 유지했어요.</p>}
   </section>;
 }

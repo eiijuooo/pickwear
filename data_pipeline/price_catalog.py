@@ -8,6 +8,7 @@ import numpy as np
 import pyarrow.parquet as pq
 from common.catalog_policy import POLICY_VERSION
 from data_pipeline.catalog_io import write_table
+from data_pipeline import price_admission
 from data_pipeline.derive_no_newness import representatives, REUSED
 from data_pipeline.persona_scores import score_items, load_registry
 from data_pipeline.price_contract import digest, load, make_plan, PRICE_FIELDS, price_values
@@ -59,6 +60,7 @@ def build(data, version, plan_path, input_path):
         if price_values(by[change['item_id']]) != change['before']:
             raise ValueError('before_price_mismatch')
         by[change['item_id']].update(change['after'])
+    admission = price_admission.prepare(base, manifest, old, items, version)
     # Full recalc: changing one price can alter its category's percentile boundary.
     scores, persona = score_items(items, registry)
     keys = [p['key'] for p in registry['personas']]
@@ -96,6 +98,7 @@ def build(data, version, plan_path, input_path):
     manifest['base_stages'] = manifest.pop('stages', [])
     manifest['stages'] = [{'stage':'manual_price_update','in':len(items),'out':len(items),'changed':plan['changed_count']},
                           {'stage':'recompute_persona','in':len(items),'out':len(scores)}]
+    price_admission.write(output, manifest, admission, items)
     manifest['artifact_sha256'] = {p.name:digest(p) for p in output.iterdir() if p.is_file()}
     manifest['artifacts'] = sorted(manifest['artifact_sha256'])
     write_json(output / 'manifest.json', manifest)

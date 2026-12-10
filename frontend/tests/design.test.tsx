@@ -11,7 +11,7 @@ import type {useApp} from '../src/useApp';
 vi.mock('../src/api',()=>({ApiError:class extends Error{},imageUrl:(id:string)=>'/api/images/'+id,readImage:vi.fn(),api:{personas:vi.fn(),features:vi.fn(),recommend:vi.fn(),search:vi.fn(),outfit:vi.fn(),swap:vi.fn(),onboarding:vi.fn(),select:vi.fn(),event:vi.fn(),explain:vi.fn()}}));
 const meta={request_id:'ui-only',catalog_version:'fixture-version',trace:[]};
 const item={item_id:'0001',name:'검수 상품',brand:'검수 브랜드',price:20000,product_url:'https://example.invalid/0001'};
-beforeEach(()=>{
+beforeEach(()=>{window.history.replaceState(null,'','/?dev=1');
  vi.clearAllMocks();localStorage.clear();vi.stubGlobal('scrollTo',vi.fn());
  vi.mocked(api.personas).mockResolvedValue({...meta,personas:[{key:'dynamic_a',name:'첫 동적 유형',description:'서버 설명',profile:{},color:'#123456'},{key:'dynamic_b',name:'둘째 동적 유형',description:'설명2',profile:{},color:'#654321'}],default_scores:{dynamic_a:50,dynamic_b:50}});
  vi.mocked(api.features).mockResolvedValue({...meta,features:{},persona_source:'default'});
@@ -21,7 +21,7 @@ beforeEach(()=>{
  vi.mocked(api.onboarding).mockResolvedValue({...meta,stored:true,source:'rule',persona_scores:{dynamic_a:100}});
  vi.mocked(api.event).mockResolvedValue({...meta,stored:true});
 });
-afterEach(()=>{cleanup();vi.unstubAllGlobals();});
+afterEach(()=>{window.history.replaceState(null,'','/');cleanup();vi.unstubAllGlobals();});
 async function drawer(){const ui=render(<App/>);await waitFor(()=>expect(api.personas).toHaveBeenCalled());fireEvent.click(ui.getByText('취향 미설정 · 설정하기'));return ui;}
 it('keeps only two customer screens, not the prototype picker',()=>{
  const ui=render(<App/>);expect(ui.getByRole('navigation',{name:'화면'})).toBeTruthy();

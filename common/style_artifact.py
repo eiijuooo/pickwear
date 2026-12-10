@@ -100,10 +100,25 @@ def load(path, catalog, definition, calculate, _delta=None):
         if not isinstance(source, str) or hashlib.sha256(source.encode()).hexdigest() != label['raw_sha256']:
             raise ValueError('style_raw_source_hash_mismatch')
         record = json.loads(source, object_pairs_hook=unique)
+        from common.style_reobservation_source import CONTRACTS, verify as verify_reobservation
+        if record.get('binding',{}).get('contract_version') in CONTRACTS:
+            verify_reobservation(record,digest(definition))
+        from common.style_expanded_source import CONTRACTS as EXPANDED, verify as verify_expanded
+        if record.get('binding',{}).get('contract_version') in EXPANDED:
+            verify_expanded(record,digest(definition))
+        from common.style_recovery_source import CONTRACTS as RECOVERY
+        if record.get('binding',{}).get('contract_version') in RECOVERY:
+            from common.style_recovery_source import verify as verify_recovery
+            verify_recovery(record,digest(definition))
         binding = record.get('binding', {})
         source_obs = record.get('value', {})
         if str(binding.get('contract_version', '')).startswith('visible-target-features-'):
-            from common.style_observation_admission import feature_source
+            if binding.get('contract_version') in RECOVERY:
+                from common.style_recovery_source import feature_source
+            elif binding.get('contract_version') in EXPANDED:
+                from common.style_expanded_source import feature_source
+            else:
+                from common.style_observation_admission import feature_source
             source_obs = feature_source(record, label, catalog.items[key])
         projected = label.get('projection') == 'v4-to-v5-no-new-positive-evidence'
         if projected:

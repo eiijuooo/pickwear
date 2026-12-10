@@ -46,3 +46,19 @@ npm run build
 - 고객 공용 접속창 선택은 `SITE_AUTH_ENABLED`, 회원 인증은 `ACCOUNT_AUTH_ENABLED`로 구분합니다. 관리자 인증과 개인 자료 소유권 검사는 별도입니다.
 
 이 문서는 새로운 서버·유료 환경을 자동 생성하지 않습니다. 현재 운영에 대한 변경은 별도 배포 절차와 검증을 거쳐야 합니다.
+
+## macOS/Linux
+
+Windows 절의 동일한 검사에 대응하는 명령입니다. 공개 패키지 설치는 개발자가 직접 준비하며 이 제출 작업에서는 새 패키지를 설치하지 않았습니다.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-m4.txt -r requirements-m1b.txt
+AI_DISABLED=1 .venv/bin/python -m unittest tests.test_search_core tests.test_search_parser tests.test_outfit tests.test_request_boundary
+cd frontend
+npm ci
+npm test
+VITE_STYLE_V2=1 VITE_ACCOUNT_AUTH=1 npm run build
+```
+
+별도 lint 스크립트는 현재 정의되어 있지 않습니다. `build`는 TypeScript 타입 검사와 Vite 빌드를 수행합니다. 최신 카탈로그 유지보수 도구는 `tools/catalog_followup/`에 있으며 실제 상품·비용 원장·발행 artifact 없이 무작정 실행하면 안 됩니다. 코드 제공은 새 유료 호출이나 운영 배포 승인이 아닙니다.

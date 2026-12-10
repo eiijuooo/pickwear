@@ -1,3 +1,4 @@
+import {DevInfo} from '../DevInfo';
 import {useEffect,useRef,useState} from 'react';
 import {OutfitAmount} from './OutfitAmount';
 import {OutfitChoices} from './OutfitChoices';
@@ -44,7 +45,7 @@ export function OutfitPanel({app,outfit,back,complete,openCloset}:{app:ReturnTyp
   const topInfo=(s.swap?.swap_slot==='top'?s.swap.top_requirement_context:undefined)||(!board?.sets.length?board?.top_requirement_context:undefined);
   const emptySwap=s.swap?.empty_reason==='top_requirement_not_applied'?'현재 상의는 선택한 조건과 달라요. 먼저 상의 대안을 적용하거나 상의 조건을 해제해 주세요.':
     s.swap?.empty_reason==='budget'?'남은 예산으로 고를 대안이 없어요. 예산을 바꿔 새 코디를 받아 보세요.':'조건에 맞는 대안을 모두 보았어요. 다른 세트를 확인해 주세요.';
-  const evidence=<>{board&&s.controls.season&&!board.season_context&&<p>계절은 조합 점수에 반영돼요. 모든 상품의 소매·보온을 보장하지 않으니 사진도 확인해 주세요.</p>}{!draft.top_requirement&&<SeasonBasis info={board?.season_context}/>}<p>세트 점수 {info?.set_score?.toFixed(3)??'미제공'}</p><ScoreBars values={Object.fromEntries(['item_mean_score','compatibility_score','query_match_score','budget_fit_score'].filter(k=>typeof info?.[k]==='number').map(k=>[k,info![k] as number]))}/><TracePanel meta={s.trace}/><p>{MEMBER_MODE?'저장한 코디는 내 계정에 보관돼요. 저장하지 않은 구성은 현재 탭에서만 유지돼요.':'코디는 현재 탭에서 유지돼요. 새로고침하면 코디를 다시 요청해야 해요.'}</p></>;
+  const evidence=<>{board&&s.controls.season&&!board.season_context&&<p>계절은 조합 점수에 반영돼요. 모든 상품의 소매·보온을 보장하지 않으니 사진도 확인해 주세요.</p>}{!draft.top_requirement&&<SeasonBasis info={board?.season_context}/>}<DevInfo><p>세트 점수 {info?.set_score?.toFixed(3)??'미제공'}</p><ScoreBars values={Object.fromEntries(['item_mean_score','compatibility_score','query_match_score','budget_fit_score'].filter(k=>typeof info?.[k]==='number').map(k=>[k,info![k] as number]))}/></DevInfo><TracePanel meta={s.trace}/><p>{MEMBER_MODE?'저장한 코디는 내 계정에 보관돼요. 저장하지 않은 구성은 현재 탭에서만 유지돼요.':'코디는 현재 탭에서 유지돼요. 새로고침하면 코디를 다시 요청해야 해요.'}</p></>;
   return <section className="outfit-panel surface" aria-label="코디 보드">
     <header className="section-heading"><h2>코디 보드</h2><button className="back-search" onClick={back}>검색 결과로 ←</button></header>
     {MEMBER_MODE&&<OutfitOverview rows={rows} anchor={s.anchor}/>}
@@ -84,6 +85,6 @@ export function OutfitPanel({app,outfit,back,complete,openCloset}:{app:ReturnTyp
     {board&&!rows.length&&!board.budget_shortfall&&!board.outfit_context&&<p className="empty">조건에 맞는 코디가 없어요. 예산이나 아우터 조건을 바꿔 다시 요청해 주세요.</p>}
     <OutfitCompletionNotice info={board?.outfit_context} onNoOuter={()=>request({include_outer:'no'})} onSearch={back}/>
 
-    {board?.applied_style?<OutfitStyleSummary style={board.applied_style} rows={rows} anchor={s.anchor} options={app.s.styleOptions} changed={changed}>{evidence}</OutfitStyleSummary>:info&&<details><summary>코디 추천 이유 · 처리 기록</summary>{evidence}</details>}
+    {board?.applied_style?<OutfitStyleSummary style={board.applied_style} rows={rows} anchor={s.anchor} options={app.s.styleOptions} changed={changed}>{evidence}</OutfitStyleSummary>:info&&<details><summary>코디 추천 이유</summary>{evidence}</details>}
   </section>;
 }

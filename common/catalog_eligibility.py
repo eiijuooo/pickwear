@@ -7,7 +7,9 @@ import re
 
 POLICY_VERSION = 'general-clothing-eligibility-20261203-r3'
 LEGACY_POLICY_VERSION = 'general-clothing-eligibility-20261203-r2'
-SUPPORTED_POLICIES = frozenset((POLICY_VERSION, LEGACY_POLICY_VERSION))
+from common.catalog_stages import VERSION as STAGE_POLICY_VERSION
+from common.catalog_exercise import VERSION as EXERCISE_POLICY_VERSION
+SUPPORTED_POLICIES = frozenset((POLICY_VERSION, LEGACY_POLICY_VERSION, STAGE_POLICY_VERSION, EXERCISE_POLICY_VERSION))
 SERVICE_STATUSES = frozenset(('approved', 'flagged'))
 SLOTS = frozenset(('top', 'bottom', 'outer'))
 REASONS = {
@@ -58,6 +60,12 @@ def lower_tights_match(item, name, category):
 
 def classify(item, policy_version=POLICY_VERSION):
     """Inspect every item using only bound catalog fields. No brand/color scoring."""
+    if policy_version == EXERCISE_POLICY_VERSION:
+        from common.catalog_exercise import classify as classify_exercise
+        return classify_exercise(item, classify(item, STAGE_POLICY_VERSION))
+    if policy_version == STAGE_POLICY_VERSION:
+        from common.catalog_stages import classify as classify_stages
+        return classify_stages(item, classify, POLICY_VERSION)
     name = str(item.get('name') or '')
     category = str(item.get('sub_category_raw') or '')
     if policy_version not in SUPPORTED_POLICIES:
@@ -98,9 +106,16 @@ def classify(item, policy_version=POLICY_VERSION):
             'image_observation': 'not_inferred_from_text', 'policy_version': policy_version}
 
 
-def blocked(catalog, key):
+def blocked(catalog, key, stage=None):
     """Removal metadata for old tabs and saved snapshots, never a replacement item."""
-    return getattr(catalog, 'eligibility_blocked', {}).get(key)
+    removal = getattr(catalog, 'eligibility_blocked', {}).get(key)
+    if removal or stage is None:
+        return removal
+    item = getattr(catalog, 'items', {}).get(key, {})
+    from common.catalog_stages import allowed
+    if not allowed(item, stage):
+        return {'item_id': key, **item['service_eligibility'], 'stage': stage}
+    return None
 
 
 def cached_ids(value):

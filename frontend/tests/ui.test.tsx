@@ -7,8 +7,8 @@ import {readImage} from '../src/api';
 const mocked=vi.hoisted(()=>({dispatch:vi.fn(),patch:vi.fn(),fail:vi.fn()}));
 vi.mock('../src/useApp',()=>({useApp:()=>({s:initialState('user'),...mocked})}));
 vi.mock('../src/api',()=>({readImage:vi.fn()}));
-beforeEach(()=>{vi.clearAllMocks();vi.stubGlobal('scrollTo',vi.fn());});
-afterEach(()=>{cleanup();vi.unstubAllGlobals();});
+beforeEach(()=>{window.history.replaceState(null,'','/?dev=1');vi.clearAllMocks();vi.stubGlobal('scrollTo',vi.fn());});
+afterEach(()=>{window.history.replaceState(null,'','/');cleanup();vi.unstubAllGlobals();});
 it('keeps a newer upload when an older decode completes late',async()=>{
  let finish:(s:string)=>void=()=>{};
  vi.mocked(readImage).mockImplementationOnce(()=>new Promise(r=>{finish=r;})).mockResolvedValueOnce('new-image');

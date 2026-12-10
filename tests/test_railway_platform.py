@@ -56,6 +56,20 @@ def test_proxy_contract_and_platform_resolver():
     assert "envsubst '${GATEWAY_HOST} ${GATEWAY_PORT} ${PORT} ${RESOLVERS} ${ACCOUNT_PROXY_SECRET} ${SITE_AUTH_REALM}'" in script
 
 
+def test_proxy_dns_matches_gateway_ipv4_listener():
+    runtime = load('railway_runtime_proxy', 'infra/railway/runtime.py')
+    command = runtime.command('api-gateway', {})
+    config = (ROOT / 'infra/railway/frontend.conf.template').read_text()
+    assert command[command.index('--host') + 1] == '0.0.0.0'
+    assert 'resolver ${RESOLVERS} valid=5s ipv6=off;' in config
+    # Preserve dynamic platform DNS, private-hop protection and URL routing.
+    assert 'set $gateway_address ${GATEWAY_HOST}:${GATEWAY_PORT};' in config
+    assert config.count('proxy_pass http://$gateway_address;') == 2
+    assert 'proxy_set_header X-Account-Proxy-Key "${ACCOUNT_PROXY_SECRET}";' in config
+    assert 'proxy_set_header X-Account-Client-IP $http_x_real_ip;' in config
+    assert 'proxy_next_upstream' not in config
+
+
 def test_provision_refuses_to_reset_existing_deployment():
     control = load('railway_control_test', 'tools/railway_control.py')
     with patch.object(control, 'check_capacity'), patch.object(control, 'cli', return_value='[{"deploymentId":"existing"}]'), patch.object(control, 'api') as mutate:

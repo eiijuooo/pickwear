@@ -2,12 +2,14 @@ import {searchGuidance} from '../searchGuidance';
 import type {SearchResponse} from '../types';
 export function Conditions({result}:{result:SearchResponse}){
   const g=searchGuidance(result);
+  const residualWords=g.residual.split(' / ').filter(Boolean);
+  const residualText=residualWords.map(word=>`‘${word}’`).join(', ');
   return <section className="compact-conditions" aria-label="이번 검색에 사용한 조건">
     {g.unsupported.map(text=><p key={text} className="fallback-line">{text}</p>)}
     {g.partialInput && <p className="fallback-line">{g.partialInput}</p>}
     {g.photoOmitted&&<p className="fallback-line">사진은 이번 결과에 반영되지 않았어요. 검색어로만 찾았어요.</p>}
     {g.fallback&&!g.partialInput&&<p className="fallback-line">{g.fallback}</p>}
-    {g.residual&&<p className="fallback-line">일부 표현은 별도 조건으로 확인하지 못했어요. 적용 조건에서 확인해 주세요.</p>}
+    {g.residual&&<p className="fallback-line">{residualText}{residualWords.length>1?'은':'는'} 필터 조건으로 적용하지 못했어요. 결과에서 직접 확인해 주세요.</p>}
     {g.relaxed&&<p className="fallback-line">결과가 부족해 완화한 조건: {g.relaxed}</p>}
     {g.ignored.length>0&&<p className="fallback-line">꺼져 있는 조건: {g.ignored.join(' · ')}</p>}
     <details className="conditions"><summary>적용 조건 {g.known&&g.filters.length>0?`· 필수 ${g.filters.join(' · ')}`:'확인'}</summary>

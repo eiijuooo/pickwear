@@ -1,14 +1,14 @@
-.pickwear .wish-button{position:absolute;top:8px;right:8px;z-index:1;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:10px;margin:0;border:1px solid #e2e2ec;border-radius:50%;background:#fff;color:#383b84;box-shadow:0 2px 7px #1719381a;touch-action:manipulation}
+.pickwear .wish-button{position:absolute;top:8px;right:8px;z-index:1;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:10px;margin:0;border-radius:50%;touch-action:manipulation;background:var(--pw-bg);color:var(--pw-accent);border:1px solid var(--pw-line);box-shadow:none}
 .pickwear .wish-button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;pointer-events:none}
 .pickwear .wish-button[aria-pressed=true] svg{fill:currentColor}
-.pickwear .wish-button:focus-visible{outline:3px solid #383b84;outline-offset:2px}
+.pickwear .wish-button:focus-visible{outline:3px solid var(--pw-focus);outline-offset:4px}
 .pickwear .wish-button:disabled{opacity:.6;cursor:wait}
-.pickwear .wish-error{color:#9b2828;line-height:1.5}
+.pickwear .wish-error{color:var(--pw-error);line-height:1.5}
 .wishlist-panel header{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:24px 0}
-.wishlist-panel h1{font-size:26px}.wishlist-panel header p{color:#626575}
+.wishlist-panel h1{font-size:26px}.wishlist-panel header p{color:var(--pw-muted)}
 .wish-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.wish-grid article{display:flex;flex-direction:column;gap:14px;border:1px solid #e4e5eb;border-radius:16px;padding:16px;background:#fff;min-width:0}
-.wish-grid img{width:100%;height:250px;object-fit:contain;background:#f8f8f8;border-radius:10px}
+.wish-grid article{display:flex;flex-direction:column;gap:14px;border:1px solid var(--pw-line);border-radius:var(--pw-r-card);padding:16px;background:var(--pw-bg);min-width:0}
+.wish-grid img{width:100%;height:250px;object-fit:contain;background:var(--pw-image);border-radius:var(--pw-r-card)}
 .wish-image{position:relative;flex-shrink:0}.wish-image img{display:block}
 .wish-grid h2{font-size:16px;overflow-wrap:anywhere}.wish-grid a{display:block;margin-top:12px;font-size:13px}
 .wish-grid button{margin:4px 4px 4px 0}.wish-grid .outfit-button{display:block;width:100%;min-height:44px}

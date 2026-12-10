@@ -4,6 +4,7 @@ import hashlib
 import math
 import numpy as np
 from search_engine.retrieval import vector_candidates
+from common.catalog_stages import allowed
 
 MIN_POOL = 75
 POOL_MULTIPLIER = 1.5
@@ -33,9 +34,10 @@ REASONS = {"similar_to_recent":60, "query_intent_match":70, "embedding_candidate
            "coverage_exploration":10, "cold_start_persona":5}
 
 
-def eligible(catalog, request, modes):
+def eligible(catalog, request, modes, stage='recommend'):
     clicked = set(request.recent_clicks)
     return {k for k,r in catalog.items.items() if k not in clicked
+            and allowed(r, stage)
             and r["curation_status"] in ("approved", "flagged")
             and (modes["GENDER"] != "filter" or request.target_audience == "all"
                  or r["gender"] in (request.target_audience, "unisex"))}

@@ -2,6 +2,9 @@
 
 사진과 문장으로 원하는 옷을 찾고, 선택한 상품을 유지하면서 예산 안의 코디를 구성·교체·저장하는 웹 서비스입니다.
 
+- [GitHub 저장소](https://github.com/eiijuooo/pickwear)
+- [최종보고서 DOCX](docs/submission/20261209/Pickwear_최종보고서_20261209.docx)
+- [개발 문서 DOCX](docs/submission/20261209/Pickwear_개발문서_20261209.docx)
 - [고객 사이트](https://frontend-production-4a46f225.up.railway.app/)
 - [현재 운영·제출 버전](docs/ACTIVE_VERSION.md)
 - [구조와 처리 흐름](docs/ARCHITECTURE.md)
@@ -9,6 +12,8 @@
 - [구현·검증 범위](docs/VERIFICATION.md)
 - [데이터·제출 범위](docs/SUBMISSION.md)
 - [상세 설계와 개정 기록](SPEC.md)
+
+2026-12-10 제출 업데이트: 12월 9일 버건디 테마·로그인/홈과 카탈로그 정제·관찰 검증 변경을 반영했습니다. 문서에 기록한 운영 상태와 제출 소스의 미배포 변경은 구분합니다.
 
 ## 주요 기능
 
@@ -55,7 +60,7 @@ infra/         nginx·Railway 실행 구성
 
 ## 빠른 코드 확인
 
-Python 3.12, Node.js 24 기준입니다. 아래 검사는 서버나 Docker를 시작하지 않습니다.
+Python 3.12, Node.js 24 기준입니다. 아래 검사는 서버나 Docker를 시작하지 않습니다. macOS/Linux 명령은 [설치 안내](docs/SETUP.md#macoslinux)를 참고하세요.
 
 ```powershell
 python -m venv .venv

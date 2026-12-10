@@ -1,6 +1,7 @@
 """Independent style preference, neutral fallbacks, fixed explicit audience."""
 from common.style_policy import StyleStore, enabled, audience_matches, validate_selection
 from itertools import zip_longest
+from common.catalog_stages import allowed as stage_allowed
 
 POOL = 200
 BASE_SCORE = .5
@@ -15,6 +16,7 @@ def recommend_style(service, request, rerank_only):
         raise ValueError('style_artifact_version_mismatch')
     ids=validate_selection(request.style_ids)
     allowed={k for k,i in service.catalog.items.items() if i['curation_status'] in ('approved','flagged')
+             and stage_allowed(i, 'search' if rerank_only else 'recommend')
              and audience_matches(i,request.target_audience)}
     if rerank_only:
         rows=[{'item_id':c.item_id,'score':float(c.score or 0)} for c in request.candidates if c.item_id in allowed]

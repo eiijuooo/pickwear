@@ -51,7 +51,7 @@ class RecommendService:
             pipe.trace[-1]['ignored_fields']=['freshness_weight']
         pipe.trace[-1].update(fit_info)
         if rerank_only:
-            allowed,seen,rows = eligible(self.catalog,request,self.modes),set(),[]
+            allowed,seen,rows = eligible(self.catalog,request,self.modes,'search'),set(),[]
             for i,candidate in enumerate(request.candidates,1):
                 key = candidate.item_id
                 if key not in allowed or key in seen:

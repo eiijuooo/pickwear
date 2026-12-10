@@ -75,7 +75,7 @@ class GatewayService:
         try:
             result=await work.step("cache","추천 캐시","cache",lambda:self.state.get(key))
             from common.catalog_eligibility import cached_ids, blocked
-            if result is not None and any(blocked(self.catalog, item) for item in cached_ids(result)):
+            if result is not None and any(blocked(self.catalog, item, 'recommend') for item in cached_ids(result)):
                 result = None
                 work.pipe.trace[-1]['note'] = 'catalog_eligibility_cache_bypass'
             work.pipe.trace[-1].update(status="hit" if result is not None else "miss",out=int(result is not None))
@@ -89,7 +89,7 @@ class GatewayService:
             request=RecommendRequest.model_validate({**payload,**({'candidates':candidates} if candidates is not None else {})})
             return recommend_style(self,request,candidates is not None)
         request=RecommendRequest.model_validate(payload);profile=prepare(request,self.catalog.registry)
-        fits=persona_fit(self.catalog,profile["ratios"]);allowed=eligible(self.catalog,request,self.modes)
+        fits=persona_fit(self.catalog,profile["ratios"]);allowed=eligible(self.catalog,request,self.modes,'search' if candidates is not None else 'recommend')
         if candidates is not None:allowed&={r["item_id"] for r in candidates}
         ids=sorted(allowed,key=lambda k:(-fits[k],-recent_key(self.catalog.items[k]),k))[:request.top_n]
         maximum=max((fits[k] for k in ids),default=0)

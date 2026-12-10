@@ -1,3 +1,4 @@
+import {DevInfo,developerInfoEnabled} from './DevInfo';
 import { displayLabel } from "./labels";
 import { useState } from "react";
 import { api, imageUrl } from "./api";
@@ -11,9 +12,10 @@ const reasons: Record<string, string> = {
   exploration: "새로운 발견",
 };
 export function Breakdown({ value }: { value: unknown }) {
-  return <pre className="json">{JSON.stringify(value, null, 2)}</pre>;
+  return developerInfoEnabled()?<pre className="json">{JSON.stringify(value, null, 2)}</pre>:null;
 }
 export function ScoreBars({ values }: { values?: Record<string, number> }) {
+  if(!developerInfoEnabled())return null;
   return (
     <>
       {Object.entries(values || {}).map(([key, value]) => (
@@ -98,7 +100,7 @@ export function Card({
         {item.reason && (
           <span className="chip">{reasons[item.reason] || displayLabel(item.reason)}</span>
         )}
-        {item.personal_components && <div className="personal-evidence">
+        <DevInfo>        {item.personal_components && <div className="personal-evidence">
           {typeof item.discount_rate === 'number' && <p>할인율 {discountPercent(item.discount_rate)} · 가격 확인 시점 기준</p>}
           {typeof item.personal_components.persona_norm === 'number' && <p>후보 내 취향 점수 {item.personal_components.persona_norm.toFixed(3)}</p>}
           <small>서버 계산 · 같은 후보 내 상대값</small>
@@ -119,6 +121,7 @@ export function Card({
             }}
           />
         </details>
+</DevInfo>
         <button
           className="text-button"
           disabled={pending}

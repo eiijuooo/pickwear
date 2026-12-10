@@ -1,0 +1,22 @@
+{
+  "prepared_at_kst": "2026-12-09T19:25:04.221333+09:00",
+  "documents": [
+    {
+      "path": "output/final-submission-20261209/Pickwear_최종보고서_20261209.docx",
+      "sha256": "2d4429581bbbe3eb26c01d3b68bef723fb3ddeac0c6a7da6ba15ea48f17c8d0e",
+      "planned_pages": 8,
+      "rendered_pages": 8,
+      "qa": "All pages visually inspected. Korean, tables, diagrams, links and page boundaries checked."
+    },
+    {
+      "path": "output/final-submission-20261209/Pickwear_개발문서_20261209.docx",
+      "sha256": "ca3be26e835d604c0610408db04420214d03abcd926e80b8a657edc810939425",
+      "planned_pages": 15,
+      "rendered_pages": 15,
+      "qa": "All pages visually inspected. Korean, tables, diagrams, links and page boundaries checked."
+    }
+  ],
+  "evidence_file": "submission-evidence.json",
+  "evidence_sha256": "8c6a7998b3ec85dcbffee9a6e7572488f1c5ad233520dbb4dfe31b1b45989a03",
+  "verification_scope": "Existing project source and saved deployment / validation records. No new operational tests or runtime changes."
+}

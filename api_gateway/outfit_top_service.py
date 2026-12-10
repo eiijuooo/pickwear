@@ -30,7 +30,7 @@ async def prepare_pool(service,pools,params,features,snapshot,work,parsed,fits):
         work.degraded.add('redis');cache_unavailable=True
         work.pipe.trace[-1].update(status='fallback',note='cache_unavailable')
     from common.catalog_eligibility import blocked, cached_ids
-    if cached and any(blocked(service.catalog, item) for item in cached_ids(cached)):
+    if cached and any(blocked(service.catalog, item, 'swap') for item in cached_ids(cached)):
         cached = None
         work.pipe.trace[-1]['note'] = 'catalog_eligibility_cache_bypass'
     if cached and cached.get('context')==ctx:

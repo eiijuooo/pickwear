@@ -2,7 +2,9 @@ server {
     listen ${PORT};
     server_name _;
     root /usr/share/nginx/html;
-    resolver ${RESOLVERS} valid=5s;
+    # The gateway listens on IPv4 (0.0.0.0); Railway DNS also returns AAAA.
+    # Do not select an IPv6 upstream that cannot accept the connection.
+    resolver ${RESOLVERS} valid=5s ipv6=off;
     set $gateway_address ${GATEWAY_HOST}:${GATEWAY_PORT};
     client_max_body_size 8m;
     auth_basic ${SITE_AUTH_REALM};

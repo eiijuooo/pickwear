@@ -1,8 +1,11 @@
 """Runtime admission of preserved v6 observations, not new image inference."""
 import hashlib
 import json
+from common.style_reobservation_source import REVISION_VALIDATORS
 
-SUPPORTED_CONTRACTS = {'visible-target-features-v6', 'visible-target-features-v6-r3'}
+REOBSERVATION_CONTRACT = 'visible-target-features-v7-reobserve-20261208-r1'
+REOBSERVATION_VALIDATION = 'target-visibility-guard-v6-r4-reobserve-r1'
+SUPPORTED_CONTRACTS = {'visible-target-features-v6', 'visible-target-features-v6-r3', REOBSERVATION_CONTRACT, *REVISION_VALIDATORS}
 VALIDATION_VERSION = 'target-visibility-guard-v6-r4'
 PROJECTION = 'v6-target-features-checked-r4'
 TARGET_FIELDS = {'status', 'kind', 'view', 'outline_visible', 'surface_visible', 'closure_visible', 'description'}
@@ -18,7 +21,9 @@ def feature_source(record, label, item):
     binding = record.get('binding', {})
     if binding.get('contract_version') not in SUPPORTED_CONTRACTS:
         raise ValueError('unsupported_target_observation_contract')
-    if label.get('projection') != PROJECTION or label.get('validation_version') != VALIDATION_VERSION:
+    expected_validation = REVISION_VALIDATORS.get(binding.get('contract_version'),
+        REOBSERVATION_VALIDATION if binding.get('contract_version') == REOBSERVATION_CONTRACT else VALIDATION_VERSION)
+    if label.get('projection') != PROJECTION or label.get('validation_version') != expected_validation:
         raise ValueError('target_observation_validation_not_pinned')
     value = record.get('value')
     if not isinstance(value, dict) or set(value) != {'target', 'features'}:

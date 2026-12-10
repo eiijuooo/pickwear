@@ -1,3 +1,4 @@
+import {MemberHeader} from '../src/customer/MemberHeader';
 import {afterEach,expect,it,vi} from 'vitest';
 import {render,screen,fireEvent,waitFor,cleanup} from '@testing-library/react';
 import {request} from '../src/api';
@@ -58,12 +59,12 @@ it('unlocks controls after a different tab completes login during a delayed logi
   if(String(url).endsWith('/me'))return new Response(JSON.stringify({member:++reads===1?null:{...member,id:'account-b',username:'bob'}}));
   return new Promise(r=>finish=r);
  });
- render(<MemberGate><p>고객 화면</p></MemberGate>);
+ render(<MemberGate><MemberHeader memberMode current="home" home={vi.fn()} search={vi.fn()} closet={vi.fn()} wishlist={vi.fn()} settings={vi.fn()} board={vi.fn()}/><p>고객 화면</p></MemberGate>);
  fireEvent.change(await screen.findByLabelText('아이디'),{target:{value:'alice'}});
  fireEvent.change(screen.getByLabelText('비밀번호'),{target:{value:'long-test-password'}});
  fireEvent.click(screen.getByRole('button',{name:'로그인'}));
  window.dispatchEvent(new StorageEvent('storage',{key:'member_session_changed',newValue:'test-change'}));
- const logout=await screen.findByRole('button',{name:'로그아웃 · 계정 전환'});
+ const logout=await screen.findByRole('button',{name:'로그아웃'});
  expect((logout as HTMLButtonElement).disabled).toBe(false);
  finish(new Response(JSON.stringify({member})));
  await waitFor(()=>expect(screen.getByText('bob')).toBeTruthy());

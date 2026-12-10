@@ -2,6 +2,7 @@
 from search_engine.retrieval import category_match, color_match, recent_key
 from search_engine.condition_summary import condition_summary
 from common.search_colors import colors, conditions as color_conditions
+from common.catalog_stages import allowed
 
 CATEGORY_BONUS = 0.15
 COLOR_BONUS = 0.10
@@ -22,6 +23,8 @@ def rank_candidates(candidates, catalog, parsed, modes, top_k, search_mode, targ
             return kept
         for candidate in candidates:
             item = catalog.items[candidate["item_id"]]
+            if not allowed(item, 'search'):
+                continue
             if parsed.get('excluded_colors') and (colors(item) & set(parsed['excluded_colors'])
                     or not item.get('color') or 'color_mismatch' in item['curation_reasons']):
                 continue

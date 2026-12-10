@@ -142,7 +142,7 @@ export function Garment({
           <stop offset="1" stopColor={hex} stopOpacity=".78" />
         </linearGradient>
         <filter id={`shadow${id}`} x="-30%" y="-20%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="7" stdDeviation="5" floodColor="#292823" floodOpacity=".12" />
+          <feDropShadow dx="0" dy="7" stdDeviation="5" floodColor="var(--pw-ink)" floodOpacity=".12" />
         </filter>
       </defs>
       <g
@@ -225,7 +225,7 @@ export function CriteriaIllustration({styleMode=false}:{styleMode?:boolean}={}) 
   if(styleMode)return <div className="story-art criteria-art"><div className="mini-criteria">
     <div className="mini-title"><Icon name="sliders" size={15}/>선택한 스타일<span>지정 안 함도 가능</span></div>
     <div className="mini-pref"><span>직접 고르기</span><strong>최대 2개</strong></div>
-    <p style={{fontSize:12,color:'#383B84'}}>둘 중 하나에 직접 맞는 상품을 먼저 비교해요.</p>
+    <p className="illustration-guidance">둘 중 하나에 직접 맞는 상품을 먼저 비교해요.</p>
   </div><div className="floating-chip"><Icon name="check" size={14}/>같은 후보에서 비교</div></div>;
   return (
     <div className="story-art criteria-art">

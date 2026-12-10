@@ -1,3 +1,4 @@
+import "./pickwear-theme.css";
 import { createRoot } from "react-dom/client";
 import App from "./customer/Customer";
 import "./customer/customer.css";

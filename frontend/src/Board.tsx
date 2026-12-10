@@ -1,3 +1,4 @@
+import {DevInfo} from './DevInfo';
 import { BudgetSummary } from "./BudgetSummary";
 import { Card, money } from "./Card";
 import type { useApp } from "./useApp";
@@ -111,7 +112,7 @@ export function Board({ app, aside }: { app: ReturnType<typeof useApp>; aside?: 
             aria-pressed={s.activeSet === n}
             onClick={() => patch({ activeSet: n, swap: undefined })}
           >
-            <strong>{n + 1}안</strong><span> · {typeof set[0]?.set_total_price === "number" ? money(set[0].set_total_price) : "합계 미제공"} · {set[0]?.set_score?.toFixed(3) ?? "점수 미제공"}</span>
+            <strong>{n + 1}안</strong><span> · {typeof set[0]?.set_total_price === "number" ? money(set[0].set_total_price) : "합계 미제공"}<DevInfo> · {set[0]?.set_score?.toFixed(3) ?? "점수 미제공"}</DevInfo></span>
           </button>
         ))}
       </div>
@@ -169,7 +170,7 @@ export function Board({ app, aside }: { app: ReturnType<typeof useApp>; aside?: 
                   합계 {money(item.set_total_price!)} · 변화{" "}
                   {money(item.delta_price!)}
                   <br />
-                  세트 점수 {item.set_score?.toFixed(3)}
+                  <DevInfo>세트 점수 {item.set_score?.toFixed(3)}</DevInfo>
                 </p>
                 <button
                   disabled={s.busy}
@@ -190,7 +191,7 @@ export function Board({ app, aside }: { app: ReturnType<typeof useApp>; aside?: 
           </button>
         </section>
       )}
-      </div><aside className="board-aside">{info && <section className="set-score"><h2>세트 점수</h2><strong className="score-total">{info.set_score?.toFixed(3) ?? "API 미제공"}</strong>          <div className="set-parts">
+      </div><aside className="board-aside"><DevInfo>{info && <section className="set-score"><h2>세트 점수</h2><strong className="score-total">{info.set_score?.toFixed(3) ?? "API 미제공"}</strong>          <div className="set-parts">
             {Object.entries(parts).map(([k, label]) => (
               <label key={k}>
                 {label} ·{" "}
@@ -204,7 +205,7 @@ export function Board({ app, aside }: { app: ReturnType<typeof useApp>; aside?: 
                 <small>서버가 계산한 값</small>
               </label>
             ))}
-          </div></section>}{aside}</aside></div>
+          </div></section>}</DevInfo>{aside}</aside></div>
     </section>
   );
 }

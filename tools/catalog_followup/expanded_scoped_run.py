@@ -1,0 +1,33 @@
+"""Execute v11 unattempted requests using the existing approved budget proxy."""
+import argparse
+import json
+from common.style_artifact import digest
+from tools.catalog_final.checkpoint import StopRun
+from .audit import ROOT,read,sha
+from .expanded_audit import DEST
+from .scoped_revision import REVISION
+from .expanded_simple_run import ledger_factory
+from . import expanded_run as runner,observation_scoped as contract
+
+
+def prepare():
+    a=read(DEST/'scope-amendment.json');r=read(REVISION/'manifest.json')
+    if (sha(REVISION/'queue.jsonl')!=r['queue_sha256'] or sha(DEST/'scope-amendment.json')!=r['scope_amendment_sha256']
+        or sha(DEST/'expansion-queue.jsonl')!=r['original_queue_sha256']):raise StopRun('scoped_manifest_changed')
+    for p,h in r['source_sha256'].items():
+        if sha(ROOT/p)!=h:raise StopRun('scoped_validator_changed')
+    jobs=[json.loads(x) for x in (REVISION/'queue.jsonl').read_text().splitlines()]
+    for job in jobs:
+        if (sha(ROOT/job['image']['path'])!=job['image']['sha256'] or digest(job['binding'])!=job['job_sha256']
+            or contract.prompt(job['target_hint'],job['binding']['local_only'])!=job['request_prompt']
+            or digest(contract.schema(job['binding']['local_only']))!=job['binding']['schema_sha256']):raise StopRun('scoped_input_changed')
+    return a,jobs,{'amendment_sha256':sha(DEST/'scope-amendment.json'),'revision_manifest_sha256':sha(REVISION/'manifest.json'),
+        'source_sha256':{p:sha(ROOT/p) for p in runner.SOURCES+('tools/catalog_followup/expanded_scoped_run.py','tools/catalog_followup/expanded_revision.py')}}
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--limit',type=int);p.add_argument('--check-only',action='store_true');a=p.parse_args()
+    runner.RUN=DEST/'observation-scoped';runner.prepare=prepare;runner.contract=contract;runner.ExpandedLedger=ledger_factory
+    if a.check_only:
+        _,jobs,_=prepare();print(json.dumps({'ready':len(jobs),'new_calls':0}))
+    else:runner.run(a.limit)
