@@ -112,8 +112,13 @@
     "credential_pattern_findings": 0,
     "personal_absolute_paths": 0,
     "old_project_filenames": 0,
-    "source_attribution_references_preserved": 2,
     "docx_text_files_checked": 2,
-    "unused_files_removed": 12
+    "unused_files_removed": 12,
+    "removed_project_references_remaining": 0
+  },
+  "documentation_followup": {
+    "at_kst": "2026-12-11T08:06:50.966393+09:00",
+    "scope": "reference setup instruction and comparison section removed; documentation and manifest only",
+    "runtime_tests_reused": true
   }
 }

@@ -86,7 +86,7 @@
     "prohibited_files": 0,
     "credential_findings": 0,
     "pattern_matches_reviewed": 17,
-    "fit_find_filenames": 0
+    "old_project_filenames": 0
   },
   "packaging_fix": "Legacy helper creates its missing temporary parent directories; no customer/runtime behavior changed.",
   "initial_checks": [

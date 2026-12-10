@@ -1,10 +1,10 @@
 {
   "schema": "pickwear-submission-v3",
-  "created_at_kst": "2026-12-11T04:40:20.431574+09:00",
+  "created_at_kst": "2026-12-11T08:06:50.969229+09:00",
   "source_sha": "0e9aa1a713dd8d9f4af8f910ca530f3632c255b1",
   "operating_source_sha": "5a656bb8a01dd83604aef2b1045df6b283a00af6",
   "source_includes_uncommitted_customer_code": false,
-  "submission_parent": "935694233492cc888ef4a9f7dbf02b5847e9ecb3",
+  "submission_parent": "b73b778eb6b123a34764f11771b06b96ddb3f8d6",
   "branch": "codex/final-submission-20261204",
   "source_only": true,
   "manifest_self_excluded": true,
@@ -41,8 +41,8 @@
     },
     {
       "path": "SPEC.md",
-      "sha256": "c2843224e0067d958638e8841f05059befaaf971650592e9e07a20303b220a9f",
-      "bytes": 203129
+      "sha256": "6aa41c6d6e122c2a341007873f9079d2838c30d6901d64a431dd7d413c2609e6",
+      "bytes": 200893
     },
     {
       "path": "api_gateway/Dockerfile",
@@ -791,13 +791,13 @@
     },
     {
       "path": "docs/SUBMISSION.md",
-      "sha256": "a7db0d76539c3f6cb700cbc22954ac818f130537c634922c8624616ceaa2c650",
-      "bytes": 5062
+      "sha256": "2659ee329b24ec58b6f36aea5f52113d8d4684c86aefc97d48ab3e8fdb5af0e2",
+      "bytes": 4711
     },
     {
       "path": "docs/SUBMISSION_AUDIT_20261211.md",
-      "sha256": "79cb1a544fa2650ae9d12ca9f9401ffa291e755e10d759def529db08fc009f76",
-      "bytes": 3828
+      "sha256": "af0b34ffb748e23aab62514032c2fa371a541c391f7cf4e1a9ec715c1a38435f",
+      "bytes": 3607
     },
     {
       "path": "docs/VERIFICATION.md",
@@ -806,13 +806,13 @@
     },
     {
       "path": "docs/submission-verification-20261210.json",
-      "sha256": "d3f69b6c490aea48069af691cf267485e457fdb1390c74b1391f4cb8a9c1ed44",
-      "bytes": 3556
+      "sha256": "c835b9a620c959e812e724aa127e56f62f9d99326d892a04246db21ba73792cc",
+      "bytes": 3559
     },
     {
       "path": "docs/submission-verification.json",
-      "sha256": "5df05f007b2c8fc59849411b900fa897485e76e4f18bf387d301d73a2e02e940",
-      "bytes": 4048
+      "sha256": "faaa291d72702b0a0194f7064516db5c14b43f2d8be06a0c83b28f1b86276581",
+      "bytes": 4271
     },
     {
       "path": "docs/submission/20261209/Pickwear_개발문서_20261209.docx",
@@ -4109,5 +4109,6 @@
       "sha256": "a80e37d93c00ac0da47735de18d1b04c49cffb1f982c3eb67522fc3454977f7b",
       "bytes": 2964
     }
-  ]
+  ],
+  "documentation_followup": "Remove reference setup instruction and comparison section by user request."
 }
