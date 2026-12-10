@@ -1,10 +1,10 @@
 {
   "schema": "pickwear-submission-v3",
-  "created_at_kst": "2026-12-11T08:06:50.969229+09:00",
+  "created_at_kst": "2026-12-11T08:21:09.385855+09:00",
   "source_sha": "0e9aa1a713dd8d9f4af8f910ca530f3632c255b1",
   "operating_source_sha": "5a656bb8a01dd83604aef2b1045df6b283a00af6",
   "source_includes_uncommitted_customer_code": false,
-  "submission_parent": "b73b778eb6b123a34764f11771b06b96ddb3f8d6",
+  "submission_parent": "3f7bf8f7afe393c27fb7c787169c586504a4b344",
   "branch": "codex/final-submission-20261204",
   "source_only": true,
   "manifest_self_excluded": true,
@@ -31,18 +31,18 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "ee303289e9c929e6414e8d93ee5e368df933766f600d94a64b0bcf8ef5d2a766",
-      "bytes": 3269
+      "sha256": "0dcb13e0c00897a294a30f1b7a211f904156d6738e1188bb5585db490c16103b",
+      "bytes": 3285
+    },
+    {
+      "path": "Pickwear_설계_SPEC.md",
+      "sha256": "5c296bc213305acc9aff1c4e676032f273e18092e07387265def6e25831792c5",
+      "bytes": 101724
     },
     {
       "path": "README.md",
-      "sha256": "57c107905f5ebf0f5175ac24fd7b2dd6b88de29488706fb81d71a23f9e6fbfbd",
-      "bytes": 5945
-    },
-    {
-      "path": "SPEC.md",
-      "sha256": "6aa41c6d6e122c2a341007873f9079d2838c30d6901d64a431dd7d413c2609e6",
-      "bytes": 200893
+      "sha256": "eb2eab86f3cb908847d9b75e3258f169f631a261b6e21080c1239429e6f4fb2a",
+      "bytes": 5947
     },
     {
       "path": "api_gateway/Dockerfile",
@@ -776,8 +776,8 @@
     },
     {
       "path": "docs/RAILWAY_PRICE_LABEL_REVIEW_20261208.md",
-      "sha256": "733b8803ea96b7e82c4c545f359bd1cce48e3148c3e9ea678b80337340ce2a42",
-      "bytes": 16630
+      "sha256": "6606dc5c1ae636be6dfda3924a65aec2449e25f844bd0d00026d991bee8466a2",
+      "bytes": 16627
     },
     {
       "path": "docs/RAILWAY_SEARCH_KHAKI_DIAGNOSTIC_20261209.md",
@@ -811,8 +811,8 @@
     },
     {
       "path": "docs/submission-verification.json",
-      "sha256": "faaa291d72702b0a0194f7064516db5c14b43f2d8be06a0c83b28f1b86276581",
-      "bytes": 4271
+      "sha256": "7d0c9c9b5636a66a21f3f4e89f313c54b85585f62f0df0084a0e7a4d21db2f7d",
+      "bytes": 4576
     },
     {
       "path": "docs/submission/20261209/Pickwear_개발문서_20261209.docx",
@@ -3091,8 +3091,8 @@
     },
     {
       "path": "tools/catalog_final/report.py",
-      "sha256": "464635e8460a516b4a3c21916f2ae5ba4cd2b9762d77399d3a69c71f9d88e301",
-      "bytes": 22624
+      "sha256": "c817681419efafcf0301f718360d0c2bb96fcb75d1be1b87575669cfcaf19563",
+      "bytes": 22640
     },
     {
       "path": "tools/catalog_final/resume_contract.py",
@@ -4110,5 +4110,5 @@
       "bytes": 2964
     }
   ],
-  "documentation_followup": "Remove reference setup instruction and comparison section by user request."
+  "documentation_followup": "User-supplied design document replaces the original tracked SPEC; contents preserved byte-for-byte."
 }

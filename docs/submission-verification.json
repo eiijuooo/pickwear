@@ -117,8 +117,12 @@
     "removed_project_references_remaining": 0
   },
   "documentation_followup": {
-    "at_kst": "2026-12-11T08:06:50.966393+09:00",
-    "scope": "reference setup instruction and comparison section removed; documentation and manifest only",
-    "runtime_tests_reused": true
+    "at_kst": "2026-12-11T08:21:09.383359+09:00",
+    "scope": "Replace the submission design document with the exact user-supplied attachment and remove the old tracked document. Update documentation references and report input path only.",
+    "attachment_path_in_repository": "Pickwear_설계_SPEC.md",
+    "attachment_sha256": "5c296bc213305acc9aff1c4e676032f273e18092e07387265def6e25831792c5",
+    "attachment_bytes": 101724,
+    "runtime_tests_reused": true,
+    "operating_changed": false
   }
 }

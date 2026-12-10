@@ -119,7 +119,7 @@ def main():
 전수 이미지 스타일 분류와 운영 반영은 미완료다. 이 보고서가 전수 라벨 발행 또는 새 이미지의 추천 정확도 확인을 의미하지 않는다.
 '''
     (ROOT/'docs/CATALOG_FINAL_CANDIDATE_20261203.md').write_text(text,encoding='utf8')
-    source_files=['SPEC.md','common/catalog_admission.py','common/catalog_eligibility.py','tools/two_persona_demo/runtime.py',
+    source_files=['Pickwear_설계_SPEC.md','common/catalog_admission.py','common/catalog_eligibility.py','tools/two_persona_demo/runtime.py',
         'tests/test_catalog_lower_tights.py','tests/test_catalog_label_execution.py']
     source_files += [p.relative_to(ROOT).as_posix() for p in (ROOT/'tools/catalog_final').rglob('*') if p.suffix in ('.py','.cjs')]
     artifacts={p.relative_to(OUT).as_posix():sha(p) for p in OUT.rglob('*') if p.is_file() and p.name!='candidate-manifest.json'
