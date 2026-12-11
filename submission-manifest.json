@@ -1,10 +1,10 @@
 {
   "schema": "pickwear-submission-v3",
-  "created_at_kst": "2026-12-11T08:21:09.385855+09:00",
+  "created_at_kst": "2026-12-11T11:38:04.807+09:00",
   "source_sha": "0e9aa1a713dd8d9f4af8f910ca530f3632c255b1",
   "operating_source_sha": "5a656bb8a01dd83604aef2b1045df6b283a00af6",
   "source_includes_uncommitted_customer_code": false,
-  "submission_parent": "3f7bf8f7afe393c27fb7c787169c586504a4b344",
+  "submission_parent": "0034bdf929f210b1c5828bedced95e5f8b9cccc9",
   "branch": "codex/final-submission-20261204",
   "source_only": true,
   "manifest_self_excluded": true,
@@ -41,8 +41,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "eb2eab86f3cb908847d9b75e3258f169f631a261b6e21080c1239429e6f4fb2a",
-      "bytes": 5947
+      "sha256": "b2765674c6ab96012eba5e67b3e286628eca3af6d29267628e68f4c664a7c585",
+      "bytes": 8740
     },
     {
       "path": "api_gateway/Dockerfile",
@@ -785,14 +785,19 @@
       "bytes": 4912
     },
     {
+      "path": "docs/SCREENSHOTS.md",
+      "sha256": "a5dc28fb7bc430fc6a5b8d9557005e136c81f44e414196495f7d48e4eda6581b",
+      "bytes": 3348
+    },
+    {
       "path": "docs/SETUP.md",
       "sha256": "d618d71d0d1f0fada1f76a8897599214a2294a5de86e70ca30f8b72ae4660e84",
       "bytes": 5979
     },
     {
       "path": "docs/SUBMISSION.md",
-      "sha256": "2659ee329b24ec58b6f36aea5f52113d8d4684c86aefc97d48ab3e8fdb5af0e2",
-      "bytes": 4711
+      "sha256": "38e29c437f19a44870ed55f2348e59c1a3681623bee6662680ba3f70b7e47f08",
+      "bytes": 5250
     },
     {
       "path": "docs/SUBMISSION_AUDIT_20261211.md",
@@ -803,6 +808,41 @@
       "path": "docs/VERIFICATION.md",
       "sha256": "632f2275eaf85e09fe05fe9cbead60c6e16ee5579fedd0d26f5257b1ce477b75",
       "bytes": 4508
+    },
+    {
+      "path": "docs/images/home-desktop.jpg",
+      "sha256": "34305e981cd537b4186bf49441c555a36c49693180310aced1f6b4151303e398",
+      "bytes": 79760
+    },
+    {
+      "path": "docs/images/login-desktop.jpg",
+      "sha256": "e94050ed570ed057a417a3d083b12681760b0af7af852a87bcb6bd0be63f3b10",
+      "bytes": 128326
+    },
+    {
+      "path": "docs/images/outfit-mobile.jpg",
+      "sha256": "553fe8414e7ec2a85b882a8b2f3eb59b44be65f8104187fd0b1bed44fea41990",
+      "bytes": 46728
+    },
+    {
+      "path": "docs/images/saved-outfit-desktop.jpg",
+      "sha256": "91d479488a634f9400d705c9eeb202c2e81f428037c7ae99887b422e56f106f6",
+      "bytes": 73649
+    },
+    {
+      "path": "docs/images/search-desktop.jpg",
+      "sha256": "d405365b6e701473003bd8e584bb3643d525fcef24d781e3c21faddc2d714a21",
+      "bytes": 97095
+    },
+    {
+      "path": "docs/images/settings-desktop.jpg",
+      "sha256": "547008cd7363035b3c4b65408826f91909c48a95cc5ec9c308453d0868609e61",
+      "bytes": 83420
+    },
+    {
+      "path": "docs/images/swap-desktop.jpg",
+      "sha256": "2c7ab3b23ed60db4f3e3ab43ea1f2f159e9b94c1d190666d4d973b7140cd18f4",
+      "bytes": 117064
     },
     {
       "path": "docs/submission-verification-20261210.json",
@@ -4110,5 +4150,5 @@
       "bytes": 2964
     }
   ],
-  "documentation_followup": "User-supplied design document replaces the original tracked SPEC; contents preserved byte-for-byte."
+  "documentation_followup": "README and seven reviewed captures: blank public login and six example-response replay screens. No application or operating data changes."
 }
